@@ -5,6 +5,7 @@ import { site } from "@/lib/site";
 import { organizationLd, websiteLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import Header from "@/components/Header";
+import Assistant from "@/components/Assistant";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <Assistant />
       </body>
     </html>
   );
