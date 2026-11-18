@@ -9,9 +9,9 @@ export const site = {
   phoneDisplay: "+91 80077 00006",
   emails: { sales: "sales@thinkhealth.in", training: "training@thinkhealth.in" },
   address: {
-    // Matches the Google Business Profile exactly (confirm Rainbow Plaza / 411027 vs 411017 with the team)
-    street: "Office 302, 3rd Floor, Kunal Icon Road, Sunshine Villas, Dwarkadheesh Gardens, Pimple Saudagar",
-    locality: "Pimpri-Chinchwad",
+    // Confirmed by the owner. Keep the Google Business Profile identical to this.
+    street: "302 Rainbow Plaza, Pimple Saudagar",
+    locality: "Pune",
     region: "Maharashtra",
     postalCode: "411017",
     country: "IN",

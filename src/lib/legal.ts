@@ -138,7 +138,7 @@ export const legal: Record<string, { title: string; blocks: Block[] }> = {
    ],
    [
     "p",
-    "[Re: Privacy Compliance Officer] 302 Rainbow plaza, Pimple Saudagar, Near Shivar Garden, Pune 411027"
+    "[Re: Privacy Compliance Officer] 302 Rainbow Plaza, Pimple Saudagar, Near Shivar Garden, Pune 411017"
    ]
   ]
  },
@@ -408,7 +408,7 @@ export const legal: Record<string, { title: string; blocks: Block[] }> = {
    ],
    [
     "p",
-    "We only replace items if they are defective or damaged. If you need to exchange it for the same item, send us an email at thinkhealthcareandsafety@gmail.com and send your item to:302 Rainbow plaza, Pimple Saudagar, Near Shivar Garden, Pune 411027"
+    "We only replace items if they are defective or damaged. If you need to exchange it for the same item, send us an email at thinkhealthcareandsafety@gmail.com and send your item to:302 Rainbow Plaza, Pimple Saudagar, Near Shivar Garden, Pune 411017"
    ],
    [
     "h",
@@ -428,7 +428,7 @@ export const legal: Record<string, { title: string; blocks: Block[] }> = {
    ],
    [
     "p",
-    "To return your product, you should mail your product to: 302 Rainbow plaza, Pimple Saudagar, Near Shivar Garden, Pune 411027"
+    "To return your product, you should mail your product to: 302 Rainbow Plaza, Pimple Saudagar, Near Shivar Garden, Pune 411017"
    ],
    [
     "p",
