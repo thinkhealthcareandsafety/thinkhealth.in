@@ -393,3 +393,12 @@
     gap: 18px;
   }
 }
+
+.num { position: relative; display: inline-block; font-variant-numeric: tabular-nums; }
+.ghost { visibility: hidden; }
+.live { position: absolute; left: 0; top: 0; white-space: nowrap; }
+
+/* Phones: keep the CTA and link on separate rows so the web-font swap cannot re-wrap them (layout shift). */
+@media (max-width: 520px) {
+  .ctas { flex-direction: column; align-items: flex-start; }
+}

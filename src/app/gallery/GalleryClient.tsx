@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { albums, photos } from "@/lib/gallery";
+import { albums, photos, thumb } from "@/lib/gallery";
 
 export default function GalleryClient() {
   const [f, setF] = useState("all");
@@ -46,7 +46,7 @@ export default function GalleryClient() {
           {list.map((p, k) => (
             <button key={p.src} className="t" type="button" onClick={() => setOpen(k)} aria-label={`Open photo: ${p.cap}, ${p.place}`}
               style={{ flexGrow: Math.round(p.ar * 100), flexBasis: Math.round(p.ar * 220), aspectRatio: p.ar }}>
-              <img src={p.src} alt={`${p.cap}, ${p.place}`} loading="lazy" decoding="async" />
+              <img src={thumb(p.src)} alt={`${p.cap}, ${p.place}`} loading="lazy" decoding="async" />
               <span className="cp"><b>{p.cap}</b><span>{p.place}</span></span>
             </button>
           ))}
@@ -70,7 +70,7 @@ export default function GalleryClient() {
             <div className="strip">
               {[-3, -2, -1, 0, 1, 2, 3].map((d) => {
                 const j = (open + d + list.length) % list.length;
-                return <button key={d} className={d === 0 ? "on" : ""} type="button" onClick={() => setOpen(j)} aria-label={`Go to photo ${j + 1}`}><img src={list[j].src} alt="" /></button>;
+                return <button key={d} className={d === 0 ? "on" : ""} type="button" onClick={() => setOpen(j)} aria-label={`Go to photo ${j + 1}`}><img src={thumb(list[j].src)} alt="" /></button>;
               })}
             </div>
           </div>

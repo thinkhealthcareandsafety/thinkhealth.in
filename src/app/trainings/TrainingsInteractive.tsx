@@ -173,10 +173,10 @@ export function WhyTrain() {
   const v = reasons[i];
   return (
     <div className="why-b" onMouseEnter={pause} onMouseLeave={resume}>
-      <ul className="rs" role="tablist" aria-label="Reasons">
+      <ul className="rs" aria-label="Reasons">
         {reasons.map((r, k) => (
           <li key={r.t} className={k === i ? "rz on" : "rz"}>
-            <button type="button" role="tab" aria-selected={k === i} onClick={() => go(k)}>{r.t}</button>
+            <button type="button" aria-pressed={k === i} onClick={() => go(k)}>{r.t}</button>
             <p>{r.p}</p>
             <span className="bar2" style={{ width: `${k === i ? w : 0}%` }} />
           </li>

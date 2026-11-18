@@ -20,6 +20,7 @@ export const site = {
     { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "18:00" },
     { days: ["Saturday"], opens: "09:00", closes: "16:00" },
   ],
+  google: { rating: "5.0", reviews: "945", maps: "https://www.google.com/maps/search/?api=1&query=Think+Health+CPR+AED+Training+Pimple+Saudagar" },
   founded: "2011",
   stats: { trained: "70,000+", clients: "200+", since: "2011" },
   sister: {

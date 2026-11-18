@@ -55,12 +55,12 @@ export default function MapSection() {
       <div className={s.in}>
         <div className={s.mapCol}>
           <div className={s.map} role="img" aria-label="Map of India, Nepal, Sri Lanka and the Maldives with routes from the Pune headquarters to Think Health locations">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
+            { }
             <img src="/img/map/backdrop.svg" alt="" className={s.backdrop} />
             <div className={`${s.fp} ${s.shadow}`} />
             <div className={`${s.fp} ${s.fill}`} />
             <div className={`${s.fp} ${s.dots}`} />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
+            { }
             <img src="/img/map/lines.svg" alt="" className={s.lines} />
             <svg viewBox="0 0 1000 1264" aria-hidden="true" className={s.svg}>
               <g fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeOpacity="0.35">

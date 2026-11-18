@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import "./about.css";
 import { pageMeta, breadcrumbLd } from "@/lib/seo";
@@ -35,7 +36,7 @@ export default function AboutPage() {
         ]}
       />
       <section className="op" aria-labelledby="ab-h1">
-        <img className="op-img" src="/img/about/about-hero-cpr.jpg" alt="Think Health trainer giving rescue breaths on a CPR manikin" fetchPriority="high" />
+        <Image className="op-img" src="/img/about/about-hero-cpr.jpg" alt="Think Health trainer giving rescue breaths on a CPR manikin" fill priority sizes="100vw" />
         <div className="op-t">
           <h1 id="ab-h1" className="h1"><span>Lives aren&apos;t lost for lack of help.</span><span>They&apos;re lost in the first few minutes.</span></h1>
           <div className="op-sub">

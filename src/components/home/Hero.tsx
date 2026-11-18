@@ -13,6 +13,11 @@ const Arrow = () => (
   </svg>
 );
 
+// Reserves the final number's width so the count-up never reflows the line.
+const Num = ({ v, end }: { v: string; end: string }) => (
+  <strong className={s.num}><span className={s.ghost} aria-hidden="true">{end}</span><span className={s.live}>{v}</span></strong>
+);
+
 function useCountUp(active: boolean, target: number) {
   const [v, setV] = useState(0);
   useEffect(() => {
@@ -137,7 +142,7 @@ export default function Hero() {
           <div className={s.shadeVideo} />
         </div>
         <Copy on={slide(0).on} style={slide(0).tx} h1 eyebrow="CPR & AED TRAINING" l1="India's #1" l2="CPR & AED" l3="Training Partner" cta="Book a training" ctaHref="/contact-us" link="Talk to an expert" linkHref="/contact-us"
-          sub={<>AHA &amp; ISO certified trainers. <strong>{trained.toLocaleString("en-IN")}+</strong> people trained across <strong>{orgs}+</strong> organisations since 2011.</>} />
+          sub={<>AHA &amp; ISO certified trainers. <Num v={`${trained.toLocaleString("en-IN")}+`} end="70,000+" /> people trained across <Num v={`${orgs}+`} end="200+" /> organisations since 2011.</>} />
       </div>
 
       {/* 02 AEDs */}

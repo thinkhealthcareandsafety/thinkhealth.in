@@ -1,10 +1,10 @@
 "use client";
 import { motion, useReducedMotion } from "motion/react";
 
-export default function Reveal({ children, delay = 0, y = 24, className, as = "div" }: { children: React.ReactNode; delay?: number; y?: number; className?: string; as?: "div" | "li" | "section" }) {
+export default function Reveal({ children, delay = 0, y = 24, className, as = "div", off = false }: { children: React.ReactNode; delay?: number; y?: number; className?: string; as?: "div" | "li" | "section"; off?: boolean }) {
   const reduce = useReducedMotion();
   const M = motion[as];
-  if (reduce) return <M className={className}>{children}</M>;
+  if (reduce || off) return <M className={className}>{children}</M>;
   return (
     <M
       className={className}

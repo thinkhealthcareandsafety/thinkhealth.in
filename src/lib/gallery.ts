@@ -95,3 +95,6 @@ export const wall: string[] = [
 ];
 
 export const albums: [string, string][] = [["all", "All work"], ["cpr", "Hands-on CPR"], ["aed", "AED training"], ["scale", "At scale"], ["field", "Frontline & field"], ["events", "Events"], ["teams", "Certified teams"], ["schools", "Schools"]];
+
+// Smaller WebP copy for grids and the hero wall; the original is kept for the lightbox.
+export const thumb = (src: string) => src.replace("/img/gallery/", "/img/gallery/t/").replace(/\.jpg$/, ".webp");

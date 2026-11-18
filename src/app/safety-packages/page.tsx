@@ -26,10 +26,10 @@ export default function PackagesPage() {
 </div>
 <div className="stage" aria-hidden="true">
 <span className="floor"></span>
-<img src="/img/products/trauma-bag-blue.png" alt="" style={{ left: "2%", bottom: "40px", width: "40%" }} />
-<img src="/img/trainings/prog-fire.png" alt="" style={{ right: "1%", bottom: "40px", width: "34%" }} />
-<img src="/img/products/aed-philips.png" alt="" style={{ left: "34%", bottom: "46px", width: "22%", zIndex: "2" }} />
-<img src="/img/products/aed-cardiac-science.png" alt="" style={{ left: "47%", bottom: "40px", width: "24%", zIndex: "3" }} />
+<img src="/img/products/trauma-bag-blue.webp" alt="" style={{ left: "2%", bottom: "40px", width: "40%" }} />
+<img src="/img/trainings/prog-fire.webp" alt="" style={{ right: "1%", bottom: "40px", width: "34%" }} />
+<img src="/img/products/aed-philips.webp" alt="" style={{ left: "34%", bottom: "46px", width: "22%", zIndex: "2" }} />
+<img src="/img/products/aed-cardiac-science.webp" alt="" style={{ left: "47%", bottom: "40px", width: "24%", zIndex: "3" }} />
 </div>
 </section>
 </div>
@@ -41,7 +41,7 @@ export default function PackagesPage() {
 <article className="t">
 <h3>Essential</h3>
 <div className="for">Offices and clinics, up to 50 people</div>
-<div className="pics"><img src="/img/products/aed-philips.png" alt="" style={{ left: "18%", width: "30%" }} /><img src="/img/products/trauma-bag-blue.png" alt="" style={{ right: "10%", width: "44%" }} /></div>
+<div className="pics"><img src="/img/products/aed-philips.webp" alt="" style={{ left: "18%", width: "30%" }} /><img src="/img/products/trauma-bag-blue.webp" alt="" style={{ right: "10%", width: "44%" }} /></div>
 <div className="grp"><b>Equipment</b><ul>
 <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>1 AED with wall cabinet and signage</li>
 <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>First-aid kit</li>
@@ -61,7 +61,7 @@ export default function PackagesPage() {
 <span className="badge">MOST CHOSEN</span>
 <h3>Workplace Pro</h3>
 <div className="for">Factories, IT campuses and warehouses</div>
-<div className="pics"><img src="/img/products/aed-zoll.png" alt="" style={{ left: "6%", width: "27%" }} /><img src="/img/products/aed-cardiac-science.png" alt="" style={{ left: "28%", width: "28%", zIndex: "2" }} /><img src="/img/products/trauma-kit-red.png" alt="" style={{ right: "4%", width: "40%" }} /></div>
+<div className="pics"><img src="/img/products/aed-zoll.webp" alt="" style={{ left: "6%", width: "27%" }} /><img src="/img/products/aed-cardiac-science.webp" alt="" style={{ left: "28%", width: "28%", zIndex: "2" }} /><img src="/img/products/trauma-kit-red.webp" alt="" style={{ right: "4%", width: "40%" }} /></div>
 <div className="grp"><b>Equipment</b><ul>
 <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Multiple AEDs, placed by site survey</li>
 <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Trauma bag and first-aid stations</li>
@@ -82,7 +82,7 @@ export default function PackagesPage() {
 <article className="t">
 <h3>Hospitality Premium</h3>
 <div className="for">Hotels, malls and large premises</div>
-<div className="pics"><img src="/img/products/aed-philips.png" alt="" style={{ left: "6%", width: "26%" }} /><img src="/img/products/aed-zoll.png" alt="" style={{ left: "30%", width: "26%", zIndex: "2" }} /><img src="/img/trainings/prog-fire.png" alt="" style={{ right: "4%", width: "38%" }} /></div>
+<div className="pics"><img src="/img/products/aed-philips.webp" alt="" style={{ left: "6%", width: "26%" }} /><img src="/img/products/aed-zoll.webp" alt="" style={{ left: "30%", width: "26%", zIndex: "2" }} /><img src="/img/trainings/prog-fire.webp" alt="" style={{ right: "4%", width: "38%" }} /></div>
 <div className="grp"><b>Equipment</b><ul>
 <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>AEDs across floors and public areas</li>
 <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Trauma, first-aid and fire safety kits</li>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import "./gallery.css";
 import { pageMeta, breadcrumbLd } from "@/lib/seo";
-import { photos, wall } from "@/lib/gallery";
+import { photos, wall, thumb } from "@/lib/gallery";
 import { site } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import GalleryClient from "./GalleryClient";
@@ -37,9 +37,9 @@ export default function GalleryPage() {
       />
       <section className="hero" aria-labelledby="gl-h1">
         <div className="wall" aria-hidden="true">
-          <div className="row">{row(0).map((s, k) => <img key={k} src={s} alt="" loading={k < 6 ? "eager" : "lazy"} />)}</div>
-          <div className="row b">{row(6).map((s, k) => <img key={k} src={s} alt="" loading="lazy" />)}</div>
-          <div className="row c">{row(12).map((s, k) => <img key={k} src={s} alt="" loading="lazy" />)}</div>
+          <div className="row">{row(0).map((s, k) => <img key={k} src={thumb(s)} alt="" loading={k < 6 ? "eager" : "lazy"} />)}</div>
+          <div className="row b">{row(6).map((s, k) => <img key={k} src={thumb(s)} alt="" loading="lazy" />)}</div>
+          <div className="row c">{row(12).map((s, k) => <img key={k} src={thumb(s)} alt="" loading="lazy" />)}</div>
         </div>
         <div className="hero-t">
           <h1 id="gl-h1" className="h1">A glimpse of <span>our work.</span></h1>

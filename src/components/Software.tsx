@@ -15,13 +15,13 @@ export default function Software({ heading = "h2" }: { heading?: "h1" | "h2" }) 
   return (
     <section className={s.root} aria-labelledby="sw-h">
       <div className="wrap">
-        <Reveal className={s.hd}>
+        <Reveal className={s.hd} off={heading === "h1"}>
           <H id="sw-h" className={`h-display ${s.h2}`}>We also build the software <span className="accent">that keeps you ready.</span></H>
           <p>Training prepares your people. Our AI-powered tools look after your AEDs, gates and emergency teams every day in between.</p>
         </Reveal>
         <div className={s.grid}>
           {products.map((p, i) => (
-            <Reveal key={p.name} delay={(i % 2) * 0.08}>
+            <Reveal key={p.name} delay={(i % 2) * 0.08} off={heading === "h1"}>
               <a className={s.pd} href={p.href} target="_blank" rel="noopener">
                 <div className={s.im}>
                   {p.img ? (
