@@ -35,7 +35,7 @@ function useCountUp(active: boolean, target: number) {
   return v;
 }
 
-type CopyProps = { on: boolean; style: React.CSSProperties; eyebrow: string; l1: string; l2: string; l3?: string; sub: React.ReactNode; cta: string; ctaHref: string; link: string; linkHref: string; h1?: boolean };
+type CopyProps = { on: boolean; style: React.CSSProperties; eyebrow: string; l1: string; l2: string; l3?: string; sub: React.ReactNode; cta: string; ctaHref: string; link?: string; linkHref?: string; h1?: boolean };
 function Copy({ on, style, eyebrow, l1, l2, l3, sub, cta, ctaHref, link, linkHref, h1 }: CopyProps) {
   const H = h1 ? "h1" : "h2";
   return (
@@ -54,7 +54,7 @@ function Copy({ on, style, eyebrow, l1, l2, l3, sub, cta, ctaHref, link, linkHre
           ) : (
             <Link className={s.btn} href={ctaHref}>{cta}<Arrow /></Link>
           )}
-          <Link className={s.link} href={linkHref}>{link} →</Link>
+          {link && linkHref && <Link className={s.link} href={linkHref}>{link} →</Link>}
         </div>
       </div>
     </div>
@@ -141,7 +141,7 @@ export default function Hero() {
           </video>
           <div className={s.shadeVideo} />
         </div>
-        <Copy on={slide(0).on} style={slide(0).tx} h1 eyebrow="CPR & AED TRAINING" l1="India's #1" l2="CPR & AED" l3="Training Partner" cta="Book a training" ctaHref="/contact-us" link="Talk to an expert" linkHref="/contact-us"
+        <Copy on={slide(0).on} style={slide(0).tx} h1 eyebrow="CPR & AED TRAINING" l1="India's #1" l2="CPR & AED" l3="Training Partner" cta="Book a training" ctaHref="/contact-us"
           sub={<>AHA &amp; ISO certified trainers. <Num v={`${trained.toLocaleString("en-IN")}+`} end="70,000+" /> people trained across <Num v={`${orgs}+`} end="200+" /> organisations since 2011.</>} />
       </div>
 
