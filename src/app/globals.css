@@ -30,6 +30,7 @@
 }
 
 html {
+  scroll-padding-top: 88px; /* anchors land below the header */
   -webkit-text-size-adjust: 100%;
   scroll-behavior: auto;
 }

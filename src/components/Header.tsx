@@ -12,10 +12,21 @@ export default function Header() {
   const path = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const solid = scrolled || LIGHT_PAGES.some((p) => path.startsWith(p));
 
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 24);
+    // Hide while scrolling down so the bar never sits on top of the content
+    // being read; bring it back the moment the visitor scrolls up.
+    let last = window.scrollY;
+    const on = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      if (Math.abs(y - last) > 6) {
+        setHidden(y > last && y > 160);
+        last = y;
+      }
+    };
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
@@ -23,7 +34,7 @@ export default function Header() {
   useEffect(() => setOpen(false), [path]);
 
   return (
-    <header className={`${s.hdr} ${solid ? s.solid : ""} ${open ? s.open : ""}`}>
+    <header className={`${s.hdr} ${solid ? s.solid : ""} ${open ? s.open : ""} ${hidden && !open ? s.hide : ""} ${scrolled ? s.compact : ""}`}>
       <a href="#main" className={s.skip}>Skip to content</a>
       <div className={s.in}>
         <Link href="/" className={s.logo} aria-label="Think Health home">

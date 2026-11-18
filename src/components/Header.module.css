@@ -3,8 +3,10 @@
   inset: 0 0 auto 0;
   z-index: 50;
   color: #fff;
-  transition: background 0.35s, box-shadow 0.35s, backdrop-filter 0.35s;
+  transition: background 0.35s, box-shadow 0.35s, backdrop-filter 0.35s, transform 0.45s var(--ease-out);
 }
+.compact .in { height: 68px; }
+.compact .logo img { height: 32px; }
 /* Frosted ivory glass once scrolled or on light pages */
 .solid {
   color: var(--ink);
@@ -40,6 +42,7 @@
   margin: 0 auto;
   height: 84px;
   padding: 0 32px;
+  transition: height 0.35s var(--ease-out);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -48,6 +51,7 @@
 .logo img {
   height: 38px;
   width: auto;
+  transition: height 0.35s var(--ease-out);
 }
 .nav {
   display: flex;
@@ -151,3 +155,6 @@
     height: 72px;
   }
 }
+
+/* Last so it beats .solid */
+.hdr.hide { transform: translateY(-100%); box-shadow: none; }
