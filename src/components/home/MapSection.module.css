@@ -1,0 +1,227 @@
+.root {
+  position: relative;
+  overflow: hidden;
+  background: var(--ivory);
+}
+.root::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(45% 65% at 28% 50%, rgba(0, 134, 196, 0.1) 0%, rgba(0, 134, 196, 0) 70%);
+}
+.in {
+  position: relative;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 110px 40px;
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-items: center;
+  gap: 56px;
+}
+.mapCol {
+  flex: 1.1 1 480px;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+.map {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  aspect-ratio: 1000 / 1264;
+}
+.backdrop,
+.lines,
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.backdrop {
+  -webkit-mask-image: radial-gradient(70% 62% at 50% 50%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(70% 62% at 50% 50%, #000 55%, transparent 100%);
+}
+.lines {
+  opacity: 0.85;
+}
+.svg {
+  overflow: visible;
+}
+.fp {
+  position: absolute;
+  inset: 0;
+  -webkit-mask: url(/img/map/mask.svg) center / contain no-repeat;
+  mask: url(/img/map/mask.svg) center / contain no-repeat;
+}
+.shadow {
+  transform: translate(0, 14px);
+  background: rgba(11, 20, 36, 0.18);
+  filter: blur(16px);
+}
+.fill {
+  background: linear-gradient(160deg, #5aa2ff 0%, #0086c4 45%, #0b3c8c 100%);
+}
+.dots {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 1.1px, transparent 1.5px) 0 0 / 9px 9px;
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -160;
+  }
+}
+.flow {
+  animation: flow 3s linear infinite;
+}
+.node {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #0b3c8c;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 4px 12px rgba(11, 20, 36, 0.35);
+}
+.hq {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+@keyframes ring {
+  0% {
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(3.6);
+    opacity: 0;
+  }
+}
+.ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--blue-light);
+  animation: ring 2.4s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+.hqDot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--blue);
+  border: 3px solid #fff;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 6px 16px rgba(0, 134, 196, 0.55);
+}
+.hqLabel {
+  position: absolute;
+  left: 3%;
+  top: 56%;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 14px;
+  border-radius: 4px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 20px 40px -14px rgba(11, 20, 36, 0.35);
+  font-size: 14px;
+  font-weight: 800;
+}
+.hqLabel small {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.country {
+  position: absolute;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--grey-2);
+}
+.copy {
+  flex: 1 1 460px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.eb {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--grey-2);
+}
+.h2 {
+  font-size: clamp(40px, 4.6vw, 64px);
+}
+.lead {
+  margin: 0;
+  max-width: 32em;
+  font-size: 18px;
+  line-height: 1.65;
+  font-weight: 500;
+  color: var(--grey-1);
+}
+.stats {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 26px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+  padding: 0 16px;
+}
+.stats div:first-child {
+  padding-left: 0;
+}
+.stats div + div {
+  border-left: 1px solid var(--line);
+}
+.stats dd {
+  margin: 0;
+  font-size: clamp(30px, 3.2vw, 44px);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+}
+.stats dt {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--grey-2);
+}
+.countries {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+@media (max-width: 900px) {
+  .in {
+    padding: 88px 20px;
+  }
+}

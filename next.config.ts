@@ -1,7 +1,28 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  images: {
+    formats: ["image/avif", "image/webp"],
+    deviceSizes: [390, 640, 828, 1080, 1280, 1600, 1920],
+  },
+  async redirects() {
+    // Keep every old Wix URL working (permanent 301s protect existing rankings).
+    return [
+      { source: "/home", destination: "/", permanent: true },
+      { source: "/about-us-1", destination: "/about-us", permanent: true },
+      { source: "/blank", destination: "/about-us", permanent: true },
+      { source: "/shop", destination: "https://www.buyaedindia.com", permanent: false },
+      { source: "/product-page/:slug*", destination: "https://www.buyaedindia.com", permanent: false },
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: "/:all*(jpg|jpeg|png|webp|avif|mp4|woff2)",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+    ];
+  },
 };
 
 export default nextConfig;

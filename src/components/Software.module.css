@@ -1,0 +1,126 @@
+.root {
+  background: var(--ivory);
+  padding: 120px 0 112px;
+}
+.hd {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: last baseline;
+  gap: 32px;
+  margin-bottom: 56px;
+}
+.h2 {
+  font-size: clamp(40px, 4.4vw, 64px);
+  max-width: 11em;
+}
+.hd p {
+  margin: 0;
+  max-width: 24em;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--grey-1);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px 40px;
+}
+.pd {
+  display: flex;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+.im {
+  position: relative;
+  aspect-ratio: 16/10;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--line-2);
+  box-shadow: 0 24px 40px -28px rgba(11, 20, 36, 0.35);
+}
+.im img {
+  transition: transform 1s var(--ease-out);
+}
+.pd:hover .im img {
+  transform: scale(1.04);
+}
+.tag {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 9px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+.soon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--ink);
+  color: #fff;
+}
+.soon b {
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+.soon b span {
+  color: var(--blue-light);
+}
+.soon small {
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.6);
+}
+.pd h3 {
+  margin: 26px 0 0;
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+.pd p {
+  margin: 10px 0 0;
+  max-width: 32em;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--grey-1);
+}
+.lk {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--blue);
+}
+.lk svg {
+  transition: transform 0.3s var(--ease-out);
+}
+.pd:hover .lk svg {
+  transform: translate(2px, -2px);
+}
+@media (max-width: 900px) {
+  .root {
+    padding: 88px 0;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}

@@ -1,0 +1,116 @@
+.root {
+  background: var(--ivory);
+  padding: 128px 0;
+}
+.hd {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 56px;
+  align-items: end;
+}
+.h2 {
+  font-size: clamp(38px, 4.4vw, 64px);
+}
+.hd p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--grey-1);
+}
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 56px;
+  margin-top: 64px;
+  align-items: stretch;
+}
+.photo {
+  position: relative;
+  min-height: 560px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--ink);
+}
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(6, 11, 22, 0.55) 0%, rgba(6, 11, 22, 0) 35%);
+  pointer-events: none;
+}
+.inset {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  width: 34%;
+  aspect-ratio: 4/3;
+  border-radius: 6px;
+  overflow: hidden;
+  z-index: 2;
+  border: 4px solid var(--ivory);
+  box-shadow: 0 30px 50px -24px rgba(0, 0, 0, 0.6);
+}
+.cap {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  z-index: 2;
+  max-width: 50%;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.item {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 20px;
+  padding: 26px 0;
+  border-top: 1px solid var(--line-2);
+}
+.k {
+  font-size: 30px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--blue);
+}
+.item h3 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.item p {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--grey-1);
+}
+.cta {
+  padding-top: 28px;
+  border-top: 1px solid var(--line-2);
+}
+@media (max-width: 900px) {
+  .root {
+    padding: 88px 0;
+  }
+  .hd,
+  .body {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .photo {
+    min-height: 360px;
+  }
+  .item {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+}

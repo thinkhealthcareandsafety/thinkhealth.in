@@ -1,0 +1,90 @@
+.root {
+  background: var(--ivory);
+}
+.grid {
+  padding-top: 128px;
+  padding-bottom: 128px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 80px;
+  align-items: center;
+}
+.fig {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.fig img {
+  border: 1px solid var(--line-2);
+  box-shadow: 0 40px 70px -40px rgba(11, 20, 36, 0.45);
+}
+.fig figcaption {
+  font-size: 13px;
+  color: var(--grey-2);
+}
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  align-items: flex-start;
+}
+.eb {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--grey-2);
+}
+.h2 {
+  font-size: clamp(38px, 4.2vw, 60px);
+}
+.lead {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--grey-1);
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+.list li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 8px;
+  padding: 22px 0;
+  border-top: 1px solid var(--line-2);
+}
+.list li:last-child {
+  border-bottom: 1px solid var(--line-2);
+}
+.list span {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--blue);
+  padding-top: 3px;
+}
+.list h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.list p {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--grey-1);
+}
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    padding-top: 88px;
+    padding-bottom: 88px;
+  }
+}
