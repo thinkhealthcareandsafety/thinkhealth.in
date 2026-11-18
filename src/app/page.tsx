@@ -5,7 +5,6 @@ import Why from "@/components/home/Why";
 import Ecosystem from "@/components/home/Ecosystem";
 import MapSection from "@/components/home/MapSection";
 import Programs from "@/components/home/Programs";
-import Stories from "@/components/home/Stories";
 import Industries from "@/components/home/Industries";
 import Samaritan from "@/components/home/Samaritan";
 import Contact from "@/components/Contact";
@@ -27,7 +26,6 @@ export default function Home() {
       <Ecosystem />
       <MapSection />
       <Programs />
-      <Stories />
       <Industries />
       <Samaritan />
       <Contact />
