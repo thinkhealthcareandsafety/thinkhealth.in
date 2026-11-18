@@ -3,7 +3,6 @@ import Hero from "@/components/home/Hero";
 import Trust from "@/components/home/Trust";
 import Why from "@/components/home/Why";
 import Ecosystem from "@/components/home/Ecosystem";
-import Software from "@/components/Software";
 import MapSection from "@/components/home/MapSection";
 import Programs from "@/components/home/Programs";
 import Stories from "@/components/home/Stories";
@@ -26,7 +25,6 @@ export default function Home() {
       <Trust />
       <Why />
       <Ecosystem />
-      <Software />
       <MapSection />
       <Programs />
       <Stories />
