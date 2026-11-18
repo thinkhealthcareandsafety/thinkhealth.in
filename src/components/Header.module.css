@@ -5,12 +5,23 @@
   color: #fff;
   transition: background 0.35s, box-shadow 0.35s, backdrop-filter 0.35s;
 }
+/* Frosted ivory glass once scrolled or on light pages */
 .solid {
-  background: rgba(6, 11, 22, 0.86);
-  backdrop-filter: saturate(1.4) blur(14px);
-  -webkit-backdrop-filter: saturate(1.4) blur(14px);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: var(--ink);
+  background: rgba(246, 243, 236, 0.68);
+  backdrop-filter: saturate(1.8) blur(22px);
+  -webkit-backdrop-filter: saturate(1.8) blur(22px);
+  box-shadow: 0 1px 0 rgba(11, 20, 36, 0.07), 0 10px 30px -18px rgba(11, 20, 36, 0.18);
 }
+.solid .nav a { color: rgba(11, 20, 36, 0.62); }
+.solid .nav a:hover, .solid .nav a.on { color: var(--ink); }
+.solid .nav a.on { box-shadow: inset 0 -2px 0 var(--blue); }
+.solid .shop { color: rgba(11, 20, 36, 0.72); }
+.solid .shop:hover { color: var(--ink); }
+.solid .burger { border-color: rgba(11, 20, 36, 0.18); }
+.solid .burger span { background: var(--ink); }
+.solid .sheet { background: rgba(246, 243, 236, 0.96); }
+.solid .sheet a:not(:global(.btn)) { color: var(--ink); border-bottom-color: rgba(11, 20, 36, 0.08); }
 .skip {
   position: absolute;
   left: 12px;

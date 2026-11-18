@@ -27,7 +27,7 @@ export default function Header() {
       <a href="#main" className={s.skip}>Skip to content</a>
       <div className={s.in}>
         <Link href="/" className={s.logo} aria-label="Think Health home">
-          <Image src="/img/logo-ondark.png" alt="Think Health" width={150} height={44} priority />
+          <Image src={solid ? "/img/logo-onlight.png" : "/img/logo-ondark.png"} alt="Think Health" width={150} height={44} priority />
         </Link>
         <nav aria-label="Main" className={s.nav}>
           {nav.map((n) => (
