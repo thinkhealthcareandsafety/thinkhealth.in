@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { nav } from "@/lib/site";
 import s from "./Header.module.css";
 
-const LIGHT_PAGES = ["/safety-packages", "/solutions", "/cpr-training", "/contact-us", "/customer-reviews", "/privacy-policy", "/returns-and-refunds", "/terms-of-services"];
+const LIGHT_PAGES = ["/safety-packages", "/cpr-training", "/contact-us", "/customer-reviews", "/privacy-policy", "/returns-and-refunds", "/terms-of-services"];
 
 export default function Header() {
   const path = usePathname();

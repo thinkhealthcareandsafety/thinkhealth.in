@@ -49,7 +49,6 @@ export default function AboutPage() {
       <Journey />
 
       <section className="fn" aria-labelledby="fn-h">
-        <span className="fn-yr" aria-hidden="true">2008</span>
         <img className="fn-cut" src="/img/about/sumit-cutout.webp" alt="Sumit Shah, Founder and CEO of Think Health" loading="lazy" />
         <div className="w fn-g">
           <div className="fn-t">
