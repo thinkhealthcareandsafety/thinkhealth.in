@@ -152,6 +152,58 @@ const ASPECT = new Set(["price", "book", "duration", "group", "onsite", "cert", 
 const PREFIX = new Set(["price", "book", "duration", "group", "onsite"]);
 const SMALL = new Set(["greet", "thanks", "bye"]);
 
+
+// Plain-language explanations for "what is ..." questions.
+const DEFS: { keys: string[]; text: string; next?: string[] }[] = [
+  { keys: ["difference", "vs", "versus"], text: "", next: [] }, // placeholder, handled below
+  { keys: ["aed", "defibrillator", "automated external defibrillator"],
+    text: "An **AED (Automated External Defibrillator)** is a portable device that checks the heart rhythm of someone in sudden cardiac arrest and, if needed, gives an electric shock to restore a normal rhythm. It speaks every step aloud, so anyone can use it. Used together with CPR in the first few minutes, it greatly improves the chance of survival.",
+    next: ["Buy an AED", "AED training", "Free AED inspection"] },
+  { keys: ["cpr", "cardiopulmonary resuscitation"],
+    text: "**CPR (Cardiopulmonary Resuscitation)** means pushing hard and fast on the centre of the chest, about 100–120 times a minute, to keep blood flowing to the brain and heart when someone's heart has stopped. You keep going until an AED or medical help takes over.",
+    next: ["CPR & AED training", "Book a session"] },
+  { keys: ["cardiac arrest", "sudden cardiac arrest", "sca"],
+    text: "**Sudden cardiac arrest** is when the heart suddenly stops pumping blood, usually because of an electrical problem. The person collapses, stops responding and isn't breathing normally. Call 112, start CPR and use an AED: every minute counts.",
+    next: ["What is an AED?", "CPR & AED training"] },
+  { keys: ["heart attack"],
+    text: "A **heart attack** is a blockage of blood flow to part of the heart muscle. The person is usually awake, often with chest pain or discomfort, and should get medical help immediately: call 112. A heart attack can lead to cardiac arrest, which is when CPR and an AED are needed.",
+    next: ["What is cardiac arrest?", "CPR & AED training"] },
+  { keys: ["first aid", "firstaid"],
+    text: "**First aid** is the immediate care you give an injured or ill person until professional help arrives: stopping bleeding, treating burns, helping someone who is choking, supporting fractures and keeping them safe.",
+    next: ["First aid training", "First aid kits"] },
+  { keys: ["bls", "basic life support"],
+    text: "**BLS (Basic Life Support)** is the American Heart Association's course in high-quality CPR, AED use and relieving choking for adults, children and infants. It's the standard for healthcare and workplace responders.",
+    next: ["CPR & AED training", "Book a session"] },
+  { keys: ["triage"],
+    text: "**Triage** is sorting casualties by how urgently they need care, so the most critical people are treated first when many are injured, for example in a factory accident or a disaster.",
+    next: ["Trauma & triage training"] },
+  { keys: ["aha", "american heart association"],
+    text: "The **American Heart Association (AHA)** publishes the science-based guidelines for CPR and emergency cardiac care used around the world. Think Health is an **AHA Authorized Training Center**.",
+    next: ["Certifications", "CPR & AED training"] },
+  { keys: ["defibrillation", "shock"],
+    text: "**Defibrillation** is an electric shock that can stop a chaotic heart rhythm so the heart can restart a normal beat. An AED decides by itself whether a shock is needed, so it won't shock someone who doesn't need it.",
+    next: ["What is an AED?", "Buy an AED"] },
+  { keys: ["ert", "emergency response team"],
+    text: "An **ERT (Emergency Response Team)** is the group of trained people on a site who respond first to medical emergencies, fires and evacuations until professional services arrive. **ActionReadyX** shows who on your ERT is available right now.",
+    next: ["Trauma & triage training", "ActionReadyX"] },
+];
+const ASK = /\b(what is|what's|whats|what are|what does|meaning of|meaning|define|definition|explain|kya hai|kya hota|kya hoti|matlab)\b/;
+
+function define(raw: string): Reply | null {
+  const q = ` ${raw} `;
+  // "difference between a heart attack and cardiac arrest"
+  if (/\b(difference|different|vs|versus)\b/.test(raw) && raw.includes("heart attack") && raw.includes("arrest")) {
+    return { text: "A **heart attack** is a blocked artery: the person is usually awake, often with chest pain, and needs a hospital fast. **Cardiac arrest** is the heart stopping: the person collapses and isn't breathing normally, and needs CPR and an AED within minutes. A heart attack can trigger a cardiac arrest. In both cases, call 112 first.", next: ["CPR & AED training", "What is an AED?"] };
+  }
+  if (!ASK.test(raw)) return null;
+  // Questions about price, buying or our details are not definitions.
+  if (/\b(price|prices|cost|costs|rate|fee|fees|kitna|buy|purchase|where|address|timing|timings|book)\b/.test(raw)) return null;
+  for (const d of DEFS.slice(1)) {
+    if (d.keys.some((k) => q.includes(` ${k} `) || q.includes(` ${k}?`) || q.includes(` an ${k}`) || q.includes(` a ${k}`))) return { text: d.text, next: d.next };
+  }
+  return null;
+}
+
 export const welcome: Reply = {
   text: "Hi, I'm **Asha**, Think Health's assistant. Ask me anything about training, AEDs, safety packages or our software.",
   next: ["Trainings", "Buy an AED", "Safety packages", "Price", "Contact sales"],
@@ -184,6 +236,8 @@ export function answer(input: string, ctx: Ctx = {}): { reply: Reply; ctx: Ctx }
   if (toks.some((w) => abuse.has(w))) {
     return { reply: { tone: "warn", text: "I'm here to help with safety, training and equipment questions, so let's keep it respectful. What can I help you with?", next: ["Trainings", "Contact sales"] }, ctx };
   }
+  const def = define(raw);
+  if (def) return { reply: def, ctx };
   const words = toks.filter((w) => !STOP.has(w)).map((w) => stem(synonyms[w] ?? w));
   const q = ` ${raw} ${words.join(" ")} `;
 
