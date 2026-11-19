@@ -7,20 +7,22 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 48px;
+  gap: 32px 64px;
+  flex-wrap: wrap;
 }
 .h2 {
   margin: 0;
-  font-size: clamp(44px, 5.6vw, 84px);
-  line-height: 0.95;
-  letter-spacing: -0.05em;
+  max-width: 16ch;
+  font-size: clamp(34px, 3.8vw, 56px);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
   font-weight: 800;
   color: var(--midnight);
 }
 .h2 span { color: var(--blue); }
 .hd p {
-  margin: 0;
-  max-width: 38ch;
+  margin: 0 0 6px;
+  max-width: 34ch;
   font-size: 18px;
   line-height: 1.6;
   color: var(--grey-1);
@@ -47,9 +49,7 @@
   cursor: pointer;
   transition: color 0.3s;
 }
-.tabs button b { font-size: 13px; color: inherit; font-variant-numeric: tabular-nums; }
 .tabs button:hover, .tabs .on { color: var(--midnight); }
-.tabs .on b { color: var(--blue); }
 .bar {
   display: block;
   flex-basis: 100%;

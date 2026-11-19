@@ -87,15 +87,15 @@ export default function Ecosystem() {
     <section ref={root} className={s.root} aria-labelledby="eco-h">
       <div className="wrap">
         <div className={s.hd}>
-          <h2 id="eco-h" className={s.h2}>Train. Equip. <span>Manage.</span></h2>
-          <p>The only company in India that trains your people, equips your sites and keeps every AED ready, all from one partner.</p>
+          <h2 id="eco-h" className={s.h2}>Everything it takes to be ready. <span>One partner.</span></h2>
+          <p>We train your people, equip your sites and keep every AED ready, so nothing is left to chance.</p>
         </div>
 
         <div className={s.tabs} role="tablist" aria-label="Train, equip, manage" onMouseEnter={() => (hold.current = true)} onMouseLeave={() => (hold.current = false)}>
           {pillars.map((x, k) => (
             <button key={x.word} type="button" role="tab" aria-selected={k === i} className={k === i ? s.on : ""} onClick={() => go(k)}>
               <span className={s.bar}><i style={{ width: k === i ? `${w}%` : k < i ? "100%" : 0 }} /></span>
-              <b>0{k + 1}</b>{x.tab}
+              {x.tab}
             </button>
           ))}
         </div>
