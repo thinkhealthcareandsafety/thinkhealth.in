@@ -120,8 +120,9 @@
 }
 .aeds {
   position: relative;
-  width: 100%;
-  height: 74%;
+  flex-shrink: 0;
+  width: 112%;
+  height: 100%;
 }
 .aeds img {
   position: absolute;
@@ -130,8 +131,9 @@
   filter: drop-shadow(0 24px 24px rgba(11, 20, 36, 0.26));
 }
 .shot {
-  width: 122%;
-  margin-bottom: 48px;
+  flex-shrink: 0;
+  width: 104%;
+  margin-bottom: 104px;
   border-radius: 10px;
   overflow: hidden;
   background: #fff;

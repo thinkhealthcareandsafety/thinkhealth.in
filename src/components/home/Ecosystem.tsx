@@ -36,9 +36,9 @@ function Figure({ k }: { k: number }) {
   if (k === 1)
     return (
       <div className={s.aeds}>
-        <Image src="/img/products/aed-philips.png" alt="Philips HeartStart AED" width={400} height={400} style={{ left: "0%", width: "36%" }} />
-        <Image src="/img/products/aed-zoll.png" alt="ZOLL AED Plus" width={400} height={400} style={{ right: "0%", width: "34%" }} />
-        <Image src="/img/products/aed-cardiac-science.png" alt="Cardiac Science Powerheart G5 AED" width={400} height={400} style={{ left: "29%", width: "42%", zIndex: 2 }} />
+        <Image src="/img/products/aed-philips.png" alt="Philips HeartStart AED" width={400} height={400} style={{ left: "0%", width: "38%" }} />
+        <Image src="/img/products/aed-zoll.png" alt="ZOLL AED Plus" width={400} height={400} style={{ right: "0%", width: "36%" }} />
+        <Image src="/img/products/aed-cardiac-science.png" alt="Cardiac Science Powerheart G5 AED" width={400} height={400} style={{ left: "27%", width: "46%", zIndex: 2 }} />
       </div>
     );
   return (
