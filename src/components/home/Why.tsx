@@ -26,7 +26,10 @@ export default function Why() {
       <div className="wrap">
         <div className={s.hd}>
           <p className={s.k}>Why Think Health</p>
-          <h2 id="why-h" className={s.h2}>When someone collapses, every minute counts. <span>Our people don&apos;t freeze.</span></h2>
+          <h2 id="why-h" className={s.h2}>
+            <svg className={s.pulse} viewBox="0 0 120 40" aria-hidden="true"><path d="M0 22h34l7-14 9 26 8-20 5 8h57" /></svg>
+            Every minute counts. <span>Our people don&apos;t freeze.</span>
+          </h2>
         </div>
 
         <div className={s.grid}>
