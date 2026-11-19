@@ -15,8 +15,17 @@
   min-height: 720px;
   border-radius: 8px;
   overflow: hidden;
-  background: var(--ink);
+  background: radial-gradient(80% 60% at 50% 30%, #0f3a63 0%, #0a2340 45%, #060b16 85%);
   color: #fff;
+}
+.trainer {
+  top: 5% !important;
+  height: 47% !important;
+  object-fit: contain;
+  object-position: 50% 100%;
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.45));
 }
 .figShade {
   position: absolute;

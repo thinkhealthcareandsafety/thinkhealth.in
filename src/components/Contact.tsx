@@ -38,7 +38,7 @@ export default function Contact({ heading = "h2" }: { heading?: "h1" | "h2" }) {
       <div className="wrap">
         <div className={s.grid}>
           <aside className={s.fig}>
-            <Image src="/img/gallery/aed-198.jpg" alt="Think Health trainers running a CPR and AED rescue drill with hotel staff" fill sizes="(max-width: 960px) 100vw, 46vw" style={{ objectFit: "cover", objectPosition: "38% 50%" }} />
+            <Image src="/img/home/trainer-cpr-cutout.png" alt="Think Health trainer performing CPR on a manikin beside an AED" fill sizes="(max-width: 960px) 100vw, 46vw" className={s.trainer} />
             <div className={s.figShade} />
             <div className={s.figIn}>
               <p className={s.rate}><b>{site.google.rating}</b><span><span className={s.stars} aria-hidden="true">★★★★★</span>{site.google.reviews} Google reviews</span></p>
