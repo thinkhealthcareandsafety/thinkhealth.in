@@ -18,7 +18,6 @@ export const photos: Photo[] = [
   { a: "cpr", src: "/img/gallery/cpr-864.jpg", ar: 0.75, place: "Michelin", cap: "Compressions, coached one to one" },
   { a: "aed", src: "/img/gallery/aed-200.jpg", ar: 1.5, place: "JW Marriott, New Delhi", cap: "CPR and AED, together" },
   { a: "scale", src: "/img/gallery/scale-714.jpg", ar: 1.333, place: "CrowdStrike", cap: "Housekeeping teams, trained" },
-  { a: "cpr", src: "/img/gallery/cpr-365.jpg", ar: 0.75, place: "Hope Foundation \u00b7 Women's Day", cap: "CPR for every woman" },
   { a: "teams", src: "/img/gallery/teams-137.jpg", ar: 1.5, place: "Courtyard by Marriott, Pune", cap: "Certified team" },
   { a: "cpr", src: "/img/gallery/cpr-452.jpg", ar: 0.75, place: "Paccar", cap: "Practice until it feels natural" },
   { a: "aed", src: "/img/gallery/aed-184.jpg", ar: 1.5, place: "JW Marriott, New Delhi", cap: "Real AED trainers" },

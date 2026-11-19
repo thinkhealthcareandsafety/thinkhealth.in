@@ -17,7 +17,7 @@
 .trp .hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(60% 75% at 72% 70%,#0B3557 0%,#0A1E33 45%,#060B16 80%)}
 .trp .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:180px;z-index:1;background:linear-gradient(0deg,#060B16 10%,rgba(6,11,22,0));pointer-events:none}
 .trp .floor{position:absolute;left:30%;right:-10%;bottom:40px;height:160px;z-index:-1;background:radial-gradient(50% 50% at 50% 50%,rgba(79,155,255,.22),rgba(79,155,255,0) 70%)}
-.trp .team{position:absolute;right:-4%;bottom:0;width:min(64%,960px);height:auto;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 14%);mask-image:linear-gradient(90deg,transparent 0%,#000 14%);z-index:0;animation:rise 1.6s cubic-bezier(.16,1,.3,1) both}
+.trp .team{position:absolute;right:4%;bottom:0;width:min(46%,700px);height:auto;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 16%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 16%,#000 86%,transparent 100%);z-index:0;animation:rise 1.6s cubic-bezier(.16,1,.3,1) both}
 @keyframes {from{transform:translateY(40px) scale(1.03)}to{transform:none}}
 .trp .hero-t{position:absolute;left:max(48px,calc((100% - 1240px)/2 + 48px));top:196px;width:min(560px,46%);z-index:2;display:flex;flex-direction:column;gap:28px}
 .trp .h1{margin:0;font-size:clamp(48px,5.6vw,86px);line-height:.96;font-weight:800;letter-spacing:-.045em}
@@ -156,7 +156,7 @@
 @media (max-width: 960px){.trp .w{padding:0 24px}
 .trp .hero{height:860px}
 .trp .hero-t{left:24px;top:132px;width:auto;right:24px}
-.trp .team{width:120%;right:-30%}
+.trp .team{width:96%;right:-14%}
 .trp .facts{display:none}
 .trp .clk .w,.trp .bk .w{grid-template-columns:1fr;gap:48px}
 .trp .poster{height:auto;display:flex;flex-direction:column;gap:24px;padding:24px 0 56px}

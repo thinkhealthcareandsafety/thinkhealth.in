@@ -32,7 +32,7 @@ export default function TrainingsPage() {
 
       <section className="hero dk" aria-labelledby="tr-h1">
         <span className="floor" />
-        <Image className="team" src="/img/trainings/trainings-hero-team.png" alt="Think Health instructor teaching a group CPR on a manikin" width={1400} height={789} priority />
+        <Image className="team" src="/img/trainings/trainings-hero-team-v2.png" alt="Think Health instructors practising CPR on a manikin" width={780} height={789} priority />
         <div className="hero-t">
           <h1 id="tr-h1" className="h1"><span>Make your</span><span>workplace</span><span>rescue-ready.</span></h1>
           <p className="lead">Certified, hands-on programs from CPR &amp; AED to fire safety and trauma response, delivered at your site by Think Health instructors.</p>
