@@ -129,7 +129,7 @@
 .abp .fn{background:var(--mist);padding:140px 0}
 .abp .fn-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:96px;align-items:start}
 .abp .fn-ph{margin:0;position:sticky;top:110px}
-.abp .fn-ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:8px;background:#fff}
+.abp .fn-ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 12%;border-radius:8px;background:#fff}
 .abp .fn-ph figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 2px 0;border-bottom:1px solid var(--line);padding-bottom:16px}
 .abp .fn-ph figcaption b{font-size:17px;font-weight:800;color:var(--ink)}
 .abp .fn-ph figcaption span{font-size:14px;color:var(--g2)}

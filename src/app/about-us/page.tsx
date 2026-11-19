@@ -32,7 +32,7 @@ export default function AboutPage() {
       <JsonLd
         data={[
           breadcrumbLd([{ name: "Home", path: "/" }, { name: "About us", path: "/about-us" }]),
-          { "@context": "https://schema.org", "@type": "Person", name: "Sumit Shah", jobTitle: "Founder & CEO", worksFor: { "@id": site.url + "/#org" }, image: site.url + "/img/about/team-sumit.jpg" },
+          { "@context": "https://schema.org", "@type": "Person", name: "Sumit Shah", jobTitle: "Founder & CEO", worksFor: { "@id": site.url + "/#org" }, image: site.url + "/img/about/sumit-founder.jpg" },
         ]}
       />
       <section className="op" aria-labelledby="ab-h1">
@@ -50,7 +50,7 @@ export default function AboutPage() {
 
       <section className="fn" aria-labelledby="fn-h"><div className="w fn-g">
         <figure className="fn-ph">
-          <img src="/img/about/team-sumit.jpg" alt="Sumit Shah, Founder and CEO of Think Health" loading="lazy" />
+          <img src="/img/about/sumit-founder.jpg" alt="Sumit Shah, Founder and CEO of Think Health" loading="lazy" />
           <figcaption><b>Sumit Shah</b><span>Founder &amp; CEO</span></figcaption>
         </figure>
         <div className="fn-t">
