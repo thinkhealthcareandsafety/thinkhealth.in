@@ -6,6 +6,7 @@ import { pageMeta, breadcrumbLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import { Journey } from "./AboutInteractive";
+import { TeamLineup } from "./TeamLineup";
 
 export const metadata: Metadata = pageMeta({
   title: "About Us: Our Story, Mission and Team",
@@ -14,14 +15,6 @@ export const metadata: Metadata = pageMeta({
   path: "/about-us",
 });
 
-const team = [
-  { name: "Ashish Dalal", role: "Head of Sales", img: "/img/about/team2-ashish.jpg", bio: "Leads sales with patience and a hunger to keep learning. Government of India experience behind his strategic thinking." },
-  { name: "Shikha Dixit", role: "Business Development Head", img: "/img/about/team2-shikha.jpg", bio: "Builds client relationships and partnerships, matching every organisation with the right safety solution." },
-  { name: "Nikita Shah", role: "Admin & Accounts Lead", img: "/img/about/team2-nikita.jpg", bio: "Six years in academic administration. Keeps operations and bookkeeping running smoothly." },
-  { name: "Arti Sirohi", role: "Customer Relationship Manager", img: "/img/about/team2-arti.jpg", bio: "Leads customer relationships with sharp intuition and a structured, process-driven approach." },
-  { name: "Priyanka", role: "AEDSmartx Manager", img: "/img/about/team2-priyanka.jpg", bio: "Runs AEDSmartx for our clients, keeping every AED, inspection and expiry on track across their sites." },
-  { name: "Shreya Gajarmal", role: "Head of Digital Marketing", img: "/img/about/team2-shreya.jpg", bio: "Pune-born, pursuing her BBA and CA. Leads social media and design." },
-];
 
 const Arrow = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
@@ -86,27 +79,9 @@ export default function AboutPage() {
       <section className="tm" aria-labelledby="team-h"><div className="w">
         <div className="tm-hd">
           <h2 id="team-h">The faces you&apos;ll <span className="r">train with.</span></h2>
-          <p>A Pune team of trainers, specialists and operators behind every program.</p>
+          <p>A Pune team of trainers, specialists and operators behind every program. Point at a face to meet them.</p>
         </div>
-        <ul className="tm-grid">
-          <li className="tm-c" tabIndex={0}>
-            <div className="tm-ph"><img src="/img/about/team2-sumit.jpg" alt="Sumit Shah, Founder and CEO of Think Health" loading="lazy" />
-              <p className="tm-bio">Building India&apos;s emergency readiness since his first CPR class in 2008.</p></div>
-            <b>Sumit Shah</b><span>Founder &amp; CEO</span>
-          </li>
-          {team.map((t) => (
-            <li key={t.name} className="tm-c" tabIndex={0}>
-              <div className="tm-ph"><img src={t.img} alt={`${t.name}, ${t.role}`} loading="lazy" />
-                <p className="tm-bio">{t.bio}</p></div>
-              <b>{t.name}</b><span>{t.role}</span>
-            </li>
-          ))}
-          <li className="tm-join">
-            <p className="tm-jk">Join us</p>
-            <p className="tm-jt">Want to help India get ready?</p>
-            <a href="mailto:sales@thinkhealth.in?subject=Careers%20at%20Think%20Health">Send us your CV &rarr;</a>
-          </li>
-        </ul>
+        <TeamLineup />
       </div></section>
 
       <section className="w acc" aria-labelledby="acc-h">

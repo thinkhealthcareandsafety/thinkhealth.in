@@ -142,7 +142,7 @@
 }
 
 /* Team: consistent portrait grid */
-.abp .tm{background:#fff;padding:128px 0 120px}
+.abp .tm{background:radial-gradient(60% 55% at 50% 62%,#FFFFFF 0%,#F4F0E8 55%,#EDE7DB 100%);padding:128px 0 96px;overflow:hidden}
 .abp .tm-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:32px 64px;flex-wrap:wrap;margin-bottom:56px}
 .abp .tm-hd h2{margin:0;font-size:clamp(36px,4.2vw,60px);line-height:1.02;letter-spacing:-.045em;font-weight:800}
 .abp .tm-hd p{margin:0;max-width:34ch;font-size:17px;line-height:1.6;color:var(--g1)}
