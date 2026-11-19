@@ -30,7 +30,7 @@ const intents: Intent[] = [
   { id: "iit", keys: ["iit", "bombay", "research", "mechanical cpr", "device", "r&d", "innovation"],
     reply: { text: "We have an exclusive R&D partnership with **IIT Bombay** to build India's first mechanical CPR device." } },
 
-  { id: "trainings", keys: ["training", "trainings", "course", "courses", "program", "programs", "programme", "class", "classes", "workshop", "learn", "teach", "session"],
+  { id: "trainings", weight: 0.6, keys: ["training", "trainings", "course", "courses", "program", "programs", "programme", "class", "classes", "workshop", "learn", "teach", "session"],
     reply: { text: "We run six programs:\n• **CPR & AED** (AHA-certified, most popular)\n• **First Aid**\n• **Emergency Response, Trauma & Triage**\n• **Fire Safety & Evacuation**\n• **Women's Safety & Self-Defense**\n• **Onsite Health Camps**\n[See all trainings](/trainings)", next: ["CPR & AED training", "Fire safety", "Book a session"] } },
   { id: "cpr", weight: 1.2, keys: ["cpr", "bls", "basic life support", "resuscitation", "chest compression", "compressions", "cpr training", "cpr & aed training"],
     reply: { text: "**CPR & AED Training** is AHA-certified and hands-on: CPR for adults, children and infants, correct AED use, real-time emergency simulations and workplace emergency protocols. Everyone practises on manikins and AED trainers. [Details](/trainings#cpr-aed)", next: ["Book a session", "Price", "Group size"] } },
@@ -95,42 +95,131 @@ const intents: Intent[] = [
   { id: "job", keys: ["job", "jobs", "career", "careers", "hiring", "vacancy", "internship", "work with you", "become trainer"],
     reply: { text: "For careers and internships, email [sales@thinkhealth.in](mailto:sales@thinkhealth.in) with your CV and the role you're interested in." } },
   { id: "bot", keys: ["are you a bot", "are you human", "who am i talking", "your name", "are you ai", "robot"],
-    reply: { text: "I'm the Think Health assistant. I answer common questions; for anything else, our sales team takes over. " + SALES } },
+    reply: { text: "I'm **Asha**, Think Health's assistant. I answer common questions; for anything else, our sales team takes over. " + SALES } },
+  { id: "aedcare", keys: ["pads", "pad", "battery", "batteries", "expiry", "expire", "expired", "maintenance", "service", "servicing", "replace", "replacement", "spare", "accessories", "cabinet", "signage"],
+    reply: { text: "AED pads and batteries expire and must be replaced on time. We supply **original pads, batteries, cabinets and signage**, and **AEDSmartx** reminds you before anything expires. [Shop accessories](https://www.buyaedindia.com) or [check an AED free](https://inspector.aedsmartx.com).", next: ["AED tracking software", "Contact sales"] } },
+  { id: "online", keys: ["online", "virtual", "e-learning", "elearning", "zoom", "remote", "blended", "video course"],
+    reply: { text: "We use **blended learning**: classroom, online and simulation. The hands-on skills part is always done in person, on manikins and AED trainers, so it sticks. [Ask about a format](/contact-us)" } },
+  { id: "kids", keys: ["child", "children", "kids", "infant", "baby", "babies", "paediatric", "pediatric", "school kids"],
+    reply: { text: "Yes. Our CPR training covers **adults, children and infants**, and we train schools: at Sanskruti School, Pune we trained every staff member and 2,500 children. [CPR & AED training](/trainings#cpr-aed)" } },
+  { id: "demo", keys: ["demo", "trial", "free trial", "walkthrough"],
+    reply: { text: "Want to see it working? **AEDSmartx** has a free trial at [aedsmartx.com](https://aedsmartx.com), the **AI Inspector** is free at [inspector.aedsmartx.com](https://inspector.aedsmartx.com), and our team can demo GateSmartX and ActionReadyX. " + SALES } },
+  { id: "partner", keys: ["dealer", "distributor", "distribution", "partnership", "reseller", "vendor", "supplier registration", "collaborate", "collaboration", "tender"],
+    reply: { text: "For partnerships, dealerships, vendor registration and tenders, our sales team will take it from here. " + SALES } },
 ];
 
 // Kept short and literal; matched on whole words only.
-const abuse = ["fuck", "fucking", "fucker", "shit", "bitch", "bastard", "asshole", "dick", "cunt", "slut", "whore", "motherfucker", "chutiya", "chutiye", "madarchod", "bhenchod", "behenchod", "bsdk", "gandu", "randi", "harami", "kamina", "mc", "bc", "lund", "lavda", "lauda", "porn", "sex", "nude"];
+const abuse = new Set(["fuck", "fucking", "fucker", "fuk", "shit", "bitch", "bastard", "asshole", "dick", "cunt", "slut", "whore", "motherfucker", "chutiya", "chutiye", "madarchod", "bhenchod", "behenchod", "bsdk", "gandu", "randi", "harami", "kamina", "mc", "bc", "lund", "lavda", "lauda", "porn", "sex", "nude", "idiot", "stupid"]);
+
+// Everyday words, Hinglish and common variants mapped onto the words our answers use.
+const synonyms: Record<string, string> = {
+  defibrillator: "aed", defibrilator: "aed", defib: "aed", aeds: "aed",
+  charges: "price", charge: "price", rate: "price", rates: "price", fees: "price", fee: "price", kitna: "price", kitne: "price", paisa: "price", paise: "price", rupees: "price", inr: "price", cost: "price", costs: "price", costing: "price", quote: "price", quotation: "price", budget: "price",
+  timing: "timings", timings: "timings",
+  kaha: "address", kahan: "address",
+  certificate: "certification", certificates: "certification", certified: "certification", certify: "certification",
+  courses: "training", course: "training", classes: "training", programme: "training", programs: "training", program: "training", sikhna: "training",
+  booking: "book", registration: "book", enroll: "book", enrol: "book", signup: "book",
+  bls: "cpr", resuscitation: "cpr",
+  extinguishers: "extinguisher",
+  apps: "software", application: "software",
+};
+
+const STOP = new Set(["the", "a", "an", "is", "are", "do", "does", "you", "your", "i", "we", "me", "my", "our", "to", "for", "of", "in", "on", "and", "or", "can", "what", "it", "this", "that", "be", "with", "about", "please", "pls", "tell", "want", "need", "know", "have", "has", "hai", "ka", "ki", "ke", "kya", "se", "mein", "ko", "u", "ur"]);
 
 const norm = (s: string) => s.toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9&'\s-]/g, " ").replace(/\s+/g, " ").trim();
+const stem = (w: string) => (w.length > 5 && w.endsWith("ing") ? w.slice(0, -3) : w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w);
+
+// Levenshtein distance within 1 (2 for long words), so typos like "certifcate" still match.
+function close(a: string, b: string) {
+  const max = Math.min(a.length, b.length) >= 8 ? 2 : 1;
+  if (Math.abs(a.length - b.length) > max) return false;
+  const d: number[][] = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++)
+    for (let j = 1; j <= b.length; j++)
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length] <= max;
+}
+
+// Topics a follow-up ("how much?", "book it") can refer back to.
+const TOPICS: Record<string, string> = {
+  cpr: "CPR & AED Training", firstaid: "First Aid Training", trauma: "Emergency Response, Trauma & Triage", fire: "fire safety",
+  selfdef: "Women's Safety & Self-Defense", camp: "Onsite Health Camps", aed: "AEDs", kits: "trauma and first-aid kits",
+  packages: "safety packages", software: "our software", inspector: "AEDSmartx Inspector", gate: "GateSmartX", actionready: "ActionReadyX", aedcare: "AED pads and batteries",
+};
+const ASPECT = new Set(["price", "book", "duration", "group", "onsite", "cert", "demo", "online", "kids", "aedcare"]);
+const PREFIX = new Set(["price", "book", "duration", "group", "onsite"]);
+const SMALL = new Set(["greet", "thanks", "bye"]);
 
 export const welcome: Reply = {
-  text: "Hi, I'm the Think Health assistant. Ask me about training, AEDs, safety packages or our software.",
+  text: "Hi, I'm **Asha**, Think Health's assistant. Ask me anything about training, AEDs, safety packages or our software.",
   next: ["Trainings", "Buy an AED", "Safety packages", "Price", "Contact sales"],
 };
 
-export function answer(input: string): Reply {
-  const q = ` ${norm(input)} `;
-  if (!q.trim()) return welcome;
-  const words = new Set(q.trim().split(" "));
-  if (abuse.some((w) => words.has(w))) {
-    return { tone: "warn", text: "I'm here to help with safety, training and equipment questions, so let's keep it respectful. What can I help you with?", next: ["Trainings", "Contact sales"] };
-  }
-  let best: Intent | null = null;
-  let top = 0;
-  for (const it of intents) {
-    let sc = 0;
-    for (const k of it.keys) {
-      const hit = k.includes(" ") ? q.includes(` ${k} `) || q.includes(` ${k}`) : words.has(k) || (k.length >= 5 && [...words].some((w) => w.length >= 5 && w.startsWith(k)));
-      if (hit) sc += k.includes(" ") ? 2 : 1;
+export type Ctx = { topic?: string };
+
+function score(q: string, words: string[], it: Intent) {
+  let sc = 0;
+  const seen = new Set<string>();
+  for (const k0 of it.keys) {
+    const k = norm(k0);
+    if (k.includes(" ")) {
+      if (q.includes(` ${k} `)) sc += 2.2;
+      continue;
     }
-    sc *= it.weight ?? 1;
-    if (sc > top) { top = sc; best = it; }
+    const ks = stem(synonyms[k] ?? k);
+    if (seen.has(ks)) continue;
+    seen.add(ks);
+    if (words.includes(ks)) sc += 1;
+    else if (ks.length >= 5 && words.some((w) => w.length >= 5 && (w.startsWith(ks) || close(w, ks)))) sc += 0.8;
   }
-  // Small talk only wins when the message is small talk.
-  if (best && ["greet", "thanks"].includes(best.id) && words.size > 4 && top < 2) best = null;
-  if (best && top > 0) return best.reply;
-  return {
-    text: "I don't have an answer for that yet, but our sales team will. " + SALES,
-    next: ["Trainings", "Safety packages", "Book a session"],
-  };
+  return sc * (it.weight ?? 1);
+}
+
+export function answer(input: string, ctx: Ctx = {}): { reply: Reply; ctx: Ctx } {
+  const raw = norm(input);
+  if (!raw) return { reply: welcome, ctx };
+  const toks = raw.split(" ");
+  if (toks.some((w) => abuse.has(w))) {
+    return { reply: { tone: "warn", text: "I'm here to help with safety, training and equipment questions, so let's keep it respectful. What can I help you with?", next: ["Trainings", "Contact sales"] }, ctx };
+  }
+  const words = toks.filter((w) => !STOP.has(w)).map((w) => stem(synonyms[w] ?? w));
+  const q = ` ${raw} ${words.join(" ")} `;
+
+  const ranked = intents
+    .map((it) => ({ it, sc: score(q, words, it) }))
+    .filter((r) => r.sc > 0)
+    .sort((a, b) => b.sc - a.sc);
+
+  // Small talk only wins when the whole message is small talk.
+  const real = ranked.filter((r) => !SMALL.has(r.it.id) || words.length <= 3);
+  const best = real[0];
+
+  if (!best) {
+    const hint = ctx.topic ? ` Or ask me more about **${TOPICS[ctx.topic]}**.` : "";
+    return { reply: { text: "I don't have an answer for that yet, but our sales team will. " + SALES + hint, next: ["Trainings", "Safety packages", "Book a session"] }, ctx };
+  }
+
+  // Aspect questions (price, duration, booking, kids, online...) win over the topic
+  // they are about, and are answered for that topic.
+  const aspect = real.find((r) => ASPECT.has(r.it.id) && r.sc >= 1);
+  const topics = real.filter((r) => TOPICS[r.it.id]);
+  if (aspect && best.it.id !== "emergency" && !(aspect.it.id === "onsite" && best.it.id === "where")) {
+    const named = topics.filter((r) => r.sc >= topics[0].sc * 0.6).slice(0, 2).map((r) => r.it.id);
+    const ts = named.length ? named : ctx.topic ? [ctx.topic] : [];
+    const label = ts.map((x) => `**${TOPICS[x]}**`).join(" and ");
+    const text = ts.length && PREFIX.has(aspect.it.id) ? `For ${label}: ${aspect.it.reply.text}` : aspect.it.reply.text;
+    return { reply: { ...aspect.it.reply, text }, ctx: ts.length ? { topic: ts[0] } : ctx };
+  }
+
+  const id = best.it.id;
+  const nextCtx: Ctx = TOPICS[id] ? { topic: id } : ctx;
+
+  // Two clear, different questions in one message get both answers.
+  const second = real.find((r) => r.it.id !== id && !SMALL.has(r.it.id) && r.sc >= best.sc * 0.8 && r.sc >= 1);
+  if (second && id !== "emergency") {
+    return { reply: { text: `${best.it.reply.text}\n\n${second.it.reply.text}`, tone: best.it.reply.tone, next: second.it.reply.next ?? best.it.reply.next }, ctx: nextCtx };
+  }
+  return { reply: best.it.reply, ctx: nextCtx };
 }
