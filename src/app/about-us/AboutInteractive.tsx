@@ -30,8 +30,11 @@ function Visual({ c, on }: { c: Chapter; on: boolean }) {
 
 export function Journey() {
   const wrap = useRef<HTMLDivElement>(null);
-  const [i, setI] = useState(0);
+  const track = useRef<HTMLDivElement>(null);
+  const [x, setX] = useState(0);
   const [p, setP] = useState(0);
+  const [i, setI] = useState(0);
+  const [h, setH] = useState<number | null>(null);
   const [desk, setDesk] = useState(true);
 
   useEffect(() => {
@@ -42,40 +45,61 @@ export function Journey() {
     return () => m.removeEventListener("change", f);
   }, []);
 
-  // Scroll drives the story on desktop: each chapter owns an equal slice of the pinned section.
+  // Vertical scroll slides the row of chapters sideways, one continuous motion.
   useEffect(() => {
     if (!desk) return;
     let raf = 0;
+    let dist = 0;
+    const measure = () => {
+      const tr = track.current;
+      if (!tr) return;
+      dist = Math.max(0, tr.scrollWidth - window.innerWidth);
+      setH(dist + window.innerHeight);
+    };
     const on = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
         const el = wrap.current;
-        if (!el) return;
-        const total = el.offsetHeight - window.innerHeight;
-        const prog = Math.min(1, Math.max(0, -el.getBoundingClientRect().top / total));
+        const tr = track.current;
+        if (!el || !tr) return;
+        const prog = dist ? Math.min(1, Math.max(0, -el.getBoundingClientRect().top / dist)) : 0;
         setP(prog);
-        setI(Math.min(C.length - 1, Math.floor(prog * C.length)));
+        setX(-prog * dist);
+        // the chapter whose card is nearest the centre of the screen, from layout maths
+        const mid = window.innerWidth / 2;
+        const nx = -prog * dist;
+        let best = 0, bd = Infinity;
+        Array.from(tr.children).forEach((c, k) => {
+          const el2 = c as HTMLElement;
+          const d = Math.abs(el2.offsetLeft + el2.offsetWidth / 2 + nx - mid);
+          if (d < bd) { bd = d; best = k; }
+        });
+        if (prog > 0.97) best = tr.children.length - 1;
+        if (prog < 0.03) best = 0;
+        setI(best);
       });
     };
+    measure();
     on();
+    const onResize = () => { measure(); on(); };
     window.addEventListener("scroll", on, { passive: true });
-    window.addEventListener("resize", on);
+    window.addEventListener("resize", onResize);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("scroll", on);
-      window.removeEventListener("resize", on);
+      window.removeEventListener("resize", onResize);
     };
   }, [desk]);
 
   const jump = (k: number) => {
     const el = wrap.current;
-    if (!el) return;
-    const total = el.offsetHeight - window.innerHeight;
-    const top = el.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: top + (total * (k + 0.35)) / C.length, behavior: "smooth" });
+    const tr = track.current;
+    if (!el || !tr) return;
+    const card = tr.children[k] as HTMLElement;
+    const dist = Math.max(0, tr.scrollWidth - window.innerWidth);
+    const target = Math.min(dist, Math.max(0, card.offsetLeft + card.offsetWidth / 2 - window.innerWidth / 2));
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + target, behavior: "smooth" });
   };
-
-  const c = C[i];
 
   return (
     <section className={s.root} aria-labelledby="jr-h">
@@ -85,35 +109,42 @@ export function Journey() {
       </div>
 
       {desk ? (
-        <div ref={wrap} className={s.scroller} style={{ height: `${C.length * 85 + 15}vh` }}>
+        <div ref={wrap} className={s.scroller} style={{ height: h ?? undefined }}>
           <div className={s.pin}>
-            <div className={`wrap ${s.stage}`}>
-              <div className={s.text}>
-                <div className={s.yearBox} aria-hidden="true">
-                  <span key={c.y} className={`${s.year} ${c.y === "Today" ? s.today : ""}`}>{c.y}</span>
-                </div>
-                <div key={`t${i}`} className={s.copy} aria-live="polite">
-                  <p className={s.kick}>{c.k}</p>
-                  <h3>{c.t}</h3>
-                  <p className={s.para}>{c.p}</p>
-                  {c.stats && (
-                    <dl className={s.stats}>
-                      {c.stats.map(([n, l]) => <div key={l}><dd>{n}</dd><dt>{l}</dt></div>)}
-                    </dl>
-                  )}
-                </div>
-              </div>
-              <div className={s.visuals}>
-                {C.map((x, k) => <Visual key={x.y} c={x} on={k === i} />)}
-              </div>
+            <div ref={track} className={s.row} style={{ transform: `translate3d(${x}px,0,0)` }}>
+              {C.map((c, k) => (
+                <article key={c.y} className={`${s.card} ${k === i ? s.cardOn : ""} ${c.shot ? s.cardShot : ""}`}>
+                  <div className={s.ph}>
+                    {c.shot ? (
+                      <div className={s.frame}><Image src={c.img} alt={c.alt} width={900} height={486} sizes="40vw" style={{ width: "100%", height: "auto" }} /></div>
+                    ) : (
+                      <Image src={c.img} alt={c.alt} fill sizes="(max-width: 1400px) 46vw, 640px" className={`${s.img} ${c.bw ? s.bw : ""}`} />
+                    )}
+                    <span className={s.where}>{c.where}</span>
+                  </div>
+                  <div className={s.body}>
+                    <div className={s.meta}>
+                      <span className={`${s.cy} ${c.y === "Today" ? s.today : ""}`}>{c.y}</span>
+                      <span className={s.kick}>{c.k}</span>
+                    </div>
+                    <h3>{c.t}</h3>
+                    <p className={s.para}>{c.p}</p>
+                    {c.stats && (
+                      <dl className={s.stats}>
+                        {c.stats.map(([n, l]) => <div key={l}><dd>{n}</dd><dt>{l}</dt></div>)}
+                      </dl>
+                    )}
+                  </div>
+                </article>
+              ))}
             </div>
 
             <div className={`wrap ${s.railWrap}`}>
               <div className={s.rail} role="tablist" aria-label="Our story by year">
-                <span className={s.track}><i style={{ transform: `scaleX(${p})` }} /></span>
-                {C.map((x, k) => (
-                  <button key={x.y} type="button" role="tab" aria-selected={k === i} className={k === i ? s.cur : k < i ? s.past : ""} onClick={() => jump(k)} style={{ left: `${(k / (C.length - 1)) * 100}%` }}>
-                    <i />{x.y}
+                <span className={s.track2}><i style={{ transform: `scaleX(${p})` }} /></span>
+                {C.map((c, k) => (
+                  <button key={c.y} type="button" role="tab" aria-selected={k === i} className={k === i ? s.cur : k < i ? s.past : ""} onClick={() => jump(k)} style={{ left: `${(k / (C.length - 1)) * 100}%` }}>
+                    <i />{c.y}
                   </button>
                 ))}
               </div>
@@ -122,16 +153,16 @@ export function Journey() {
         </div>
       ) : (
         <ol className={`wrap ${s.list}`}>
-          {C.map((x) => (
-            <li key={x.y} className={s.item}>
-              <span className={`${s.year} ${s.yearSm} ${x.y === "Today" ? s.today : ""}`}>{x.y}</span>
-              <div className={s.itemVis}><Visual c={x} on /></div>
-              <p className={s.kick}>{x.k}</p>
-              <h3>{x.t}</h3>
-              <p className={s.para}>{x.p}</p>
-              {x.stats && (
+          {C.map((c) => (
+            <li key={c.y} className={s.item}>
+              <span className={`${s.year} ${s.yearSm} ${c.y === "Today" ? s.today : ""}`}>{c.y}</span>
+              <div className={s.itemVis}><Visual c={c} on /></div>
+              <p className={s.kick}>{c.k}</p>
+              <h3>{c.t}</h3>
+              <p className={s.para}>{c.p}</p>
+              {c.stats && (
                 <dl className={s.stats}>
-                  {x.stats.map(([n, l]) => <div key={l}><dd>{n}</dd><dt>{l}</dt></div>)}
+                  {c.stats.map(([n, l]) => <div key={l}><dd>{n}</dd><dt>{l}</dt></div>)}
                 </dl>
               )}
             </li>
