@@ -16,6 +16,7 @@
 .col img {
   height: 40px;
   width: auto;
+  align-self: flex-start;
 }
 .col p,
 .col address {

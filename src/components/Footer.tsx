@@ -18,7 +18,7 @@ export default function Footer() {
       <div className="wrap">
         <div className={s.cols}>
           <div className={s.col}>
-            <Image src="/img/logo-onlight.png" alt="Think Health" width={150} height={44} />
+            <Image src="/img/logo-onlight.png" alt="Think Health" width={150} height={44} style={{ height: 38, width: "auto" }} />
             <p>India&apos;s CPR &amp; AED training partner since 2011. 70,000+ people trained across India and South Asia.</p>
             <div className={s.social}>
               <a href="https://www.linkedin.com/in/thinkhealth/" target="_blank" rel="noopener">LinkedIn</a>
