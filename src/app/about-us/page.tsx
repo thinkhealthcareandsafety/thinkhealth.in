@@ -15,11 +15,12 @@ export const metadata: Metadata = pageMeta({
 });
 
 const team = [
-  { name: "Ashish Dalal", role: "Head of Sales", img: "/img/about/team-ashish.jpg", bio: "Leads sales with patience and a hunger to keep learning. Government of India experience behind his strategic thinking." },
-  { name: "Shikha Dixit", role: "Business Development Head", img: "/img/about/team-shikha.jpg", bio: "Builds client relationships and partnerships, matching every organisation with the right safety solution." },
-  { name: "Nikita Shah", role: "Admin & Accounts Lead", img: "/img/about/team-nikita.jpg", bio: "Six years in academic administration. Keeps operations and bookkeeping running smoothly." },
-  { name: "Arti Sirohi", role: "Customer Relationship Manager", img: "/img/about/team-arti.jpg", bio: "Leads customer relationships with sharp intuition and a structured, process-driven approach." },
-  { name: "Shreya Gajarmal", role: "Head of Digital Marketing", img: "/img/about/team-shreya.jpg", bio: "Pune-born, pursuing her BBA and CA. Leads social media and design." },
+  { name: "Ashish Dalal", role: "Head of Sales", img: "/img/about/team2-ashish.jpg", bio: "Leads sales with patience and a hunger to keep learning. Government of India experience behind his strategic thinking." },
+  { name: "Shikha Dixit", role: "Business Development Head", img: "/img/about/team2-shikha.jpg", bio: "Builds client relationships and partnerships, matching every organisation with the right safety solution." },
+  { name: "Nikita Shah", role: "Admin & Accounts Lead", img: "/img/about/team2-nikita.jpg", bio: "Six years in academic administration. Keeps operations and bookkeeping running smoothly." },
+  { name: "Arti Sirohi", role: "Customer Relationship Manager", img: "/img/about/team2-arti.jpg", bio: "Leads customer relationships with sharp intuition and a structured, process-driven approach." },
+  { name: "Priyanka", role: "AEDSmartx Manager", img: "/img/about/team2-priyanka.jpg", bio: "Runs AEDSmartx for our clients, keeping every AED, inspection and expiry on track across their sites." },
+  { name: "Shreya Gajarmal", role: "Head of Digital Marketing", img: "/img/about/team2-shreya.jpg", bio: "Pune-born, pursuing her BBA and CA. Leads social media and design." },
 ];
 
 const Arrow = () => (
@@ -82,15 +83,31 @@ export default function AboutPage() {
         </ul>
       </div></section>
 
-      <section aria-labelledby="team-h">
-        <div className="w th"><h2 id="team-h">The faces you&apos;ll <span className="r">train with.</span></h2><p>A Pune team of trainers, specialists and operators behind every program. Hover a face to meet them.</p></div>
-        <div className="reel">
-          <div className="m ceo" tabIndex={0}><img src="/img/about/team-sumit.jpg" alt="Sumit Shah, Founder and CEO of Think Health" /><div className="cap"><b>Sumit Shah</b><span>Founder &amp; CEO</span><p>Entrepreneurial drive with a deep commitment to health and safety innovation. Building India&apos;s emergency readiness since his first CPR class in 2008.</p></div></div>
-          {team.map((t) => (
-            <div key={t.name} className="m" tabIndex={0}><img src={t.img} alt={`${t.name}, ${t.role}`} loading="lazy" /><div className="cap"><b>{t.name}</b><span>{t.role}</span><p>{t.bio}</p></div></div>
-          ))}
+      <section className="tm" aria-labelledby="team-h"><div className="w">
+        <div className="tm-hd">
+          <h2 id="team-h">The faces you&apos;ll <span className="r">train with.</span></h2>
+          <p>A Pune team of trainers, specialists and operators behind every program.</p>
         </div>
-      </section>
+        <ul className="tm-grid">
+          <li className="tm-c" tabIndex={0}>
+            <div className="tm-ph"><img src="/img/about/team2-sumit.jpg" alt="Sumit Shah, Founder and CEO of Think Health" loading="lazy" />
+              <p className="tm-bio">Building India&apos;s emergency readiness since his first CPR class in 2008.</p></div>
+            <b>Sumit Shah</b><span>Founder &amp; CEO</span>
+          </li>
+          {team.map((t) => (
+            <li key={t.name} className="tm-c" tabIndex={0}>
+              <div className="tm-ph"><img src={t.img} alt={`${t.name}, ${t.role}`} loading="lazy" />
+                <p className="tm-bio">{t.bio}</p></div>
+              <b>{t.name}</b><span>{t.role}</span>
+            </li>
+          ))}
+          <li className="tm-join">
+            <p className="tm-jk">Join us</p>
+            <p className="tm-jt">Want to help India get ready?</p>
+            <a href="mailto:sales@thinkhealth.in?subject=Careers%20at%20Think%20Health">Send us your CV &rarr;</a>
+          </li>
+        </ul>
+      </div></section>
 
       <section className="w acc" aria-labelledby="acc-h">
         <div className="acc-row">
