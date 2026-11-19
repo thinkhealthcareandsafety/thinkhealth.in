@@ -1,0 +1,240 @@
+.root {
+  position: relative;
+  background: radial-gradient(70% 60% at 75% 40%, #0c2440 0%, #07142a 45%, #060b16 80%);
+  color: #fff;
+  padding-top: 140px;
+}
+
+/* Intro */
+.intro { padding-bottom: 24px; }
+.k {
+  margin: 0 0 20px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red2, #6ccbff);
+}
+.h2 {
+  margin: 0;
+  max-width: 15ch;
+  font-size: clamp(40px, 5.4vw, 84px);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  font-weight: 800;
+}
+.h2 span { color: rgba(255, 255, 255, 0.45); }
+
+/* Pinned, scroll-driven stage */
+.scroller { position: relative; }
+.pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 680px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 40px;
+  padding-top: 72px;
+  overflow: hidden;
+}
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 72px;
+  align-items: center;
+  width: 100%;
+}
+.text { position: relative; }
+.yearBox {
+  height: clamp(110px, 13vw, 190px);
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+.year {
+  display: block;
+  font-size: clamp(110px, 13vw, 190px);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #fff 30%, rgba(255, 255, 255, 0.55));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: yearIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.today {
+  background: linear-gradient(180deg, #6ccbff 30%, rgba(108, 203, 255, 0.55));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.copy { animation: copyIn 0.8s 0.08s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.kick {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red2, #6ccbff);
+}
+.copy h3, .item h3 {
+  margin: 0;
+  font-size: clamp(28px, 2.7vw, 42px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+  text-wrap: balance;
+}
+.para {
+  margin: 18px 0 0;
+  max-width: 34em;
+  font-size: 18px;
+  line-height: 1.65;
+  color: rgba(235, 243, 255, 0.72);
+}
+.stats {
+  display: flex;
+  gap: 36px;
+  margin: 30px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+.stats div { display: flex; flex-direction: column; gap: 6px; }
+.stats dd { margin: 0; font-size: 34px; font-weight: 800; letter-spacing: -0.04em; color: #fff; }
+.stats dt { font-size: 13px; color: rgba(235, 243, 255, 0.6); }
+
+/* Visuals: stacked, crossfading frames */
+.visuals {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  max-height: 62vh;
+  width: 100%;
+}
+.vis {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0b1424;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.9s ease, transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 60px 120px -50px rgba(0, 0, 0, 0.8);
+}
+.vis.on { opacity: 1; transform: none; }
+.img { object-fit: cover; }
+.bw { filter: grayscale(1) contrast(1.08) brightness(0.9); }
+.shot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(70% 70% at 50% 40%, #0f3a63, #081527 75%);
+}
+.frame {
+  width: 86%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.7);
+}
+.where {
+  position: absolute;
+  left: 18px;
+  bottom: 16px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  background: rgba(6, 11, 22, 0.72);
+  backdrop-filter: blur(8px);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Progress rail: fills continuously with scroll */
+.railWrap { width: 100%; }
+.rail { position: relative; height: 52px; margin: 0 24px; }
+.track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 7px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+.track i {
+  display: block;
+  height: 100%;
+  background: var(--red2, #6ccbff);
+  transform-origin: 0 50%;
+}
+.rail button {
+  position: absolute;
+  top: 0;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 700 13px var(--font-manrope), system-ui, sans-serif;
+  color: rgba(255, 255, 255, 0.42);
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.rail button i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #060b16;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  transition: background 0.3s, border-color 0.3s, transform 0.3s;
+}
+.rail button:hover, .rail .past, .rail .cur { color: #fff; }
+.rail .past i { background: var(--red2, #6ccbff); border-color: var(--red2, #6ccbff); }
+.rail .cur i { background: var(--red2, #6ccbff); border-color: #fff; transform: scale(1.3); box-shadow: 0 0 0 6px rgba(108, 203, 255, 0.18); }
+
+@keyframes yearIn { from { transform: translateY(70%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes copyIn { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Phones: a calm vertical timeline */
+.list {
+  list-style: none;
+  margin: 0;
+  padding-top: 48px;
+  padding-bottom: 96px;
+}
+.item {
+  position: relative;
+  padding: 0 0 56px 26px;
+  border-left: 2px solid rgba(108, 203, 255, 0.35);
+}
+.item::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 14px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--red2, #6ccbff);
+}
+.item:last-child { padding-bottom: 0; }
+.yearSm { font-size: 64px; animation: none; margin-bottom: 18px; }
+.itemVis { position: relative; aspect-ratio: 4 / 3; margin-bottom: 22px; }
+.item .para { font-size: 16px; }
+.item .stats { gap: 22px; flex-wrap: wrap; }
+.item .stats dd { font-size: 26px; }
+
+@media (max-width: 960px) {
+  .root { padding-top: 96px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .year, .copy { animation: none; }
+  .vis { transition: opacity 0.2s; transform: none; }
+}
