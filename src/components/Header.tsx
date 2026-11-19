@@ -48,7 +48,7 @@ export default function Header() {
           ))}
         </nav>
         <div className={s.right}>
-          <a href="https://www.buyaedindia.com" className={s.shop} target="_blank" rel="noopener">Shop AEDs</a>
+          <a href="https://www.buyaedindia.com" className={s.shop} target="_blank" rel="noopener">Shop AEDs <span aria-hidden="true">↗</span></a>
           <Link href="/contact-us" className="btn" style={{ height: 44, padding: "0 20px", fontSize: 14 }}>Contact us</Link>
           <button className={s.burger} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
             <span /><span />

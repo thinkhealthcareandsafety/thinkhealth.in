@@ -34,10 +34,9 @@ export const site = {
 };
 
 export const nav = [
-  { href: "/", label: "Home" },
-  { href: "/about-us", label: "About" },
   { href: "/trainings", label: "Trainings" },
-  { href: "/safety-packages", label: "Safety packages" },
+  { href: "/safety-packages", label: "Packages" },
   { href: "/solutions", label: "Software" },
   { href: "/gallery", label: "Gallery" },
+  { href: "/about-us", label: "About" },
 ];

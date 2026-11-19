@@ -55,9 +55,10 @@
 }
 .nav {
   display: flex;
-  gap: 30px;
+  gap: 36px;
   font-size: 15px;
   font-weight: 600;
+  letter-spacing: -0.005em;
 }
 .nav a {
   color: rgba(255, 255, 255, 0.76);
@@ -79,7 +80,11 @@
 }
 .shop {
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
+  padding-right: 22px;
+  margin-right: 2px;
+  border-right: 1px solid currentColor;
+  border-right-color: rgba(127, 127, 127, 0.35);
   color: rgba(255, 255, 255, 0.82);
   text-decoration: none;
 }
