@@ -28,37 +28,44 @@
   color: var(--grey-1);
 }
 
-/* Text tabs with progress lines */
+/* Tabs: one underline glides to the active label and fills as it plays */
 .tabs {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
   margin-top: 56px;
+  border-bottom: 1px solid var(--line-2);
 }
 .tabs button {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 10px;
-  padding: 0;
+  padding: 0 0 18px;
   border: 0;
   background: none;
   text-align: left;
-  font: 700 16px/1.3 var(--font-manrope), system-ui, sans-serif;
+  font: 700 17px/1.3 var(--font-manrope), system-ui, sans-serif;
   color: var(--grey-3);
   cursor: pointer;
-  transition: color 0.3s;
+  transition: color 0.4s ease;
 }
 .tabs button:hover, .tabs .on { color: var(--midnight); }
-.bar {
-  display: block;
-  flex-basis: 100%;
+.ind {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: calc(100% / 3);
   height: 2px;
-  margin-bottom: 14px;
-  background: var(--line-2);
-  overflow: hidden;
+  transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
 }
-.bar i { display: block; height: 100%; background: var(--blue); }
+.ind::before { content: ""; position: absolute; inset: 0; right: 24px; background: rgba(0, 134, 196, 0.18); }
+.ind i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  right: 24px;
+  background: var(--blue);
+  transform-origin: 0 50%;
+  transition: transform 0.12s linear;
+}
 
 /* Poster: giant word behind the figure */
 .poster {
@@ -170,8 +177,8 @@
 @media (max-width: 960px) {
   .root { padding: 88px 0 48px; }
   .hd { flex-direction: column; align-items: flex-start; gap: 20px; }
-  .tabs { gap: 12px; margin-top: 40px; }
-  .tabs button { font-size: 13px; }
+  .tabs { margin-top: 40px; }
+  .tabs button { font-size: 13px; padding-bottom: 14px; }
   .poster { height: auto; display: flex; flex-direction: column; gap: 24px; padding: 24px 0 24px; }
   .word { position: static; translate: none; font-size: 22vw !important; text-align: center; }
   .shadow { display: none; }

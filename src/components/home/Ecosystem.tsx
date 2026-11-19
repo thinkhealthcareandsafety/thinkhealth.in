@@ -94,10 +94,12 @@ export default function Ecosystem() {
         <div className={s.tabs} role="tablist" aria-label="Train, equip, manage" onMouseEnter={() => (hold.current = true)} onMouseLeave={() => (hold.current = false)}>
           {pillars.map((x, k) => (
             <button key={x.word} type="button" role="tab" aria-selected={k === i} className={k === i ? s.on : ""} onClick={() => go(k)}>
-              <span className={s.bar}><i style={{ width: k === i ? `${w}%` : k < i ? "100%" : 0 }} /></span>
               {x.tab}
             </button>
           ))}
+          <span className={s.ind} style={{ transform: `translateX(${i * 100}%)` }} aria-hidden="true">
+            <i style={{ transform: `scaleX(${w / 100})` }} />
+          </span>
         </div>
 
         <div className={s.poster} role="tabpanel" key={p.word} onMouseEnter={() => (hold.current = true)} onMouseLeave={() => (hold.current = false)}>
