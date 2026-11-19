@@ -10,7 +10,7 @@
 .meta { font-size: 14px; color: #8C909A; margin: 18px 0 0; }
 
 /* Legal prose */
-.prose { max-width: 760px; padding: 64px 0 120px; color: #2B303B; font-size: 16.5px; line-height: 1.75; }
+.prose { overflow-wrap: anywhere; max-width: 760px; padding: 64px 0 120px; color: #2B303B; font-size: 16.5px; line-height: 1.75; }
 .prose h2 { font-size: 22px; letter-spacing: -.02em; line-height: 1.3; margin: 48px 0 12px; color: var(--midnight, #060B16); }
 .prose h2:first-child { margin-top: 0; }
 .prose p { margin: 0 0 16px; }
