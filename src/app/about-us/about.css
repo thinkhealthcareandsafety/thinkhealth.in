@@ -124,3 +124,25 @@
 @media (prefers-reduced-motion: reduce){.abp *{animation:none !important;transition:none !important}
 .abp .h1 span{clip-path:none}
 .abp .op-sub{opacity:1}}
+
+/* Founder's note */
+.abp .fn{background:var(--mist);padding:140px 0}
+.abp .fn-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:96px;align-items:start}
+.abp .fn-ph{margin:0;position:sticky;top:110px}
+.abp .fn-ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:8px;background:#fff}
+.abp .fn-ph figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 2px 0;border-bottom:1px solid var(--line);padding-bottom:16px}
+.abp .fn-ph figcaption b{font-size:17px;font-weight:800;color:var(--ink)}
+.abp .fn-ph figcaption span{font-size:14px;color:var(--g2)}
+.abp .fn-k{margin:0 0 28px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.abp .fn-q{margin:0;padding:0;border:0}
+.abp .fn-q p{margin:0 0 22px;font-size:19px;line-height:1.7;color:var(--g1);max-width:36em}
+.abp .fn-q .fn-lead{margin-bottom:36px;font-size:clamp(30px,3.2vw,46px);line-height:1.12;font-weight:800;letter-spacing:-.035em;color:var(--ink);text-wrap:balance}
+.abp .fn-sign{display:flex;flex-direction:column;gap:6px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.abp .fn-sig{font-size:30px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.abp .fn-sign span:last-child{font-size:14px;color:var(--g2)}
+@media (max-width:960px){
+  .abp .fn{padding:96px 0}
+  .abp .fn-g{grid-template-columns:1fr;gap:40px}
+  .abp .fn-ph{position:static;max-width:420px}
+  .abp .fn-q p{font-size:17px}
+}

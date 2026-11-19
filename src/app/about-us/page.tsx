@@ -48,6 +48,25 @@ export default function AboutPage() {
 
       <Journey />
 
+      <section className="fn" aria-labelledby="fn-h"><div className="w fn-g">
+        <figure className="fn-ph">
+          <img src="/img/about/team-sumit.jpg" alt="Sumit Shah, Founder and CEO of Think Health" loading="lazy" />
+          <figcaption><b>Sumit Shah</b><span>Founder &amp; CEO</span></figcaption>
+        </figure>
+        <div className="fn-t">
+          <h2 id="fn-h" className="fn-k">A note from our founder</h2>
+          <blockquote className="fn-q">
+            <p className="fn-lead">&ldquo;Like most people, I had never even heard of CPR, let alone how to perform it.&rdquo;</p>
+            <p>In 2006 I saw someone collapse, and I saw everyone around him freeze. Nobody knew what to do, and neither did I. That feeling never left me.</p>
+            <p>Two years later I took my first CPR class. It showed me how much a little knowledge and a little practice can do: ordinary people doing something extraordinary in the minutes before help arrives.</p>
+            <p>That is why we started Think Health in 2011. Not just to run classes, but to make readiness complete: people who are trained, equipment that is original and in place, and systems that keep every AED ready to use.</p>
+            <p>More than 70,000 people have trained with us since. Every one of them is someone who will not freeze.</p>
+            <p>My promise to every organisation we work with is simple. When the moment comes, your people will know what to do.</p>
+          </blockquote>
+          <div className="fn-sign"><span className="fn-sig">Sumit Shah</span><span>Founder &amp; CEO, Think Health</span></div>
+        </div>
+      </div></section>
+
       <section className="vis" aria-labelledby="vis-h"><div className="w">
         <h2 id="vis-h" className="sr-only">Our vision and values</h2>
         <p className="vq">We&apos;re building a cardiac-safe society, where every individual is empowered, every workplace is prepared, and <span className="r">every second truly counts.</span></p>
