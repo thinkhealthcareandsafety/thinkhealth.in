@@ -70,13 +70,16 @@ export default function AboutPage() {
       </section>
 
       <section className="vis" aria-labelledby="vis-h"><div className="w">
-        <h2 id="vis-h" className="sr-only">Our vision and values</h2>
-        <p className="vq">We&apos;re building a cardiac-safe society, where every individual is empowered, every workplace is prepared, and <span className="r">every second truly counts.</span></p>
-        <div className="vals">
-          <div><h3>Educate</h3><p>Lifesaving skills for individuals and organisations that go beyond compliance.</p></div>
-          <div><h3>Innovate</h3><p>Cutting-edge technology, world-class equipment and smarter systems in every training.</p></div>
-          <div><h3>Acknowledge</h3><p>Recognising the people, partners and communities who make tomorrow safer.</p></div>
+        <div className="vis-top">
+          <p className="vis-k">Our vision</p>
+          <h2 id="vis-h" className="vq">A cardiac-safe <span className="r">India.</span></h2>
+          <p className="vis-sub">Where every individual is empowered, every workplace is prepared, and every second truly counts.</p>
         </div>
+        <ul className="vals" aria-label="Our values">
+          <li><span className="vw">Educate</span><p>Lifesaving skills for individuals and organisations that go beyond compliance.</p></li>
+          <li><span className="vw">Innovate</span><p>Modern technology, world-class equipment and smarter systems in every training.</p></li>
+          <li><span className="vw">Acknowledge</span><p>Recognising the people, partners and communities who make tomorrow safer.</p></li>
+        </ul>
       </div></section>
 
       <section aria-labelledby="team-h">
