@@ -161,7 +161,7 @@ export default function Hero() {
       {/* 03 Fire */}
       <div className={`${s.slide} ${s.ease}`} style={slide(2).style} role="group" aria-roledescription="slide" aria-label="3 of 5" aria-hidden={!slide(2).on}>
         <div className={`${s.layer} ${s.ease}`} style={slide(2).bg}>
-          <Image className={s.media} src="/img/products/fire-kit-photo.jpg" alt="Fire extinguisher, fire blanket and EV fire blanket" fill sizes="100vw" style={{ objectFit: "cover", objectPosition: "80% 50%" }} />
+          <Image className={s.media} src="/img/home/hero-fire-v2.jpg" alt="FIREBOSS fire extinguisher, Bridgehill fire blanket and EV fire blanket" fill sizes="100vw" style={{ objectFit: "cover", objectPosition: "72% 100%" }} />
           <div className={s.shade} />
         </div>
         <Copy on={slide(2).on} style={slide(2).tx} eyebrow="FIRE SAFETY EQUIPMENT & TRAINING" l1="Fire safety," l2="fully covered." cta="Get a fire safety quote" ctaHref="/contact-us" link="Fire training" linkHref="/trainings#fire-safety"
@@ -171,7 +171,7 @@ export default function Hero() {
       {/* 04 Kits */}
       <div className={`${s.slide} ${s.ease}`} style={slide(3).style} role="group" aria-roledescription="slide" aria-label="4 of 5" aria-hidden={!slide(3).on}>
         <div className={`${s.layer} ${s.ease}`} style={slide(3).bg}>
-          <Image className={s.media} src="/img/products/kits-photo.jpg" alt="Red and blue trauma bags and a first-aid pouch" fill sizes="100vw" style={{ objectFit: "cover", objectPosition: "78% 50%" }} />
+          <Image className={s.media} src="/img/home/hero-kits-v2.jpg" alt="Think Health blue trauma bag and red trauma kit" fill sizes="100vw" style={{ objectFit: "cover", objectPosition: "72% 100%" }} />
           <div className={s.shade} />
         </div>
         <Copy on={slide(3).on} style={slide(3).tx} eyebrow="TRAUMA & FIRST-AID KITS" l1="Kits for" l2="every emergency." cta="Shop kits" ctaHref="https://www.buyaedindia.com" link="Build a custom kit" linkHref="/safety-packages"
