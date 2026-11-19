@@ -60,8 +60,8 @@ const intents: Intent[] = [
     reply: { text: "**AEDSmartx Inspector** is free: photograph six things on your defibrillator and our AI checks it and emails a PDF report in about 3 minutes. [inspector.aedsmartx.com](https://inspector.aedsmartx.com)" } },
   { id: "gate", keys: ["gatesmartx", "visitor", "visitors", "gate", "security gate", "courier"],
     reply: { text: "**GateSmartX** manages visitors, events, material and couriers, approved on WhatsApp in one tap. [gatesmartx.com](https://gatesmartx.com)" } },
-  { id: "actionready", keys: ["actionreadyx", "action ready", "ert ready", "who is available", "response team ready"],
-    reply: { text: "**ActionReadyX** tells hotel and premises owners whether their emergency response team is ready, and who is available right now. Ask our team for a demo. " + SALES } },
+  { id: "actionready", keys: ["actionreadyx", "action ready", "ert ready", "ert", "who is available", "response team ready", "evacuation", "evacuate", "muster", "assembly point", "headcount"],
+    reply: { text: "**ActionReadyX** answers one question: who can respond right now? It shows a **live ERT board**, sends a **one-tap evacuation** alert with the assembly point to everyone on site, and keeps a **live muster count** so every person is accounted for. Built for hotels, malls and large campuses. [See it](/solutions#actionreadyx) or " + SALES.charAt(0).toLowerCase() + SALES.slice(1) } },
 
   { id: "price", weight: 1.6, keys: ["price", "prices", "pricing", "cost", "costs", "fee", "fees", "charges", "rate", "rates", "quote", "quotation", "how much", "kitna", "budget", "expensive", "cheap"],
     reply: { text: "Prices depend on the program, team size and location, so we send a tailored quote, usually within a working day. [Request a quote](/contact-us) or " + SALES.charAt(0).toLowerCase() + SALES.slice(1) } },

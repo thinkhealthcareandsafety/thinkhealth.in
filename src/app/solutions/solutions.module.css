@@ -142,6 +142,13 @@
 .shotDark { background: #111; border-color: #222; }
 
 /* ActionReadyX */
+.arxTop { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: end; }
+.arxTop .line { margin: 0; max-width: 30ch; }
+.arxShot { margin-top: 56px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 60px 120px -40px rgba(0, 0, 0, 0.7); }
+.arxGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 56px; padding-top: 32px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+.arxGrid h3 { margin: 0 0 10px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+.arxGrid p { margin: 0; font-size: 15px; line-height: 1.65; color: rgba(235, 243, 255, 0.66); }
+.arx .ctas { margin-top: 44px; }
 .arx { background: var(--midnight); color: #fff; padding: 128px 0; }
 .arxIn {
   display: grid;
@@ -151,12 +158,12 @@
 }
 .arxName {
   margin: 0;
-  font-size: clamp(52px, 6.6vw, 104px);
+  font-size: clamp(48px, 6vw, 92px);
   line-height: 0.85;
   letter-spacing: -0.055em;
   font-weight: 800;
 }
-.arxName span { color: var(--blue-light); }
+.arxName span { color: #ef4444; }
 .arx .line { color: rgba(255, 255, 255, 0.72); }
 .arx .desc { margin-top: 0; color: rgba(235, 243, 255, 0.72); }
 .arx ul { border-color: rgba(255, 255, 255, 0.14); }
@@ -170,7 +177,7 @@
   .hero { padding-top: 128px; }
   .stage { margin-top: 48px; height: 300px; }
   .ch, .arx { padding: 88px 0; }
-  .chIn, .arxIn, .flip .chIn { grid-template-columns: 1fr; gap: 40px; }
+  .chIn, .arxIn, .flip .chIn, .arxTop, .arxGrid { grid-template-columns: 1fr; gap: 32px; }
   .flip .txt { order: 0; }
 }
 @media (prefers-reduced-motion: reduce) {

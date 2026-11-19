@@ -100,21 +100,23 @@ export default function SolutionsPage() {
       ))}
 
       <section id="actionreadyx" className={s.arx} aria-labelledby="arx-h">
-        <div className={`wrap ${s.arxIn}`}>
-          <div>
-            <p className={s.tag}>Emergency response team readiness<b>New</b></p>
-            <h2 id="arx-h" className={s.arxName}>ActionReady<span>X</span></h2>
-            <p className={s.line}>Is your emergency team ready, right now?</p>
+        <div className="wrap">
+          <div className={s.arxTop}>
+            <div>
+              <p className={s.tag}>Emergency response, live<b>New</b></p>
+              <h2 id="arx-h" className={s.arxName}>ActionReady<span>X</span></h2>
+            </div>
+            <p className={s.line}>Who can respond right now? Live ERT board, one-tap evacuation, every person accounted for.</p>
           </div>
-          <div>
-            <p className={s.desc}>Built for hotels and large premises. ActionReadyX shows owners whether their emergency response team is trained and ready, and exactly who is available at this moment, so the right people respond the second something happens.</p>
-            <ul>
-              <li>Who is on shift and available now</li>
-              <li>Team training and readiness status</li>
-              <li>Made for hotels, malls and large campuses</li>
-            </ul>
-            <div className={s.ctas}><a className="btn" href="/contact-us">Request a demo <Arrow /></a><span>by GateSmartX</span></div>
+          <div className={s.arxShot}>
+            <Image src="/img/ai/actionreadyx.jpg" alt="ActionReadyX emergency muster board showing 48 of 52 people safe and an evacuate-now alert" width={1600} height={900} sizes="(max-width: 900px) 92vw, 1240px" style={{ width: "100%", height: "auto" }} />
           </div>
+          <div className={s.arxGrid}>
+            <div><h3>Live ERT board</h3><p>See which trained responders are on site and available at this moment, so the right people move the second something happens.</p></div>
+            <div><h3>One-tap evacuation</h3><p>Send &ldquo;Evacuate now&rdquo; with the assembly point to everyone on site in one tap. People reply SAFE when they reach it.</p></div>
+            <div><h3>Every person accounted for</h3><p>A live muster count shows who is safe and who is still missing, so search teams know exactly who to look for.</p></div>
+          </div>
+          <div className={s.ctas}><a className="btn" href="/contact-us">Request a demo <Arrow /></a><span>Built for hotels, malls and large campuses · by GateSmartX</span></div>
         </div>
       </section>
 
