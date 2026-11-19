@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import s from "./TeamLineup.module.css";
 
 // Group-photo order: founder in the centre.
@@ -16,11 +16,20 @@ const FOUNDER = 3;
 
 export function TeamLineup() {
   const [on, setOn] = useState<number | null>(null);
+  const line = useRef<HTMLDivElement>(null);
+
+  // On phones the row scrolls: open it centred on the founder, matching the card below.
+  useEffect(() => {
+    const el = line.current;
+    if (!el || el.scrollWidth <= el.clientWidth) return;
+    const f = el.children[FOUNDER] as HTMLElement;
+    el.scrollLeft = f.offsetLeft + f.offsetWidth / 2 - el.clientWidth / 2;
+  }, []);
   const cur = people[on ?? FOUNDER];
 
   return (
     <div className={s.wrap} onMouseLeave={() => setOn(null)}>
-      <div className={`${s.line} ${on !== null ? s.focus : ""}`}>
+      <div ref={line} className={`${s.line} ${on !== null ? s.focus : ""}`}>
         {people.map((p, k) => (
           <button
             key={p.id}
