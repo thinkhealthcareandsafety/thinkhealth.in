@@ -65,10 +65,10 @@ export default function AboutPage() {
         </div>
         <div className="w">
         <div className="tm-hd">
-          <h1 id="team-h"><span className="w1">The people behind</span> <span className="w2"><Count to={70000} />+<small> rescuers.</small></span></h1>
+          <h1 id="team-h"><span className="w1">The people behind</span> <span className="w2"><Count to={75000} />+<small> rescuers.</small></span></h1>
         </div>
         <div className="tm-stage"><TeamLineup /></div>
-        <p className="tm-proof">Since 2011<i />200+ organisations<i />India, Nepal, Sri Lanka &amp; Maldives<i />{site.google.rating}★ on Google</p>
+        <p className="tm-proof">Since 2011<i />250+ organisations<i />India, Nepal, Sri Lanka &amp; Maldives<i />{site.google.rating}★ on Google</p>
       </div></section>
 
       <section className="fn" aria-labelledby="fn-h">
@@ -81,7 +81,7 @@ export default function AboutPage() {
               <p>In 2006 I saw someone collapse, and I saw everyone around him freeze. Nobody knew what to do, and neither did I. That feeling never left me.</p>
               <p>In 2008 I took my first CPR class. It showed me how much a little knowledge and a little practice can do: ordinary people doing something extraordinary in the minutes before help arrives.</p>
               <p>That is why we started Think Health in 2011. Not just to run classes, but to make readiness complete: people who are trained, equipment that is original and in place, and systems that keep every AED ready to use.</p>
-              <p>More than 70,000 people have trained with us since. Every one of them is someone who will not freeze.</p>
+              <p>More than 75,000 people have trained with us since. Every one of them is someone who will not freeze.</p>
             </div>
             <p className="fn-promise">My promise to every organisation we work with is simple. <span>When the moment comes, your people will know what to do.</span></p>
             <div className="fn-sign">

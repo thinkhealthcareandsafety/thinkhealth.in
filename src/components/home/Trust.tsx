@@ -22,7 +22,7 @@ export default function Trust() {
     <section className={s.root} aria-labelledby="trust-h">
       <div className="wrap">
         <h2 id="trust-h" className={s.h}>
-          Trusted by <b>200+ organisations</b>, from Fortune 500s to India&apos;s fastest-growing startups.
+          Trusted by <b>250+ organisations</b>, from Fortune 500s to India&apos;s fastest-growing startups.
         </h2>
       </div>
 

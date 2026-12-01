@@ -119,8 +119,8 @@ export default function Hero() {
     return () => cancelAnimationFrame(raf);
   }, [hover, paused]);
 
-  const trained = useCountUp(i === 0, 70000);
-  const orgs = useCountUp(i === 0, 200);
+  const trained = useCountUp(i === 0, 75000);
+  const orgs = useCountUp(i === 0, 250);
 
   const slide = (k: number) => {
     const d = k - i;
@@ -157,7 +157,7 @@ export default function Hero() {
           <div className={s.shadeVideo} />
         </div>
         <Copy on={slide(0).on} style={slide(0).tx} h1 link="Explore trainings" linkHref="/trainings" l1={"India's #1 CPR & AED"} l2="training partner." cta="Book a training" ctaHref="/trainings#book"
-          sub={<>Hands-on CPR, AED and first-aid training at your workplace. <Num v={`${trained.toLocaleString("en-IN")}+`} end="70,000+" /> people trained across <Num v={`${orgs}+`} end="200+" /> organisations since 2011.</>} />
+          sub={<>Hands-on CPR, AED and first-aid training at your workplace. <Num v={`${trained.toLocaleString("en-IN")}+`} end="75,000+" /> people trained across <Num v={`${orgs}+`} end="250+" /> organisations since 2011.</>} />
       </div>
 
       {/* 02 AEDs */}

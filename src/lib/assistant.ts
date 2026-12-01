@@ -20,7 +20,7 @@ const intents: Intent[] = [
     reply: { text: "Thank you for visiting Think Health. Stay safe, and stay ready." } },
 
   { id: "about", keys: ["about", "who are you", "company", "think health", "what do you do", "founded", "history", "since", "experience", "background"],
-    reply: { text: "Think Health is a Pune company, founded in **2011**, that makes workplaces emergency-ready across India and South Asia. We do AHA-certified CPR, AED, first aid, fire and trauma training, supply original AEDs and kits, and build readiness software. **70,000+** people trained, **200+** organisations. [Our story](/about-us)", next: ["Trainings", "Founder", "Certifications"] } },
+    reply: { text: "Think Health is a Pune company, founded in **2011**, that makes workplaces emergency-ready across India and South Asia. We do AHA-certified CPR, AED, first aid, fire and trauma training, supply original AEDs and kits, and build readiness software. **75,000+** people trained, **250+** organisations. [Our story](/about-us)", next: ["Trainings", "Founder", "Certifications"] } },
   { id: "founder", keys: ["founder", "ceo", "owner", "sumit", "shah", "who started", "director"],
     reply: { text: "Think Health was founded by **Sumit Shah**, Founder & CEO. He took his first CPR class in 2008 and set out to make India emergency-ready. [Meet the team](/about-us)" } },
   { id: "team", keys: ["team", "staff", "trainer", "trainers", "instructor", "instructors", "ashish", "people work"],

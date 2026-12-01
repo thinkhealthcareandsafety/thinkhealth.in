@@ -74,7 +74,7 @@ export default function Why() {
 
           <div className={`${s.t} ${s.ink}`}>
             <span className={s.k}>People trained</span>
-            <b className={s.num}><Count to={70000} on={on} suffix="+" /></b>
+            <b className={s.num}><Count to={75000} on={on} suffix="+" /></b>
             <span className={s.sub}>since 2011, by AHA-certified instructors</span>
           </div>
 
@@ -92,7 +92,7 @@ export default function Why() {
 
           <div className={`${s.t} ${s.light}`}>
             <span className={s.k}>Organisations</span>
-            <b className={s.num}><Count to={200} on={on} suffix="+" /></b>
+            <b className={s.num}><Count to={250} on={on} suffix="+" /></b>
             <ul className={s.logos} aria-label="Some of the organisations we train">
               {logos.map((l) => <li key={l.f}><Image src={`/img/logos/${l.f}.png`} alt={l.n} width={240} height={120} style={{ height: l.h, width: "auto" }} /></li>)}
             </ul>

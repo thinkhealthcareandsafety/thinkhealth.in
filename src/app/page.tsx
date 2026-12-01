@@ -11,7 +11,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata: Metadata = pageMeta({
   title: "Think Health | CPR, AED & First Aid Training in India",
   description:
-    "India's #1 CPR & AED training partner. AHA-certified CPR, AED, first aid and fire safety training, original AEDs and AEDSmartx software. 70,000+ people trained since 2011.",
+    "India's #1 CPR & AED training partner. AHA-certified CPR, AED, first aid and fire safety training, original AEDs and AEDSmartx software. 75,000+ people trained since 2011.",
   path: "/",
 });
 

@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!c) return {};
   return pageMeta({
     title: `CPR & AED Training in ${c.name}: AHA-Certified, Onsite`,
-    description: `AHA-certified CPR, AED and first aid training in ${c.name}, ${c.state}. Onsite sessions for offices, hotels, schools and plants by Think Health, trusted by 200+ organisations.`,
+    description: `AHA-certified CPR, AED and first aid training in ${c.name}, ${c.state}. Onsite sessions for offices, hotels, schools and plants by Think Health, trusted by 250+ organisations.`,
     path: `/cpr-training/${c.slug}`,
   });
 }

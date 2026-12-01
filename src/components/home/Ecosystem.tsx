@@ -7,7 +7,7 @@ import s from "./Ecosystem.module.css";
 const Arrow = () => (<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>);
 
 const cards = [
-  { n: "01", k: "Training", a: "Train your", b: "people", desc: "Hands-on CPR, AED, first aid and fire training by AHA-certified instructors.", pts: ["Six workplace programs", "70,000+ people trained", "Certified on completion"], cta: "Explore trainings", href: "/trainings" },
+  { n: "01", k: "Training", a: "Train your", b: "people", desc: "Hands-on CPR, AED, first aid and fire training by AHA-certified instructors.", pts: ["Six workplace programs", "75,000+ people trained", "Certified on completion"], cta: "Explore trainings", href: "/trainings" },
   { n: "02", k: "Equipment", a: "Equip your", b: "sites", desc: "Original Philips, ZOLL and Cardiac Science AEDs, trauma kits and more.", pts: ["100% original", "Cabinets, pads and batteries", "Multi-site supply"], cta: "Shop on BuyAEDIndia", href: "https://www.buyaedindia.com" },
   { n: "03", k: "Software", a: "Manage every", b: "AED", desc: "One live dashboard for every device, inspection and expiry across your sites.", pts: ["Expiry alerts", "Free AI AED inspection", "Every site in one view"], cta: "See our software", href: "/solutions" },
 ];

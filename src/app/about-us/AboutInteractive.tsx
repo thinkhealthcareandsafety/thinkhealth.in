@@ -12,7 +12,7 @@ const C: Chapter[] = [
   { y: "2019", t: "From boardrooms to forest outposts.", p: "Trauma and first-aid training for security forces in Balaghat, and for teams on remote field sites across India. Wherever people work, we go.", img: "/img/gallery/field-301.jpg", alt: "Security forces after trauma training in Balaghat", where: "Balaghat, Madhya Pradesh", pos: "50% 40%" },
   { y: "2024", t: "A life saved by someone we trained.", p: "We trained every staff member and 2,500 children at Sanskruti School. Months later, the school's founder used those skills to save a man's life.", img: "/img/gallery/site-09.jpg", alt: "Students and staff learning CPR at Sanskruti School, Pune", where: "Sanskruti School, Pune", pos: "50% 45%" },
   { y: "2025", t: "Software that keeps every AED ready.", p: "AEDSmartx tracks every device, inspection and expiry across every site, so no AED fails when it matters.", img: "/img/products/aedsmartx-dashboard.png", alt: "AEDSmartx dashboard", where: "AEDSmartx", shot: true },
-  { y: "Today", t: "70,000+ people who won't freeze.", p: "From hotel ballrooms to plant floors, 200+ organisations across India and South Asia trust us to make their people rescue-ready.", img: "/img/gallery/scale-432.jpg", alt: "Security leaders at the PSP-ASIS Connect Conclave", where: "PSP-ASIS Connect Conclave", pos: "50% 40%" },
+  { y: "Today", t: "75,000+ people who won't freeze.", p: "From hotel ballrooms to plant floors, 250+ organisations across India and South Asia trust us to make their people rescue-ready.", img: "/img/gallery/scale-432.jpg", alt: "Security leaders at the PSP-ASIS Connect Conclave", where: "PSP-ASIS Connect Conclave", pos: "50% 40%" },
 ];
 const N = C.length;
 
@@ -53,7 +53,7 @@ export function Journey() {
         )}
 
         <div className={`wrap ${s.in}`}>
-          <h2 id="jr-h" className={s.h2}>From one man who froze to 70,000 who won&apos;t.</h2>
+          <h2 id="jr-h" className={s.h2}>From one man who froze to 75,000 who won&apos;t.</h2>
 
           <div className={s.story} aria-live="polite">
             <span key={`y${i}`} className={`${s.year} ${c.y === "Today" ? s.today : ""}`}>{c.y}</span>

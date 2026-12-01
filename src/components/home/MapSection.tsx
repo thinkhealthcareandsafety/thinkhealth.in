@@ -90,7 +90,7 @@ export default function MapSection() {
           </p>
           <dl className={s.stats}>
             <div><dd>{Math.round(4 * p)}+</dd><dt>Countries</dt></div>
-            <div><dd>{Math.round(70000 * p).toLocaleString("en-IN")}+</dd><dt>People trained</dt></div>
+            <div><dd>{Math.round(75000 * p).toLocaleString("en-IN")}+</dd><dt>People trained</dt></div>
             <div><dd>{Math.round(200 * p)}+</dd><dt>Corporate &amp; govt clients</dt></div>
           </dl>
           <p className={s.countries}>India · Nepal · Sri Lanka · Maldives</p>

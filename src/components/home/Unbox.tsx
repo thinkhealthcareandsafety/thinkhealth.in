@@ -42,13 +42,41 @@ export default function Unbox() {
   const root = useRef<HTMLElement>(null);
   const rail = useRef<HTMLDivElement>(null);
   const reduce = useRef(false);
+  const [on, setOn] = useState(false);
+  const [sold, setSold] = useState(10000);
+  const tilt = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     reduce.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.3 });
+    const io = new IntersectionObserver(([e]) => { setSeen(e.isIntersecting); if (e.isIntersecting) setOn(true); }, { threshold: 0.2 });
     if (root.current) io.observe(root.current);
     return () => io.disconnect();
   }, []);
+
+  // The headline number counts up the first time the section is seen.
+  useEffect(() => {
+    if (!on) return;
+    if (reduce.current) { setSold(10000); return; }
+    let raf = 0;
+    const t0 = performance.now();
+    const tick = (now: number) => {
+      const k = Math.min(1, (now - t0) / 1800);
+      setSold(Math.round(10000 * (1 - Math.pow(1 - k, 4))));
+      if (k < 1) raf = requestAnimationFrame(tick);
+    };
+    const d = window.setTimeout(() => (raf = requestAnimationFrame(tick)), 900);
+    return () => { window.clearTimeout(d); cancelAnimationFrame(raf); };
+  }, [on]);
+
+  // The product leans gently toward the cursor.
+  const lean = (e: React.MouseEvent) => {
+    const el = tilt.current;
+    if (!el || reduce.current) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--rx", `${(((e.clientY - r.top) / r.height) - 0.5) * -8}deg`);
+    el.style.setProperty("--ry", `${(((e.clientX - r.left) / r.width) - 0.5) * 12}deg`);
+  };
+  const unlean = () => { tilt.current?.style.setProperty("--rx", "0deg"); tilt.current?.style.setProperty("--ry", "0deg"); };
 
   // Walk through the showroom while it's on screen and nobody is looking closely.
   useEffect(() => {
@@ -77,10 +105,10 @@ export default function Unbox() {
   };
 
   return (
-    <section ref={root} className={s.root} aria-labelledby="eq-h" aria-roledescription="carousel">
+    <section ref={root} className={`${s.root} ${on ? s.in : ""}`} aria-labelledby="eq-h" aria-roledescription="carousel">
       <div className="wrap">
         <div className={s.hd}>
-          <h2 id="eq-h" className={s.h2}>Equipment, too. <span>Original, installed and kept ready.</span></h2>
+          <h2 id="eq-h" className={s.h2}><span className={s.w}>Equipment,</span> <span className={s.w}>too.</span> <span className={s.sub}>Original, installed and kept ready.</span></h2>
           <div className={s.ctas}>
             <a className={s.shop} href={SHOP} target="_blank" rel="noopener">Shop on BuyAEDIndia <Ext /></a>
             <Link className={s.quote} href="/contact-us">Get a bulk quote</Link>
@@ -89,17 +117,18 @@ export default function Unbox() {
 
         <div className={s.stage} onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onPointerDown={down} onPointerUp={up}>
           <span className={s.beam} aria-hidden="true" />
-          <span className={s.tint} style={{ background: `radial-gradient(40% 50% at 68% 58%, ${glow[cur]}55, ${glow[cur]}00 70%)` }} aria-hidden="true" />
+          <span className={s.tint} style={{ background: `radial-gradient(34% 40% at 66% 62%, ${glow[cur]}40, ${glow[cur]}00 70%)` }} aria-hidden="true" />
 
-          <div className={s.info}>
-            <div className={s.tabs} role="tablist" aria-label="Categories">
+          <div className={s.tabs} role="tablist" aria-label="Categories">
               {groups.map((g) => (
                 <button key={g} type="button" role="tab" aria-selected={it.group === g} className={it.group === g ? s.tOn : ""} onClick={() => go(items.findIndex((x) => x.group === g))}>{g}</button>
               ))}
             </div>
+          <div className={s.info}>
+
             <div key={cur} className={s.meta} aria-live="polite">
               <small>{it.group}</small>
-              <h3>{it.label}</h3>
+              <h3><span>{it.label}</span></h3>
               <a className={s.see} href={it.href} target="_blank" rel="noopener">View on BuyAEDIndia <Ext /></a>
             </div>
             <div className={s.ctrl}>
@@ -110,18 +139,19 @@ export default function Unbox() {
             </div>
           </div>
 
-          <div className={s.show}>
+          <div className={s.show} ref={tilt} onMouseMove={lean} onMouseLeave={unlean}>
+            <span className={s.disc} aria-hidden="true" />
             {items.map((x, k) => (
               <a key={x.label} href={x.href} target="_blank" rel="noopener" tabIndex={k === cur ? 0 : -1} aria-hidden={k !== cur} aria-label={`Shop ${x.label} on BuyAEDIndia`} className={`${s.prod} ${k === cur ? s.on : ""} ${k === (cur + N - 1) % N ? s.prev : ""}`}>
                 <Image src={x.src} alt="" width={x.w} height={x.h} sizes="(max-width: 900px) 70vw, 460px" priority={k < 2} />
               </a>
             ))}
-            <span className={s.floor} aria-hidden="true" />
+            
           </div>
 
-          <div ref={rail} className={s.rail} role="tablist" aria-label="Products">
+          <div ref={rail} className={s.rail} style={{ ["--n" as string]: N }} role="tablist" aria-label="Products">
             {items.map((x, k) => (
-              <button key={x.label} type="button" role="tab" aria-selected={k === cur} aria-label={x.label} className={`${k === cur ? s.rOn : ""} ${k > 0 && items[k - 1].group !== x.group ? s.sep : ""}`} onClick={() => go(k)}>
+              <button key={x.label} type="button" role="tab" aria-selected={k === cur} aria-label={x.label} className={`${k === cur ? s.rOn : ""} ${k > 0 && items[k - 1].group !== x.group ? s.sep : ""}`} style={{ ["--i" as string]: k }} onClick={() => go(k)}>
                 <Image src={x.src} alt="" width={x.w} height={x.h} sizes="56px" />
               </button>
             ))}
@@ -130,7 +160,7 @@ export default function Unbox() {
 
         <div className={s.proof}>
           <dl className={s.stats}>
-            <div><dd>10,000<em>+</em></dd><dt>AEDs supplied across India</dt></div>
+            <div><dd>{sold.toLocaleString("en-IN")}<em>+</em></dd><dt>AEDs supplied across India</dt></div>
             <div><dd>4</dd><dt>AED brands</dt></div>
             <div><dd>{N}</dd><dt>Product categories</dt></div>
           </dl>
