@@ -3,6 +3,7 @@ import "./packages.css";
 import { pageMeta, breadcrumbLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import PackHero from "./PackHero";
+import PricingSection from "@/components/ui/pricing-section";
 
 export const metadata: Metadata = pageMeta({
   title: "Workplace Safety Packages: AEDs, Kits, Training & Software",
@@ -16,76 +17,8 @@ export default function PackagesPage() {
     <>
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Safety packages", path: "/safety-packages" }])} />
 <PackHero />
+<PricingSection />
 <div className="pkp">
-
-<section className="w tiers" id="packages" aria-label="Packages">
-<div className="sec-h"><h2>Pick a package. We do the rest.</h2><p>Each package includes delivery, installation, signage and training. Sizes can be adjusted to your team and sites.</p></div>
-<div className="tg">
-
-<article className="t">
-<h3>Essential</h3>
-<div className="for">Offices and clinics, up to 50 people</div>
-<div className="pics"><img src="/img/products/aed-philips.webp" alt="" style={{ left: "16%", height: "62%", zIndex: 2 }} /><img src="/img/products/trauma-bag-blue.webp" alt="" style={{ left: "46%", height: "92%" }} /></div>
-<div className="grp"><b>Equipment</b><ul>
-<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>1 AED with wall cabinet and signage</li>
-<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>First-aid kit</li>
-<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Fire extinguisher and fire blanket</li>
-</ul></div>
-<div className="grp"><b>Training</b><ul>
-<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>AHA CPR &amp; AED training for your team</li>
-</ul></div>
-<div className="grp"><b>Software</b><ul>
-<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>AEDSmartx tracking</li>
-</ul></div>
-<span className="sp"></span>
-<a className="btn" href="/contact-us">Get a quote</a>
-</article>
-
-<article className="t hot">
-<span className="badge">MOST CHOSEN</span>
-<h3>Workplace Pro</h3>
-<div className="for">Factories, IT campuses and warehouses</div>
-<div className="pics"><img src="/img/products/aed-zoll.webp" alt="" style={{ left: "6%", height: "46%", zIndex: 2 }} /><img src="/img/products/aed-cardiac-science.webp" alt="" style={{ left: "33%", height: "88%", zIndex: 1 }} /><img src="/img/products/trauma-kit-red.webp" alt="" style={{ left: "58%", height: "50%", zIndex: 2 }} /></div>
-<div className="grp"><b>Equipment</b><ul>
-<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Multiple AEDs, placed by site survey</li>
-<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Trauma bag and first-aid stations</li>
-<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Fire extinguishers, fire and EV blankets</li>
-</ul></div>
-<div className="grp"><b>Training</b><ul>
-<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>CPR, AED and First Aid training</li>
-<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Fire safety and evacuation drill</li>
-</ul></div>
-<div className="grp"><b>Software</b><ul>
-<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>AEDSmartx with inspection reminders</li>
-<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Annual readiness audit</li>
-</ul></div>
-<span className="sp"></span>
-<a className="btn lt" href="/contact-us">Get a quote</a>
-</article>
-
-<article className="t">
-<h3>Hospitality Premium</h3>
-<div className="for">Hotels, malls and large premises</div>
-<div className="pics"><img src="/img/products/aed-philips.webp" alt="" style={{ left: "4%", height: "54%", zIndex: 2 }} /><img src="/img/products/aed-zoll.webp" alt="" style={{ left: "32%", height: "42%", zIndex: 3 }} /><img src="/img/trainings/prog-fire.webp" alt="" style={{ left: "58%", height: "100%", zIndex: 1 }} /></div>
-<div className="grp"><b>Equipment</b><ul>
-<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>AEDs across floors and public areas</li>
-<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Trauma, first-aid and fire safety kits</li>
-</ul></div>
-<div className="grp"><b>Training</b><ul>
-<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Emergency Response Team (ERT) training</li>
-<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Guest-emergency and evacuation drills</li>
-</ul></div>
-<div className="grp"><b>Software</b><ul>
-<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>ActionReadyX: ERT readiness, live</li>
-<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>AEDSmartx and GateSmartX</li>
-</ul></div>
-<span className="sp"></span>
-<a className="btn" href="/contact-us">Get a quote</a>
-</article>
-
-</div>
-<p className="note">Quantities and models are finalised after a free site survey. Prices on request.</p>
-</section>
 
 <section className="w cmp" aria-labelledby="cmp-h">
 <h2 id="cmp-h" className="cmp-h">Compare at a glance</h2>
