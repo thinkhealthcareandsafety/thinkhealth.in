@@ -11,7 +11,7 @@ const cards = [
 ];
 
 function Visual({ k }: { k: number }) {
-  if (k === 0) return <Image src="/img/gallery/cpr-24.jpg" alt="Hotel manager practising CPR at a Think Health session" fill sizes="(max-width: 1100px) 100vw, 760px" className={s.photo} />;
+  if (k === 0) return <Image src="/img/gallery/cpr-631.jpg" alt="A Think Health instructor teaching a team hands-on CPR with manikins and AED trainers" fill sizes="(max-width: 1100px) 100vw, 760px" className={s.photo} />;
   if (k === 1) return (
     <div className={s.aeds}>
       <Image src="/img/products/aed-zoll.png" alt="ZOLL AED Plus" width={429} height={345} className={s.a0} />

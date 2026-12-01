@@ -13,9 +13,9 @@
 .c2 { grid-column: 8 / 13; grid-row: 2; color: #fff; background: radial-gradient(70% 90% at 85% 100%, #17457a 0%, #0b1a33 60%, #070d1c 100%); box-shadow: 0 30px 60px -40px rgba(6, 11, 22, 0.7); }
 
 .vis { position: absolute; inset: 0; z-index: 0; }
-.photo { object-fit: cover; object-position: 50% 45%; transition: transform 1.4s var(--ease-out); }
+.photo { object-fit: cover; object-position: 42% 62%; transition: transform 1.4s var(--ease-out); }
 .c0:hover .photo { transform: scale(1.04); }
-.c0 .vis::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(6, 11, 22, 0.9) 0%, rgba(6, 11, 22, 0.45) 38%, rgba(6, 11, 22, 0) 62%); }
+.c0 .vis::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(6, 11, 22, 0.9) 0%, rgba(6, 11, 22, 0.45) 38%, rgba(6, 11, 22, 0) 62%), linear-gradient(180deg, rgba(6, 11, 22, 0.55) 0%, rgba(6, 11, 22, 0) 22%); }
 
 /* three AEDs on a light stage */
 .aeds { position: absolute; right: 0; bottom: 0; width: 58%; height: 100%; }

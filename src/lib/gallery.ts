@@ -1,6 +1,18 @@
 export type Photo = { a: string; src: string; ar: number; place: string; cap: string };
 
 export const photos: Photo[] = [
+  { a: "cpr", src: "/img/gallery/cpr-631.jpg", ar: 1.333, place: "Workplace session", cap: "Hands-on CPR, the whole team on the floor" },
+  { a: "cpr", src: "/img/gallery/cpr-634.jpg", ar: 0.75, place: "Workplace session", cap: "Compressions, coached up close" },
+  { a: "aed", src: "/img/gallery/aed-640.jpg", ar: 0.75, place: "Workplace session", cap: "Pads on, AED ready" },
+  { a: "cpr", src: "/img/gallery/cpr-638.jpg", ar: 0.75, place: "Workplace session", cap: "Every learner gets a manikin" },
+  { a: "aed", src: "/img/gallery/aed-639.jpg", ar: 0.75, place: "Workplace session", cap: "Learning the AED, step by step" },
+  { a: "cpr", src: "/img/gallery/cpr-633.jpg", ar: 0.75, place: "Workplace session", cap: "Practice, then practice again" },
+  { a: "cpr", src: "/img/gallery/cpr-641.jpg", ar: 0.75, place: "Workplace session", cap: "Checking for breathing" },
+  { a: "cpr", src: "/img/gallery/cpr-630.jpg", ar: 0.75, place: "Workplace session", cap: "A full circle of learners" },
+  { a: "cpr", src: "/img/gallery/cpr-624.jpg", ar: 0.75, place: "Workplace session", cap: "Demo first, then your turn" },
+  { a: "cpr", src: "/img/gallery/cpr-608.jpg", ar: 0.75, place: "Workplace session", cap: "Hand position, done right" },
+  { a: "scale", src: "/img/gallery/scale-628.jpg", ar: 0.75, place: "Workplace session", cap: "One session, the whole office" },
+  { a: "events", src: "/img/gallery/events-601.jpg", ar: 1.333, place: "Workplace session", cap: "Why the first minutes matter" },
   { a: "cpr", src: "/img/gallery/cpr-456.jpg", ar: 1.333, place: "Paccar", cap: "Hands-on CPR, side by side" },
   { a: "aed", src: "/img/gallery/aed-147.jpg", ar: 1.5, place: "Goa", cap: "AED pads, placed right" },
   { a: "scale", src: "/img/gallery/scale-393.jpg", ar: 1.333, place: "JW Marriott, Maldives", cap: "A whole team, one floor" },
