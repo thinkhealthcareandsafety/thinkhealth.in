@@ -67,10 +67,12 @@ export default function Programs() {
           </ol>
 
           <div className={s.stage} aria-hidden="true">
+            <div className={s.pin}>
             {programs.map((p, k) => (
               <Image key={p.slug} src={p.img} alt="" width={600} height={700} sizes="460px" className={cur === k ? s.cur : ""} />
             ))}
             <span key={cur} className={s.cap}><b>0{cur + 1}</b>{programs[cur].short}</span>
+            </div>
           </div>
         </div>
       </div>

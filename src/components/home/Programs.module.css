@@ -151,3 +151,17 @@
   .stage::before { bottom: 5%; }
   .cap { left: 28px; top: 28px; }
 }
+
+/* Split screen: the right half of the section is the stage, edge to edge, no box */
+.pin { position: absolute; inset: 0; }
+@media (min-width: 961px) {
+  .root { position: relative; }
+  .hd { max-width: 50%; padding-right: clamp(32px, 4vw, 64px); }
+  .body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .stage { position: absolute; top: 0; bottom: 0; left: 50%; right: 0; height: auto; min-height: 0; max-height: none; margin: 0; border-radius: 0; overflow: clip; }
+  .stage::before, .stage::after { display: none; }
+  .pin { position: sticky; top: 72px; height: calc(100vh - 72px); max-height: 100%; }
+  .pin::before { content: ""; position: absolute; left: 16%; right: 16%; bottom: 5%; height: 8%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.55), transparent); }
+  .stage img { left: 6%; width: 88%; height: 82%; bottom: 7%; }
+  .cap { left: 32px; top: 32px; }
+}
