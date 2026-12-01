@@ -132,3 +132,22 @@
   .lit .tease { color: var(--grey-1); }
   .lit .n { color: var(--grey-3); }
 }
+
+/* The stage runs to the right edge of the screen and stands as tall as the view */
+@media (min-width: 961px) {
+  .root { overflow-x: clip; }
+  .body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 4vw, 64px); }
+  .stage {
+    top: 72px;
+    height: calc(100vh - 72px);
+    max-height: 860px;
+    min-height: 560px;
+    margin-right: calc(-48px - max(0px, (100vw - var(--wrap)) / 2));
+    border-radius: 32px 0 0 32px;
+    background: radial-gradient(60% 55% at 50% 62%, rgba(0, 134, 196, 0.45), transparent 72%), linear-gradient(180deg, #10264a 0%, #07101f 100%);
+    box-shadow: none;
+  }
+  .stage img { left: 4%; width: 88%; height: 86%; bottom: 6%; }
+  .stage::before { bottom: 5%; }
+  .cap { left: 28px; top: 28px; }
+}
