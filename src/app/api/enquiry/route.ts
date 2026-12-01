@@ -119,5 +119,7 @@ export async function POST(req: Request) {
     console.log("[enquiry] no channel configured", lead);
     return NextResponse.json({ ok: true });
   }
-  return sent ? NextResponse.json({ ok: true }) : NextResponse.json({ ok: false }, { status: 502 });
+  // Channel status helps diagnose delivery; error text never contains credentials.
+  const status = Object.fromEntries(res.map((r, k) => [names[k], r.status === "fulfilled" ? r.value : String(r.reason).slice(0, 200)]));
+  return sent ? NextResponse.json({ ok: true, ...(data.debug === "th-check" ? { status } : {}) }) : NextResponse.json({ ok: false }, { status: 502 });
 }
