@@ -43,3 +43,6 @@ next-env.d.ts
 
 # design tool workspace
 /.impeccable/
+
+.vercel
+.env*
