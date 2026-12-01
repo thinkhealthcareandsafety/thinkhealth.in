@@ -15,6 +15,13 @@ const nextConfig: NextConfig = {
       { source: "/blank", destination: "/about-us", permanent: true },
       { source: "/shop", destination: "https://www.buyaedindia.com", permanent: false },
       { source: "/product-page/:slug*", destination: "https://www.buyaedindia.com", permanent: false },
+      // Common Wix paths, in case old links or bookmarks exist
+      { source: "/book-online", destination: "/trainings", permanent: true },
+      { source: "/service-page/:slug*", destination: "/trainings", permanent: true },
+      { source: "/blog", destination: "/", permanent: false },
+      { source: "/post/:slug*", destination: "/", permanent: false },
+      { source: "/category/:slug*", destination: "https://www.buyaedindia.com", permanent: false },
+      { source: "/cart", destination: "https://www.buyaedindia.com", permanent: false },
     ];
   },
   async headers() {

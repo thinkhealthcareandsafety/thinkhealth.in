@@ -95,7 +95,7 @@ const intents: Intent[] = [
   { id: "job", keys: ["job", "jobs", "career", "careers", "hiring", "vacancy", "internship", "work with you", "become trainer"],
     reply: { text: "For careers and internships, email [sales@thinkhealth.in](mailto:sales@thinkhealth.in) with your CV and the role you're interested in." } },
   { id: "bot", keys: ["are you a bot", "are you human", "who am i talking", "your name", "are you ai", "robot"],
-    reply: { text: "I'm **Asha**, Think Health's assistant. I answer common questions; for anything else, our sales team takes over. " + SALES } },
+    reply: { text: "I'm the **Think Health Assistant**. I answer common questions; for anything else, our sales team takes over. " + SALES } },
   { id: "aedcare", keys: ["pads", "pad", "battery", "batteries", "expiry", "expire", "expired", "maintenance", "service", "servicing", "replace", "replacement", "spare", "accessories", "cabinet", "signage"],
     reply: { text: "AED pads and batteries expire and must be replaced on time. We supply **original pads, batteries, cabinets and signage**, and **AEDSmartx** reminds you before anything expires. [Shop accessories](https://www.buyaedindia.com) or [check an AED free](https://inspector.aedsmartx.com).", next: ["AED tracking software", "Contact sales"] } },
   { id: "online", keys: ["online", "virtual", "e-learning", "elearning", "zoom", "remote", "blended", "video course"],
@@ -205,7 +205,7 @@ function define(raw: string): Reply | null {
 }
 
 export const welcome: Reply = {
-  text: "Hi, I'm **Asha**, Think Health's assistant. Ask me anything about training, AEDs, safety packages or our software.",
+  text: "Hi, I'm the **Think Health Assistant**. Ask me anything about training, AEDs, safety packages or our software.",
   next: ["Trainings", "Buy an AED", "Safety packages", "Price", "Contact sales"],
 };
 

@@ -69,3 +69,6 @@
   .row ul { grid-template-columns: 1fr; }
   .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Bigger touch area on phones */
+@media (pointer: coarse) { .cities { gap: 0 24px; } .cities a { display: inline-block; padding: 10px 0; } }

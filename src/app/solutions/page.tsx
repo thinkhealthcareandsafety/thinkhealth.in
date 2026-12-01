@@ -3,7 +3,7 @@ import Image from "next/image";
 import { pageMeta, breadcrumbLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
-import Contact from "@/components/Contact";
+import InspectorScan from "./InspectorScan";
 import s from "./solutions.module.css";
 
 export const metadata: Metadata = pageMeta({
@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMeta({
   description:
     "Software that keeps workplaces emergency-ready: AED tracking with AEDSmartx, free AI AED inspection, GateSmartX visitor management and ActionReadyX ERT readiness.",
   path: "/solutions",
-  image: "/img/ai/site-aedsmartx.jpg",
+  image: "/img/products/aedsmartx-dashboard.png",
 });
 
 const Arrow = () => (
@@ -24,7 +24,7 @@ const products = [
     line: "Every AED, every site, always ready.",
     desc: "One dashboard for every defibrillator you own: where it is, when it was last inspected, and what expires next. Alerts arrive before anything lapses, so no AED fails when it matters.",
     points: ["Device, site and placement records", "Inspection history with pass and fail", "Expiry alerts for pads and batteries"],
-    cta: "Start a free trial", img: "/img/ai/site-aedsmartx.jpg", w: 1280, h: 800, alt: "AEDSmartx website: seamless AED program management",
+    cta: "Start a free trial", img: "/img/products/aedsmartx-detail.jpg", w: 1657, h: 604, alt: "AEDSmartx showing 17 of 17 AEDs ready and the devices that need an inspection",
   },
   {
     id: "inspector", name: "AEDSmartx Inspector", tag: "Free AI inspection", url: site.sister.inspector, domain: "inspector.aedsmartx.com", badge: "Free",
@@ -38,7 +38,14 @@ const products = [
     line: "Every gate. One calm system.",
     desc: "Visitors, events, material and couriers, approved on WhatsApp in one tap and visible live at every gate. Your security desk always knows who is on the premises.",
     points: ["One-tap approvals on WhatsApp", "Live headcount at every gate", "Visitors, events, material and couriers"],
-    cta: "Book a demo", img: "/img/ai/gatesmartx-shot.jpg", w: 1240, h: 810, alt: "GateSmartX main gate screen with people on premises",
+    cta: "Book a demo", img: "/img/ai/gatesmartx-ui.jpg", w: 1200, h: 358, alt: "GateSmartX main gate screen with a visitor and the people on premises",
+  },
+  {
+    id: "actionreadyx", name: "ActionReadyX", tag: "Emergency response", url: "/contact-us", domain: "by GateSmartX", badge: "New",
+    line: "Who can respond right now?",
+    desc: "A live board of your emergency response team, one-tap evacuation alerts and a live muster count. Built for hotels, malls and large campuses.",
+    points: ["Live ERT board", "One-tap evacuation", "Every person accounted for"],
+    cta: "Request a demo", img: "/img/ai/actionreadyx.jpg", w: 1600, h: 900, alt: "ActionReadyX muster board showing 48 of 52 people safe and an evacuate-now alert",
   },
 ];
 
@@ -52,7 +59,7 @@ export default function SolutionsPage() {
             "@context": "https://schema.org",
             "@type": "SoftwareApplication",
             name: p.name,
-            url: p.url,
+            url: p.url.startsWith("http") ? p.url : `${site.url}/solutions#${p.id}`,
             description: p.desc,
             applicationCategory: "BusinessApplication",
             operatingSystem: "Web",
@@ -62,18 +69,11 @@ export default function SolutionsPage() {
       />
 
       <section className={s.hero} aria-labelledby="sw-h1">
-        <div className="wrap">
-          <p className={s.k}>Think Health software</p>
-          <h1 id="sw-h1" className={s.h1}>Training prepares your people. <span>Our software keeps them ready.</span></h1>
-          <nav className={s.index} aria-label="Products">
-            {products.map((p) => <a key={p.id} href={`#${p.id}`}>{p.name}</a>)}
-            <a href="#actionreadyx">ActionReadyX</a>
-          </nav>
-        </div>
+        <h1 id="sw-h1" className="sr-only">Think Health software: AEDSmartx, AEDSmartx Inspector, GateSmartX and ActionReadyX</h1>
         <div className={s.stage}>
           <p className={s.word} aria-hidden="true">SOFTWARE</p>
           <div className={s.heroShot}>
-            <Image src="/img/products/aedsmartx-dashboard.png" alt="AEDSmartx dashboard" width={900} height={486} priority sizes="(max-width: 900px) 92vw, 900px" style={{ width: "100%", height: "auto" }} />
+            <Image src="/img/products/aedsmartx-dashboard.png" alt="AEDSmartx dashboard showing AED readiness, overdue inspections and quick actions" width={1919} height={946} priority sizes="(max-width: 900px) 92vw, 900px" style={{ width: "100%", height: "auto" }} />
           </div>
         </div>
       </section>
@@ -88,39 +88,21 @@ export default function SolutionsPage() {
               <p className={s.desc}>{p.desc}</p>
               <ul>{p.points.map((x) => <li key={x}>{x}</li>)}</ul>
               <div className={s.ctas}>
-                <a className="btn" href={p.url} target="_blank" rel="noopener">{p.cta} <Arrow /></a>
+                <a className="btn" href={p.url} {...(p.url.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>{p.cta} <Arrow /></a>
                 <span>{p.domain}</span>
               </div>
             </div>
-            <div className={`${s.shot} ${p.dark ? s.shotDark : ""}`}>
-              <Image src={p.img} alt={p.alt} width={p.w} height={p.h} sizes="(max-width: 900px) 92vw, 680px" style={{ width: "100%", height: "auto" }} />
-            </div>
+            {p.id === "inspector" ? (
+              <InspectorScan />
+            ) : (
+              <div className={`${s.shot} ${p.dark ? s.shotDark : ""}`}>
+                <Image src={p.img} alt={p.alt} width={p.w} height={p.h} sizes="(max-width: 900px) 92vw, 680px" style={{ width: "100%", height: "auto" }} />
+              </div>
+            )}
           </div>
         </section>
       ))}
 
-      <section id="actionreadyx" className={s.arx} aria-labelledby="arx-h">
-        <div className="wrap">
-          <div className={s.arxTop}>
-            <div>
-              <p className={s.tag}>Emergency response, live<b>New</b></p>
-              <h2 id="arx-h" className={s.arxName}>ActionReady<span>X</span></h2>
-            </div>
-            <p className={s.line}>Who can respond right now? Live ERT board, one-tap evacuation, every person accounted for.</p>
-          </div>
-          <div className={s.arxShot}>
-            <Image src="/img/ai/actionreadyx.jpg" alt="ActionReadyX emergency muster board showing 48 of 52 people safe and an evacuate-now alert" width={1600} height={900} sizes="(max-width: 900px) 92vw, 1240px" style={{ width: "100%", height: "auto" }} />
-          </div>
-          <div className={s.arxGrid}>
-            <div><h3>Live ERT board</h3><p>See which trained responders are on site and available at this moment, so the right people move the second something happens.</p></div>
-            <div><h3>One-tap evacuation</h3><p>Send &ldquo;Evacuate now&rdquo; with the assembly point to everyone on site in one tap. People reply SAFE when they reach it.</p></div>
-            <div><h3>Every person accounted for</h3><p>A live muster count shows who is safe and who is still missing, so search teams know exactly who to look for.</p></div>
-          </div>
-          <div className={s.ctas}><a className="btn" href="/contact-us">Request a demo <Arrow /></a><span>Built for hotels, malls and large campuses · by GateSmartX</span></div>
-        </div>
-      </section>
-
-      <Contact />
     </div>
   );
 }

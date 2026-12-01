@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { programs } from "@/lib/programs";
 
 const Arrow = () => (
@@ -41,80 +41,6 @@ function useAuto(count: number, dur: number) {
   return { i, w, go, pause: () => (hold.current = true), resume: () => (hold.current = false) };
 }
 
-/* ---------- cardiac-arrest clock ---------- */
-function buildEcg() {
-  let d = "M0 100";
-  for (let x = 0; x < 1000; x += 50) {
-    const a = Math.max(0, 1 - (x + 25) / 1000);
-    const s = (v: number) => (100 - v * a).toFixed(1);
-    d += ` L${x + 8} 100 Q${x + 12} ${s(10)} ${x + 16} 100 L${x + 20} 100 L${x + 22} ${s(-14)} L${x + 25} ${s(86)} L${x + 28} ${s(-34)} L${x + 31} 100 L${x + 36} 100 Q${x + 41} ${s(18)} ${x + 46} 100 L${x + 50} 100`;
-  }
-  return d;
-}
-
-export function Clock() {
-  const ecg = useMemo(buildEcg, []);
-  const [t, setT] = useState(0);
-  const t0 = useRef(0);
-  const started = useRef(false);
-  const box = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    let raf = 0;
-    const tick = (now: number) => {
-      if (started.current) setT(((now - t0.current) / 1000) % 14);
-      raf = requestAnimationFrame(tick);
-    };
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !started.current) {
-        started.current = true;
-        t0.current = performance.now();
-      }
-    }, { threshold: 0.35 });
-    if (box.current) io.observe(box.current);
-    raf = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(raf);
-      io.disconnect();
-    };
-  }, []);
-  const min = Math.min(10, Math.max(0, t - 1));
-  const whole = Math.floor(min);
-  const sec = Math.floor((min - whole) * 60);
-  const pct = Math.max(0, 100 - whole * 10);
-  const tone = pct >= 70 ? "#6CCBFF" : pct >= 40 ? "#FFB020" : "#E5484D";
-  const tglow = pct >= 70 ? "rgba(108,203,255,.22)" : pct >= 40 ? "rgba(255,176,32,.22)" : "rgba(229,72,77,.3)";
-  const label = pct >= 70 ? "CRITICAL" : pct >= 40 ? "FADING" : pct > 0 ? "SEVERE" : "FLATLINE";
-  const prog = min * 10;
-  return (
-    <>
-      <div ref={box} className="mon" style={{ ["--tone" as string]: tone, ["--tglow" as string]: tglow }} aria-hidden="true">
-        <div className="mon-top">
-          <div><small><span className="live"><i />{label}</span>Minutes without CPR</small><span className="big">{String(whole).padStart(2, "0")}:{String(sec).padStart(2, "0")}</span></div>
-          <div className="pct"><small style={{ justifyContent: "flex-end" }}>Chance of survival</small><span className="big">{pct}%</span></div>
-        </div>
-        <div className="trace">
-          <svg viewBox="0 0 1000 200" preserveAspectRatio="none"><path className="ghost" d={ecg} /></svg>
-          <div className="live-wrap" style={{ width: `${prog}%`, ["--tw" as string]: `${min > 0 ? 1000 / min : 100000}%` }}>
-            <svg viewBox="0 0 1000 200" preserveAspectRatio="none"><path className="ln" d={ecg} /></svg>
-          </div>
-          <span className="head" style={{ left: `${prog}%` }} />
-          {min >= 10 && <span className="flat">NO CPR. NO PULSE.</span>}
-        </div>
-        <div className="ticks">{Array.from({ length: 11 }, (_, k) => <span key={k} className={k <= whole ? "on" : ""}>{k} min</span>)}</div>
-      </div>
-      <div className="clk-ft">
-        <p>Ambulances can&apos;t beat this clock. <span className="ok">Trained colleagues can.</span><span className="note">Illustrative: about 10% of survival lost for every minute without CPR.</span></p>
-        <div className="acts">
-          <button className="replay" type="button" onClick={() => { t0.current = performance.now(); started.current = true; setT(0); }}>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>Replay
-          </button>
-          <a className="btn" href="#book">Train your team <Arrow /></a>
-        </div>
-      </div>
-    </>
-  );
-}
-
 /* ---------- program posters ---------- */
 const fs: Record<string, string> = {
   CPR: "clamp(200px,24vw,340px)",
@@ -129,20 +55,87 @@ export function ProgramPosters() {
   const { pick: onPick } = usePick();
   const { i, w, go, pause, resume } = useAuto(programs.length, 5500);
   const p = programs[i];
+  const rail = useRef<HTMLDivElement>(null);
+  const [ind, setInd] = useState({ x: 0, w: 0 });
+  const [fade, setFade] = useState({ l: false, r: false });
+  const sw = useRef<{ x: number; y: number } | null>(null);
+  const user = useRef(false);
+
+  // A manual choice stops the autoplay for good.
+  const pick = (k: number) => {
+    user.current = true;
+    pause();
+    go((k + programs.length) % programs.length);
+  };
+  const edges = () => {
+    const r = rail.current;
+    if (!r) return;
+    setFade({ l: r.scrollLeft > 4, r: r.scrollLeft + r.clientWidth < r.scrollWidth - 4 });
+  };
+  // Slide the indicator under the active tab and bring that tab to the middle of the rail.
+  useEffect(() => {
+    const r = rail.current;
+    if (!r) return;
+    const place = () => {
+      const t = r.querySelectorAll<HTMLElement>(".tab")[i];
+      if (!t) return;
+      setInd({ x: t.offsetLeft, w: t.offsetWidth });
+      if (r.scrollWidth > r.clientWidth) r.scrollTo({ left: t.offsetLeft - (r.clientWidth - t.offsetWidth) / 2, behavior: "smooth" });
+      edges();
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [i]);
+  const onKey = (e: React.KeyboardEvent) => {
+    const k = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? programs.length - 1 : null;
+    if (k === null) return;
+    e.preventDefault();
+    const n = (k + programs.length) % programs.length;
+    pick(n);
+    rail.current?.querySelectorAll<HTMLElement>(".tab")[n]?.focus();
+  };
+  // Swipe the poster to move between programs.
+  const swipeStart = (e: React.PointerEvent) => { if (e.pointerType !== "mouse") sw.current = { x: e.clientX, y: e.clientY }; };
+  const swipeEnd = (e: React.PointerEvent) => {
+    const s0 = sw.current;
+    sw.current = null;
+    if (!s0) return;
+    const dx = e.clientX - s0.x, dy = e.clientY - s0.y;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) pick(i + (dx < 0 ? 1 : -1));
+  };
+  // Deep links from the menu (/trainings#first-aid) open that program.
+  useEffect(() => {
+    const fromHash = () => {
+      const k = programs.findIndex((x) => `#${x.slug}` === window.location.hash);
+      if (k < 0) return;
+      pick(k);
+      (document.activeElement as HTMLElement | null)?.blur();
+      document.getElementById("programs")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+    return () => window.removeEventListener("hashchange", fromHash);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   return (
     <>
-      <div className="tabs" role="tablist" aria-label="Programs" onMouseEnter={pause} onMouseLeave={resume}>
-        {programs.map((x, k) => (
-          <button key={x.slug} id={x.slug} className={k === i ? "tab on" : "tab"} role="tab" aria-selected={k === i} onClick={() => go(k)}>
-            <span className="tb" style={{ width: `${k === i ? w : 0}%` }} />
-            <span className="tx">{x.short}</span>
-          </button>
-        ))}
+      <div className="tabs" onMouseEnter={pause} onMouseLeave={resume}>
+        <div className="tabs-in" ref={rail} role="tablist" aria-label="Programs" onKeyDown={onKey} onScroll={edges}>
+          <span className="tab-ind" aria-hidden="true" style={{ transform: `translateX(${ind.x}px)`, width: ind.w }}><i style={{ transform: `scaleX(${w / 100})` }} /></span>
+          {programs.map((x, k) => (
+            <button key={x.slug} id={x.slug} className={k === i ? "tab on" : "tab"} role="tab" aria-selected={k === i} tabIndex={k === i ? 0 : -1} onClick={() => pick(k)}>
+              {x.short}
+            </button>
+          ))}
+        </div>
+        <span className={`tabs-fade l ${fade.l ? "on" : ""}`} aria-hidden="true" />
+        <span className={`tabs-fade r ${fade.r ? "on" : ""}`} aria-hidden="true" />
       </div>
-      <div className="poster" role="tabpanel" key={p.slug} onMouseEnter={pause} onMouseLeave={resume}>
+      <div className="poster" role="tabpanel" key={p.slug} onMouseEnter={pause} onMouseLeave={resume} onPointerDown={swipeStart} onPointerUp={swipeEnd}>
         <p className="word" aria-hidden="true" style={{ fontSize: fs[p.word] }}>{p.word}</p>
         <span className="shadow" />
-        <Image className={`fig ${p.cover ? "cover" : ""}`} src={p.img} alt={`${p.name} at Think Health`} width={900} height={1000} priority={i === 0} />
+        <Image className={`fig ${p.cover ? "cover" : ""} ${p.wide ? "wide" : ""}`} src={p.img} alt={`${p.name} at Think Health`} width={900} height={1000} priority={i === 0} />
         <div className="side-l">
           {p.badge && <span className="badge">{p.badge}</span>}
           <span className="tagl">{p.tag}</span>
@@ -160,48 +153,121 @@ export function ProgramPosters() {
 
 /* ---------- why train with us ---------- */
 const reasons = [
-  { t: "Certified by the American Heart Association", p: "Every course follows the latest AHA guidelines and is taught by certified instructors. Your people get a recognised certificate, not just attendance.", img: "/img/gallery/cpr-456.jpg", alt: "Participants practising CPR side by side", big: "AHA", bigL: "certified courses", where: "Paccar" },
-  { t: "Hands-on, not slides", p: "Feedback manikins, real AED trainers and CPR mats in every session. Everyone practises until it feels natural.", img: "/img/gallery/aed-466.jpg", alt: "Learning to use an AED trainer", big: "100%", bigL: "hands-on practice", where: "ZOLL AED training" },
-  { t: "Anywhere your people are", p: "Hotel ballrooms, plant floors, airports and remote field sites. We train on site, across India and South Asia.", img: "/img/gallery/field-301.jpg", alt: "Security forces after trauma training in Balaghat", big: "200+", bigL: "organisations trained on site", where: "Balaghat, Madhya Pradesh" },
-  { t: "Skills that last all year", p: "LMS refreshers, micro-learning and field audits keep your team ready long after the class ends.", img: "/img/gallery/scale-444.jpg", alt: "A plant-wide refresher session", big: "LMS", bigL: "refreshers between sessions", where: "Paccar" },
-  { t: "Every AED, always ready", p: "AEDSmartx tracks every device, inspection and expiry across your sites, with alerts before anything lapses.", img: "/img/products/aedsmartx-dashboard.png", alt: "AEDSmartx dashboard", shot: true, big: "Live", bigL: "AED tracking with AEDSmartx", where: "AEDSmartx" },
-  { t: "One partner for everything", p: "Training, original AEDs from BuyAEDIndia, and compliance software. One team, one point of contact.", img: "/img/gallery/scale-432.jpg", alt: "Security leaders at the PSP-ASIS Connect Conclave", big: "1", bigL: "partner to train, equip and manage", where: "PSP–ASIS Connect Conclave" },
+  { t: "Certified by the American Heart Association", p: "Every course follows the latest AHA guidelines and is taught by certified instructors. Your people get a recognised certificate, not just attendance.", img: "/img/gallery/cpr-24.jpg", pos: "55% 55%", alt: "An AHA-certified trainee giving chest compressions on a manikin", big: "AHA", bigL: "certified courses", where: "Hands-on CPR session" },
+  { t: "Hands-on, not slides", p: "Feedback manikins, real AED trainers and CPR mats in every session. Everyone practises until it feels natural.", img: "/img/gallery/site-06.jpg", pos: "50% 55%", alt: "Hotel staff run a hands-on emergency drill in a hotel banquet hall", big: "70,000+", bigL: "people trained hands-on", where: "Hotel emergency drill" },
+  { t: "Anywhere your people are", p: "Hotel ballrooms, plant floors, airports and remote field sites, across India, Nepal, Sri Lanka and the Maldives.", img: "/img/gallery/scale-424.jpg", pos: "50% 45%", alt: "Training in a chandelier-lit hotel ballroom", big: "200+", bigL: "organisations trained on site", where: "Hotel ballroom" },
+  { t: "Rated by the people we train", p: "LMS refreshers and field audits keep your team ready long after the class ends. Our trainees rate us 5.0 on Google.", img: "/img/gallery/scale-469.jpg", pos: "50% 50%", alt: "Refresher session in a palace hotel hall", big: "5.0", bigL: "on Google from 945 reviews", where: "Palace hotel session" },
+  { t: "Every AED, always ready", p: "Every AED we supply can be tracked on AEDSmartx, with alerts before pads or batteries lapse.", img: "/img/gallery/aed-147.jpg", pos: "60% 40%", alt: "AED pads placed correctly, the AED connected and ready", big: "10,000+", bigL: "AEDs supplied across India", where: "AED training" },
+  { t: "One partner for everything", p: "Training, original AEDs from BuyAEDIndia and readiness software. One team, one point of contact, since 2011.", img: "/img/gallery/teams-88.jpg", pos: "50% 50%", alt: "Hotel staff trained by Think Health around an AED and CPR manikin", big: "2011", bigL: "one partner since", where: "Hotel team, trained and equipped" },
 ];
 
+const WHY_STEP = 6500;
+
+// One cinematic screen: the photo is the backdrop, the reason sits on it, six tabs run along the bottom.
 export function WhyTrain() {
-  const { i, w, go, pause, resume } = useAuto(reasons.length, 6000);
-  const v = reasons[i];
+  const [i, setI] = useState(0);
+  const [prev, setPrev] = useState<number | null>(null);
+  const [hold, setHold] = useState(false);
+  const tabs = useRef<HTMLOListElement>(null);
+  const go = (k: number) => { if (k === i) return; setPrev(i); setI(k); };
+  // keep the active tab in view on phones without moving the page
+  useEffect(() => {
+    const ol = tabs.current, li = ol?.children[i] as HTMLElement | undefined;
+    if (ol && li && ol.scrollWidth > ol.clientWidth) ol.scrollTo({ left: li.offsetLeft - 24, behavior: "smooth" });
+  }, [i]);
+  const layer = (k: number, out: boolean) => {
+    const r = reasons[k];
+    return (
+      <div key={k} className={`wy-now ${out ? "out" : ""}`} aria-hidden={out || undefined} onAnimationEnd={out ? (e) => { if (e.target === e.currentTarget) setPrev(null); } : undefined}>
+        <b className="wy-big">{r.big}</b>
+        <div>
+          <h3>{r.t}</h3>
+          <p>{r.p}</p>
+        </div>
+      </div>
+    );
+  };
   return (
-    <div className="why-b" onMouseEnter={pause} onMouseLeave={resume}>
-      <ul className="rs" aria-label="Reasons">
-        {reasons.map((r, k) => (
-          <li key={r.t} className={k === i ? "rz on" : "rz"}>
-            <button type="button" aria-pressed={k === i} onClick={() => go(k)}>{r.t}</button>
-            <p>{r.p}</p>
-            <span className="bar2" style={{ width: `${k === i ? w : 0}%` }} />
-          </li>
+    <div className={`wy ${hold ? "paused" : ""}`} style={{ ["--dur" as string]: `${WHY_STEP}ms` }} onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
+      <div className="wy-bg" aria-hidden="true">
+        {reasons.map((x, k) => (
+          <div key={x.t} className={`wy-img ${k === i ? "on" : ""}`}>
+            <Image src={x.img} alt="" fill sizes="100vw" style={{ objectFit: "cover", objectPosition: (x as { pos?: string }).pos }} />
+          </div>
         ))}
-      </ul>
-      <div className={`vis2 ${v.shot ? "shot" : ""}`} key={i}>
-        {v.shot ? (
-          <div className="fr"><i><b /><b /><b /></i><Image src={v.img} alt={v.alt} width={1280} height={760} style={{ width: "100%", height: "auto" }} /></div>
-        ) : (
-          <Image className="ph" src={v.img} alt={v.alt} fill sizes="(max-width: 960px) 100vw, 60vw" />
-        )}
-        <div className="proof2"><div><b>{v.big}</b><span>{v.bigL}</span></div><small>{v.where}</small></div>
+      </div>
+
+      <div className="wy-in">
+        <div className="wy-top">
+          <h2 id="why-h">Why teams train with us.</h2>
+          <a className="btn" href="#book">Book a training <Arrow /></a>
+        </div>
+
+        <div className="wy-stage" aria-live="polite">
+          {prev !== null && prev !== i && layer(prev, true)}
+          {layer(i, false)}
+        </div>
+
+        <div className="wy-foot">
+          <span className="wy-where"><i /><span key={reasons[i].where}>{reasons[i].where}</span></span>
+          <ol ref={tabs} className="wy-tabs" role="tablist" aria-label="Reasons">
+            {reasons.map((x, k) => (
+              <li key={x.t}>
+                <button type="button" role="tab" aria-selected={k === i} className={k === i ? "on" : k < i ? "past" : ""} onClick={() => go(k)}>
+                  <span className="wy-bar">
+                    <i key={k === i ? `a${i}` : "x"} onAnimationEnd={k === i ? () => go((i + 1) % reasons.length) : undefined} />
+                  </span>
+                  <b>{x.big}</b>
+                  <span>{x.t}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </div>
   );
 }
 
-/* ---------- booking form ---------- */
+// One answer open at a time; the open one slides down smoothly.
+export function Faq({ items }: { items: { q: string; a: string }[] }) {
+  const [open, setOpen] = useState(0);
+  return (
+    <ol className="fq-l">
+      {items.map((f, k) => (
+        <li key={f.q} className={open === k ? "on" : ""}>
+          <h3>
+            <button type="button" aria-expanded={open === k} aria-controls={`fq-${k}`} onClick={() => setOpen(open === k ? -1 : k)}>
+              <em>{String(k + 1).padStart(2, "0")}</em>
+              <span>{f.q}</span>
+              <i aria-hidden="true" />
+            </button>
+          </h3>
+          <div id={`fq-${k}`} className="fq-a" role="region"><div><p>{f.a}</p></div></div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 export function BookingForm() {
   const { picked, setPicked } = usePick();
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "err">("idle");
+  const [errs, setErrs] = useState<Record<string, string>>({});
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     if (fd.get("company_website")) return;
+    const v = (k: string) => String(fd.get(k) || "").trim();
+    const next: Record<string, string> = {};
+    if (!v("name")) next.name = "Please add your name.";
+    if (!v("company")) next.company = "Please add your company.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email"))) next.email = "Please add a valid work email.";
+    setErrs(next);
+    if (Object.keys(next).length) {
+      (e.currentTarget.querySelector(`[name="${Object.keys(next)[0]}"]`) as HTMLElement | null)?.focus();
+      return;
+    }
     setStatus("sending");
     const r = await fetch("/api/enquiry", {
       method: "POST",
@@ -215,16 +281,16 @@ export function BookingForm() {
     setStatus(r && r.ok ? "ok" : "err");
   }
   return (
-    <form onSubmit={submit} aria-label="Training enquiry">
+    <form onSubmit={submit} aria-label="Training enquiry" noValidate>
       <div className="f full"><span className="lbl">Programs you&apos;re interested in</span><div className="chips">
         {programs.map((p) => {
           const on = picked.includes(p.slug);
-          return <button key={p.slug} type="button" className={on ? "chip on" : "chip"} aria-pressed={on} onClick={() => setPicked(on ? picked.filter((x) => x !== p.slug) : [...picked, p.slug])}>{p.short}</button>;
+          return <button key={p.slug} type="button" className={on ? "chip on" : "chip"} aria-pressed={on} onClick={() => setPicked(on ? picked.filter((x) => x !== p.slug) : [...picked, p.slug])}>{on && <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>}{p.short}</button>;
         })}
       </div></div>
-      <div className="f"><label htmlFor="bk-n">Full name</label><input id="bk-n" name="name" required placeholder="Priya Sharma" autoComplete="name" /></div>
-      <div className="f"><label htmlFor="bk-c">Company</label><input id="bk-c" name="company" required placeholder="Company name" autoComplete="organization" /></div>
-      <div className="f"><label htmlFor="bk-e">Work email</label><input id="bk-e" name="email" type="email" required placeholder="you@company.com" autoComplete="email" /></div>
+      <div className="f"><label htmlFor="bk-n">Full name</label><input id="bk-n" name="name" aria-invalid={!!errs.name} aria-describedby={errs.name ? "bk-n-e" : undefined} onInput={() => errs.name && setErrs({ ...errs, name: "" })} placeholder="Priya Sharma" autoComplete="name" />{errs.name && <span className="err" id="bk-n-e">{errs.name}</span>}</div>
+      <div className="f"><label htmlFor="bk-c">Company</label><input id="bk-c" name="company" aria-invalid={!!errs.company} aria-describedby={errs.company ? "bk-c-e" : undefined} onInput={() => errs.company && setErrs({ ...errs, company: "" })} placeholder="Company name" autoComplete="organization" />{errs.company && <span className="err" id="bk-c-e">{errs.company}</span>}</div>
+      <div className="f"><label htmlFor="bk-e">Work email</label><input id="bk-e" name="email" aria-invalid={!!errs.email} aria-describedby={errs.email ? "bk-e-e" : undefined} onInput={() => errs.email && setErrs({ ...errs, email: "" })} type="email" placeholder="you@company.com" autoComplete="email" />{errs.email && <span className="err" id="bk-e-e">{errs.email}</span>}</div>
       <div className="f"><label htmlFor="bk-p">Phone</label><input id="bk-p" name="phone" type="tel" placeholder="+91" autoComplete="tel" /></div>
       <div className="f"><label htmlFor="bk-s">Team size</label><select id="bk-s" name="size"><option>Up to 25</option><option>25 to 100</option><option>100 to 500</option><option>500+</option></select></div>
       <div className="f"><label htmlFor="bk-l">City</label><input id="bk-l" name="city" placeholder="Pune" /></div>

@@ -68,7 +68,7 @@ export default async function CityPage({ params }: Props) {
           <section className={s.row} aria-labelledby="pr-h">
             <h2 id="pr-h">Programs we run in {c.name}</h2>
             <ul>
-              {programs.map((p) => <li key={p.slug}><b>{p.name}</b>{p.desc.split(". ")[0]}.</li>)}
+              {programs.map((p) => <li key={p.slug}><b>{p.name}</b>{p.desc.split(". ")[0].replace(/\.+$/, "")}.</li>)}
             </ul>
           </section>
           <section className={s.row} aria-labelledby="how-h">

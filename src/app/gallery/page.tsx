@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import "./gallery.css";
 import { pageMeta, breadcrumbLd } from "@/lib/seo";
 import { photos, wall, thumb } from "@/lib/gallery";
@@ -42,18 +41,13 @@ export default function GalleryPage() {
           <div className="row c">{row(12).map((s, k) => <img key={k} src={thumb(s)} alt="" loading="lazy" />)}</div>
         </div>
         <div className="hero-t">
-          <h1 id="gl-h1" className="h1">A glimpse of <span>our work.</span></h1>
+          <h1 id="gl-h1" className="h1">A glimpse of our work.</h1>
           <p className="lead">Training sessions, drills and events with teams across India and South Asia.</p>
-          <div className="hstats"><div><b>70,000+</b>people trained</div><div><b>200+</b>organisations</div><div><b>Since 2011</b>founded in Pune</div></div>
         </div>
       </section>
 
       <GalleryClient />
 
-      <section className="cta" aria-labelledby="gl-cta"><div className="w">
-        <h2 id="gl-cta">Your team could be <span className="r">in the next photo.</span></h2>
-        <Link className="btn" href="/contact-us">Book a training <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></Link>
-      </div></section>
     </div>
   );
 }

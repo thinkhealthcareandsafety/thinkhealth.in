@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
 import { organizationLd, websiteLd } from "@/lib/seo";
@@ -9,7 +9,8 @@ import Assistant from "@/components/Assistant";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 
-const manrope = Manrope({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-manrope", display: "swap" });
+// Geist: a precise, modern grotesk. Kept on the existing --font-manrope variable so every style picks it up.
+const manrope = Geist({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-manrope", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -18,7 +19,6 @@ export const metadata: Metadata = {
   applicationName: site.name,
   authors: [{ name: site.legalName }],
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
-  icons: { icon: "/favicon.ico" },
   formatDetection: { telephone: true },
 };
 

@@ -1,5 +1,5 @@
 "use client";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { answer, welcome, type Ctx, type Reply } from "@/lib/assistant";
 import AshaAvatar from "./AshaAvatar";
 import s from "./Assistant.module.css";
@@ -30,6 +30,26 @@ function Rich({ text }: { text: string }) {
   );
 }
 
+// The newest reply appears word by word, like it is being written.
+function Stream({ text, live, onTick }: { text: string; live: boolean; onTick: () => void }) {
+  const words = text.split(/(\s+)/);
+  const [n, setN] = useState(live ? 0 : words.length);
+  useEffect(() => {
+    if (!live || n >= words.length) return;
+    const id = window.setTimeout(() => { setN((x) => Math.min(words.length, x + 2)); onTick(); }, 22);
+    return () => window.clearTimeout(id);
+  }, [n, live, words.length, onTick]);
+  return <Rich text={words.slice(0, n).join("")} />;
+}
+
+const hints: Record<string, string> = {
+  "Trainings": "CPR, AED, first aid, fire and more",
+  "Buy an AED": "Philips, ZOLL, Cardiac Science, Defibtech",
+  "Safety packages": "AEDs, kits, training and software",
+  "Price": "How pricing works for your team",
+  "Contact sales": "Call, WhatsApp or email us",
+};
+
 export default function Assistant() {
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([{ from: "bot", r: welcome }]);
@@ -38,14 +58,16 @@ export default function Assistant() {
   const [ctx, setCtx] = useState<Ctx>({});
   const [nudge, setNudge] = useState(false);
   const list = useRef<HTMLDivElement>(null);
+  const [fresh, setFresh] = useState(-1); // index of the reply that should stream in
   const input = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     let seen = false;
     try { seen = !!sessionStorage.getItem(KEY + "-nudge"); } catch {}
     if (seen) return;
-    const show = setTimeout(() => setNudge(true), 7000);
-    const hide = setTimeout(() => setNudge(false), 16000);
+    // Say hello once per visit, after the visitor has had time to look around.
+    const show = setTimeout(() => { setNudge(true); try { sessionStorage.setItem(KEY + "-nudge", "1"); } catch {} }, 25000);
+    const hide = setTimeout(() => setNudge(false), 33000);
     return () => { clearTimeout(show); clearTimeout(hide); };
   }, []);
   useEffect(() => {
@@ -63,6 +85,34 @@ export default function Assistant() {
     try { sessionStorage.setItem(KEY, JSON.stringify(msgs.slice(-40))); } catch {}
     list.current?.scrollTo({ top: list.current.scrollHeight, behavior: "smooth" });
   }, [msgs, typing]);
+  // Scrolling over the open chat scrolls the chat, never the page behind it.
+  const panel = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = panel.current;
+    if (!open || !el) return;
+    const phone = window.matchMedia("(max-width: 600px)").matches;
+    const html = document.documentElement;
+    if (phone) html.style.overflow = "hidden";
+    let ty = 0;
+    const blocked = (target: EventTarget | null, dy: number) => {
+      const l = list.current;
+      if (!l || !(target instanceof Node) || !l.contains(target)) return true;
+      if (dy < 0) return l.scrollTop <= 0;
+      return l.scrollTop + l.clientHeight >= l.scrollHeight - 1;
+    };
+    const wheel = (e: WheelEvent) => { if (blocked(e.target, e.deltaY)) e.preventDefault(); };
+    const start = (e: TouchEvent) => { ty = e.touches[0].clientY; };
+    const move = (e: TouchEvent) => { const dy = ty - e.touches[0].clientY; if (blocked(e.target, dy)) e.preventDefault(); };
+    el.addEventListener("wheel", wheel, { passive: false });
+    el.addEventListener("touchstart", start, { passive: true });
+    el.addEventListener("touchmove", move, { passive: false });
+    return () => {
+      el.removeEventListener("wheel", wheel);
+      el.removeEventListener("touchstart", start);
+      el.removeEventListener("touchmove", move);
+      if (phone) html.style.overflow = "";
+    };
+  }, [open]);
   useEffect(() => {
     if (!open) return;
     input.current?.focus();
@@ -82,11 +132,14 @@ export default function Assistant() {
     setCtx(out.ctx);
     setTimeout(() => {
       setTyping(false);
-      setMsgs((m) => [...m, { from: "bot", r }]);
+      setMsgs((m) => { setFresh(m.length); return [...m, { from: "bot", r }]; });
     }, r.tone === "danger" ? 150 : 520);
   };
 
   const last = msgs[msgs.length - 1];
+  const empty = msgs.length === 1;
+  const reset = () => { setMsgs([{ from: "bot", r: welcome }]); setCtx({}); setFresh(-1); setVal(""); input.current?.focus(); };
+  const follow = useCallback(() => list.current?.scrollTo({ top: list.current.scrollHeight }), []);
 
   return (
     <>
@@ -102,51 +155,75 @@ export default function Assistant() {
       </button>
       {nudge && !open && (
         <button type="button" className={s.nudge} onClick={() => setOpen(true)}>
-          <b>Hi, I&apos;m Asha.</b> Questions about training or AEDs? Ask me.
+          <b>Think Health Assistant</b> Questions about training or AEDs? Ask me.
         </button>
       )}
 
-      <section id="th-assistant" className={`${s.panel} ${open ? s.open : ""}`} role="dialog" aria-label="Think Health assistant" aria-hidden={!open}>
+      <section ref={panel} data-lenis-prevent id="th-assistant" className={`${s.panel} ${open ? s.open : ""}`} role="dialog" aria-label="Think Health assistant" aria-hidden={!open}>
         <header className={s.hd}>
-          <AshaAvatar size={40} online />
+          <AshaAvatar size={34} online />
           <div>
-            <b>Asha · Think Health</b>
-            <small>Replies instantly · Sales team Mon–Sat</small>
+            <b>Think Health Assistant</b>
+            <small>Replies instantly</small>
           </div>
-          <button type="button" className={s.x} onClick={() => setOpen(false)} aria-label="Close assistant" tabIndex={open ? 0 : -1}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+          {!empty && (
+            <button type="button" className={s.icon} onClick={reset} aria-label="Start a new chat" title="New chat" tabIndex={open ? 0 : -1}>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
+            </button>
+          )}
+          <button type="button" className={s.icon} onClick={() => setOpen(false)} aria-label="Close assistant" tabIndex={open ? 0 : -1}>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
           </button>
         </header>
 
         <div className={s.list} ref={list} aria-live="polite">
-          {msgs.map((m, i) => {
-            const first = m.from === "bot" && msgs[i - 1]?.from !== "bot";
-            return (
-              <div key={i} className={m.from === "bot" ? s.row : s.rowMe}>
-                {m.from === "bot" && (first ? <AshaAvatar size={28} /> : <span className={s.gap} />)}
-                <div className={`${s.m} ${m.from === "me" ? s.me : s.bot} ${m.r.tone === "danger" ? s.danger : ""} ${m.r.tone === "warn" ? s.warn : ""}`}>
-                  <Rich text={m.r.text} />
-                </div>
+          {empty ? (
+            <div className={s.hello}>
+              <AshaAvatar size={52} />
+              <h2>How can I help?</h2>
+              <p>Ask about training, AEDs, safety packages or our software.</p>
+              <div className={s.cards}>
+                {(welcome.next || []).slice(0, 4).map((n) => (
+                  <button key={n} type="button" onClick={() => ask(n)} tabIndex={open ? 0 : -1}>
+                    <b>{n}</b>
+                    {hints[n] && <small>{hints[n]}</small>}
+                  </button>
+                ))}
               </div>
-            );
-          })}
-          {typing && <div className={s.row}><span className={s.gap} /><div className={`${s.m} ${s.bot} ${s.typing}`} aria-label="Asha is typing"><i /><i /><i /></div></div>}
-          {!typing && last.from === "bot" && last.r.next && (
+            </div>
+          ) : (
+            msgs.map((m, i) => i === 0 ? null : (
+              m.from === "me" ? (
+                <div key={i} className={s.me}><Rich text={m.r.text} /></div>
+              ) : (
+                <div key={i} className={s.bot}>
+                  <AshaAvatar size={26} />
+                  <div className={`${s.txt} ${m.r.tone === "danger" ? s.danger : ""} ${m.r.tone === "warn" ? s.warn : ""}`}>
+                    <Stream text={m.r.text} live={i === fresh} onTick={follow} />
+                  </div>
+                </div>
+              )
+            ))
+          )}
+          {typing && <div className={s.bot}><AshaAvatar size={26} /><div className={s.think} aria-label="Assistant is typing"><i /><i /><i /></div></div>}
+          {!empty && !typing && last.from === "bot" && last.r.next && (
             <div className={s.next}>
               {last.r.next.map((n) => (
-                <button key={n} type="button" onClick={() => ask(n)} tabIndex={open ? 0 : -1}>{n}<span aria-hidden="true">→</span></button>
+                <button key={n} type="button" onClick={() => ask(n)} tabIndex={open ? 0 : -1}>{n}</button>
               ))}
             </div>
           )}
         </div>
 
         <form className={s.bar} onSubmit={(e) => { e.preventDefault(); ask(val); }}>
-          <input ref={input} value={val} onChange={(e) => setVal(e.target.value)} placeholder="Ask about training, AEDs, prices…" aria-label="Your question" maxLength={300} tabIndex={open ? 0 : -1} />
-          <button type="submit" aria-label="Send" disabled={!val.trim()} tabIndex={open ? 0 : -1}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-          </button>
+          <div className={s.box}>
+            <input ref={input} value={val} onChange={(e) => setVal(e.target.value)} placeholder="Ask about training, AEDs, prices…" aria-label="Your question" maxLength={300} tabIndex={open ? 0 : -1} />
+            <button type="submit" aria-label="Send" disabled={!val.trim()} tabIndex={open ? 0 : -1}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+            </button>
+          </div>
+          <p className={s.foot}>Answers can be incomplete. In a medical emergency, call <strong>112</strong> first.</p>
         </form>
-        <p className={s.foot}>Medical emergency? Call <strong>112</strong> first.</p>
       </section>
     </>
   );

@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import "./about.css";
 import { pageMeta, breadcrumbLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import { Journey } from "./AboutInteractive";
-import { TeamLineup } from "./TeamLineup";
+import { TeamLineup, Count } from "./TeamLineup";
+import { TenMinutes } from "./TenMinutes";
 
 export const metadata: Metadata = pageMeta({
   title: "About Us: Our Story, Mission and Team",
@@ -16,9 +15,26 @@ export const metadata: Metadata = pageMeta({
 });
 
 
-const Arrow = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+const Star = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" /></svg>
 );
+
+const awards: [string, string][] = [
+  ["Ritz-Carlton, Bangalore", "First aid & CPR training"],
+  ["Courtyard by Marriott", "Mumbai International Airport"],
+  ["208 CoBRA battalion", "From officers and other ranks"],
+  ["Surakshit Pune Awards 2024", "Gold sponsor"],
+  ["OSAC India AGM 2023", "Certificate of appreciation"],
+  ["BSNL Executives' Association", "CPR training, Pune"],
+  ["Marriott", "With thanks"],
+  ["Surakshit Awards Pune 2025", "Gold sponsor"],
+  ["Sustainability Innovator Award", "Sumit Shah, New Delhi"],
+  ["ICES, Cyber & Electronic Security", "Sumit Shah, speaker"],
+  ["Bharat Vikas Parishad", "With honour"],
+  ["Edvance Preschools", "First aid training"],
+  ["Trauma & AED program", "With thanks, 2018"],
+  ["Surakshit Awards Pune 2025", "Certificate of appreciation"],
+];
 
 export default function AboutPage() {
   return (
@@ -29,24 +45,37 @@ export default function AboutPage() {
           { "@context": "https://schema.org", "@type": "Person", name: "Sumit Shah", jobTitle: "Founder & CEO", worksFor: { "@id": site.url + "/#org" }, image: site.url + "/img/about/sumit-founder.jpg" },
         ]}
       />
-      <section className="op" aria-labelledby="ab-h1">
-        <Image className="op-img" src="/img/about/about-hero-cpr.jpg" alt="Think Health trainer giving rescue breaths on a CPR manikin" fill priority sizes="100vw" />
-        <div className="op-t">
-          <h1 id="ab-h1" className="h1"><span>Lives aren&apos;t lost for lack of help.</span><span>They&apos;re lost in the first few minutes.</span></h1>
-          <div className="op-sub">
-            <p>Most people don&apos;t know what to do when someone&apos;s heart stops. Since 2011, Think Health has been changing that across India and South Asia.</p>
-            <Link className="btn" href="/trainings">Train your team <Arrow /></Link>
-          </div>
-        </div>
-      </section>
 
-      <Journey />
+
+      <section className="tm" aria-labelledby="team-h">
+        {/* the proof behind the people: years of real work, drifting past in black and white */}
+        <div className="tm-wall" aria-hidden="true">
+          {[0, 1, 2].map((r) => (
+            <div key={r} className={`tm-row r${r}`}>
+              {[0, 1].map((dup) => (
+                <div key={dup} className="tm-set">
+                  {Array.from({ length: 8 }, (_, k) => {
+                    const n = String(r * 8 + k).padStart(2, "0");
+                    return <img key={n} src={`/img/about/wall/w${n}.jpg`} alt="" width="540" height="360" decoding="async" style={{ animationDelay: `${((r * 8 + k) * 7.3) % 46}s` }} />;
+                  })}
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+        <div className="w">
+        <div className="tm-hd">
+          <h1 id="team-h"><span className="w1">The people behind</span> <span className="w2"><Count to={70000} />+<small> rescuers.</small></span></h1>
+        </div>
+        <div className="tm-stage"><TeamLineup /></div>
+        <p className="tm-proof">Since 2011<i />200+ organisations<i />India, Nepal, Sri Lanka &amp; Maldives<i />{site.google.rating}★ on Google</p>
+      </div></section>
 
       <section className="fn" aria-labelledby="fn-h">
         <img className="fn-cut" src="/img/about/sumit-cutout.webp" alt="Sumit Shah, Founder and CEO of Think Health" loading="lazy" />
         <div className="w fn-g">
           <div className="fn-t">
-            <h2 id="fn-h" className="fn-k">A note from our founder</h2>
+            <h2 id="fn-h" className="sr-only">A note from our founder</h2>
             <p className="fn-lead">&ldquo;Like most people, I had never even heard of CPR, let alone how to perform it.&rdquo;</p>
             <div className="fn-body">
               <p>In 2006 I saw someone collapse, and I saw everyone around him freeze. Nobody knew what to do, and neither did I. That feeling never left me.</p>
@@ -63,60 +92,49 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="vis" aria-labelledby="vis-h"><div className="w">
-        <div className="vis-top">
-          <p className="vis-k">Our vision</p>
-          <h2 id="vis-h" className="vq">A cardiac-safe <span className="r">India.</span></h2>
-          <p className="vis-sub">Where every individual is empowered, every workplace is prepared, and every second truly counts.</p>
-        </div>
-        <ul className="vals" aria-label="Our values">
-          <li><span className="vw">Educate</span><p>Lifesaving skills for individuals and organisations that go beyond compliance.</p></li>
-          <li><span className="vw">Innovate</span><p>Modern technology, world-class equipment and smarter systems in every training.</p></li>
-          <li><span className="vw">Acknowledge</span><p>Recognising the people, partners and communities who make tomorrow safer.</p></li>
-        </ul>
-      </div></section>
 
-      <section className="tm" aria-labelledby="team-h"><div className="w">
-        <div className="tm-hd">
-          <h2 id="team-h">The faces you&apos;ll <span className="r">train with.</span></h2>
-          <p>A Pune team of trainers, specialists and operators behind every program. Point at a face to meet them.</p>
-        </div>
-        <TeamLineup />
-      </div></section>
+      <TenMinutes />
 
-      <section className="w acc" aria-labelledby="acc-h">
-        <div className="acc-row">
-          <h2 id="acc-h">Accredited by the bodies <span className="r">that set the standard.</span></h2>
-          <div className="badges">
-            <div><img src="/img/certs/aha.png" alt="American Heart Association" /><div><b>American Heart Association</b><span>Authorized Training Center</span></div></div>
-            <div><img src="/img/certs/iso-9001.png" alt="ISO 9001:2015 certified" /><div><b>ISO 9001:2015</b><span>Certified company</span></div></div>
-            <div><img src="/img/certs/msme.png" alt="MSME" /><div><b>MSME</b><span>Recognised by the Govt. of India</span></div></div>
-            <div><img src="/img/certs/make-in-india.png" alt="Make in India" /><div><b>Make in India</b><span>Proudly aligned</span></div></div>
-          </div>
-        </div>
-        <div className="logos">
-          <p>Trusted by Fortune 500 companies, global airlines, universities, hospitals, hotels and government bodies.</p>
-          <div>
-            <img src="/img/logos/mercedes-benz.png" alt="Mercedes-Benz" style={{ height: 40 }} />
-            <img src="/img/logos/indigo.png" alt="IndiGo" style={{ height: 20 }} />
-            <img src="/img/logos/starbucks.png" alt="Starbucks" style={{ height: 38 }} />
-            <img src="/img/logos/air-india-express.png" alt="Air India Express" style={{ height: 23 }} />
-            <img src="/img/logos/jw-marriott.png" alt="JW Marriott" style={{ height: 31 }} />
+      <Journey />
+
+      <section className="aw" aria-labelledby="aw-h">
+        <div className="w"><h2 id="aw-h">Honoured by the people we protect.</h2></div>
+        <div className="aw-rail">
+          <div className="aw-track">
+            {[0, 1].map((dup) => (
+              <ul key={dup} className="aw-set" aria-hidden={dup === 1 || undefined}>
+                {awards.map(([who, what], k) => (
+                  <li key={k}>
+                    <span className="aw-ph"><img src={`/img/about/awards/a${String(k).padStart(2, "0")}.jpg`} alt={dup ? "" : `${who}: ${what}`} loading="lazy" decoding="async" /></span>
+                    <b>{who}</b>
+                    <span>{what}</span>
+                  </li>
+                ))}
+              </ul>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="cl" aria-labelledby="cl-h">
-        <img src="/img/about/about-hero-cpr.jpg" alt="" style={{ transform: "scaleX(-1)" }} loading="lazy" />
+      <section className="ac2" aria-labelledby="acc-h">
         <div className="w">
-          <h2 id="cl-h">Your team could save the next life.</h2>
-          <div className="row">
-            <Link className="btn" href="/contact-us">Plan your program <Arrow /></Link>
-            <a className="t" href={`tel:${site.phones[0]}`}>{site.phoneDisplay}</a>
-            <a className="t" href={`mailto:${site.emails.sales}`}>{site.emails.sales}</a>
+          <div className="ac2-h">
+            <h2 id="acc-h">Certified by the bodies <span>that set the standard.</span></h2>
+            <a className="ac2-g" href="/customer-reviews"><b>{site.google.rating}</b><span className="stars" aria-hidden="true">{[0, 1, 2, 3, 4].map((k) => <Star key={k} />)}</span><span>{site.google.reviews} Google reviews</span></a>
           </div>
+          <ul className="ac2-b">
+            {[
+              ["/img/certs/aha.png", "American Heart Association", "Authorized Training Center"],
+              ["/img/certs/iso-9001.png", "ISO 9001:2015", "Certified company"],
+              ["/img/certs/msme.png", "MSME", "Recognised by the Govt. of India"],
+              ["/img/certs/make-in-india.png", "Make in India", "Proudly aligned"],
+            ].map(([src, n, d]) => (
+              <li key={n}><span className="ac2-l"><img src={src} alt={n} /></span><b>{n}</b><span>{d}</span></li>
+            ))}
+          </ul>
         </div>
       </section>
+
     </div>
   );
 }

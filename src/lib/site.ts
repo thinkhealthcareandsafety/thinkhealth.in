@@ -28,7 +28,7 @@ export const site = {
     aedsmartx: "https://aedsmartx.com",
     inspector: "https://inspector.aedsmartx.com",
     gatesmartx: "https://gatesmartx.com",
-    actionreadyx: "https://actionreadyx.gatesmartx.com",
+    actionreadyx: "/solutions#actionreadyx", // its own domain is not live yet
   },
   social: [] as string[],
 };

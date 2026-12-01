@@ -16,12 +16,6 @@ const logos = [
   { n: "Salesforce", f: "salesforce", h: 34 },
 ];
 
-const certs = [
-  { f: "aha", h: 34, t: "American Heart Association", d: "Authorized Training Center" },
-  { f: "iso-9001", h: 38, t: "ISO 9001:2015", d: "Certified quality systems" },
-  { f: "msme", h: 28, t: "MSME", d: "Registered with the Govt. of India" },
-  { f: "make-in-india", h: 30, t: "Make in India", d: "Proudly homegrown" },
-];
 
 export default function Trust() {
   return (
@@ -42,16 +36,6 @@ export default function Trust() {
         </ul>
       </div>
 
-      <div className="wrap">
-        <ul className={s.certs} aria-label="Certifications">
-          {certs.map((c) => (
-            <li key={c.f}>
-              <span className={s.mark}><Image src={`/img/certs/${c.f}.png`} alt="" width={200} height={100} style={{ height: c.h, width: "auto" }} /></span>
-              <div><b>{c.t}</b><span>{c.d}</span></div>
-            </li>
-          ))}
-        </ul>
-      </div>
     </section>
   );
 }

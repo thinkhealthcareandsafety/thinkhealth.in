@@ -2,6 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { site } from "@/lib/site";
 import s from "./Hero.module.css";
 
 const DUR = 6000;
@@ -35,13 +36,26 @@ function useCountUp(active: boolean, target: number) {
   return v;
 }
 
-type CopyProps = { on: boolean; style: React.CSSProperties; eyebrow: string; l1: string; l2: string; l3?: string; sub: React.ReactNode; cta: string; ctaHref: string; link?: string; linkHref?: string; h1?: boolean };
-function Copy({ on, style, eyebrow, l1, l2, l3, sub, cta, ctaHref, link, linkHref, h1 }: CopyProps) {
+const Star = () => (<svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" /></svg>);
+const Ext = () => (<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>);
+
+// Credentials a buyer checks first, set as one quiet row under the actions.
+function Proof() {
+  return (
+    <ul className={s.proof} aria-label="Credentials">
+      <li><span className={s.aha}><Image src="/img/certs/aha.png" alt="" width={46} height={25} /></span><span><b>AHA</b> Authorized Training Center</span></li>
+      <li><a href="/customer-reviews"><span className={s.stars}><Star /><Star /><Star /><Star /><Star /></span><span><b>{site.google.rating}</b> from {site.google.reviews} Google reviews</span></a></li>
+      <li><span><b>ISO 9001:2015</b> certified</span></li>
+    </ul>
+  );
+}
+
+type CopyProps = { on: boolean; style: React.CSSProperties; l1: string; l2: string; l3?: string; sub: React.ReactNode; cta: string; ctaHref: string; link?: string; linkHref?: string; h1?: boolean; proof?: boolean };
+function Copy({ on, style, l1, l2, l3, sub, cta, ctaHref, link, linkHref, h1, proof }: CopyProps) {
   const H = h1 ? "h1" : "h2";
   return (
     <div className={`${s.in} ${s.ease}`} style={style}>
       <div className={`${s.copy} ${on ? s.on : ""}`}>
-        <span className={s.eb}><i />{eyebrow}</span>
         <H className={s.h1}>
           <span className={s.line}><span>{l1}</span></span>
           <span className={s.line}><span className={l3 ? undefined : s.dim}>{l2}</span></span>
@@ -50,12 +64,13 @@ function Copy({ on, style, eyebrow, l1, l2, l3, sub, cta, ctaHref, link, linkHre
         <p className={s.sub}>{sub}</p>
         <div className={s.ctas}>
           {ctaHref.startsWith("http") ? (
-            <a className={s.btn} href={ctaHref} target="_blank" rel="noopener">{cta}<Arrow /></a>
+            <a className={s.btn} href={ctaHref} target="_blank" rel="noopener">{cta}<Ext /></a>
           ) : (
             <Link className={s.btn} href={ctaHref}>{cta}<Arrow /></Link>
           )}
-          {link && linkHref && <Link className={s.link} href={linkHref}>{link} →</Link>}
+          {link && linkHref && <Link className={s.link} href={linkHref}>{link}<Arrow /></Link>}
         </div>
+        {proof && <Proof />}
       </div>
     </div>
   );
@@ -141,8 +156,8 @@ export default function Hero() {
           </video>
           <div className={s.shadeVideo} />
         </div>
-        <Copy on={slide(0).on} style={slide(0).tx} h1 eyebrow="AHA AUTHORIZED TRAINING CENTER" l1={"India's #1 CPR & AED"} l2="training partner." cta="Book a training" ctaHref="/contact-us"
-          sub={<>AHA &amp; ISO certified trainers. <Num v={`${trained.toLocaleString("en-IN")}+`} end="70,000+" /> people trained across <Num v={`${orgs}+`} end="200+" /> organisations since 2011.</>} />
+        <Copy on={slide(0).on} style={slide(0).tx} h1 link="Explore trainings" linkHref="/trainings" l1={"India's #1 CPR & AED"} l2="training partner." cta="Book a training" ctaHref="/trainings#book"
+          sub={<>Hands-on CPR, AED and first-aid training at your workplace. <Num v={`${trained.toLocaleString("en-IN")}+`} end="70,000+" /> people trained across <Num v={`${orgs}+`} end="200+" /> organisations since 2011.</>} />
       </div>
 
       {/* 02 AEDs */}
@@ -154,7 +169,7 @@ export default function Hero() {
           <Image className={`${s.p} ${s.f2}`} src="/img/products/aed-zoll.png" alt="ZOLL AED Plus" width={400} height={400} style={{ right: 0, bottom: "11%", height: "37%", width: "auto" }} />
           <Image className={`${s.p} ${s.f1}`} src="/img/products/aed-cardiac-science.png" alt="Cardiac Science Powerheart G5 AED" width={500} height={500} style={{ left: "50%", translate: "-50% 0", bottom: "8%", height: "66%", width: "auto", zIndex: 2 }} />
         </div>
-        <Copy on={slide(1).on} style={slide(1).tx} eyebrow="AEDs · BUYAEDINDIA.COM" l1="Original AEDs," l2="ready to deploy." cta="Shop AEDs" ctaHref="https://www.buyaedindia.com" link="Get a bulk quote" linkHref="/contact-us"
+        <Copy on={slide(1).on} style={slide(1).tx} l1="Original AEDs," l2="ready to deploy." cta="Shop on BuyAEDIndia" ctaHref="https://www.buyaedindia.com" link="Get a bulk quote" linkHref="/contact-us"
           sub="Philips, ZOLL, Cardiac Science and more, with cabinets, pads and batteries. 100% original and fully compliant." />
       </div>
 
@@ -164,7 +179,7 @@ export default function Hero() {
           <Image className={s.media} src="/img/home/hero-fire-v2.jpg" alt="FIREBOSS fire extinguisher, Bridgehill fire blanket and EV fire blanket" fill sizes="100vw" style={{ objectFit: "cover", objectPosition: "72% 100%" }} />
           <div className={s.shade} />
         </div>
-        <Copy on={slide(2).on} style={slide(2).tx} eyebrow="FIRE SAFETY EQUIPMENT & TRAINING" l1="Fire safety," l2="fully covered." cta="Get a fire safety quote" ctaHref="/contact-us" link="Fire training" linkHref="/trainings#fire-safety"
+        <Copy on={slide(2).on} style={slide(2).tx} l1="Fire safety," l2="fully covered." cta="Get a fire safety quote" ctaHref="/contact-us" link="Fire training" linkHref="/trainings#fire-safety"
           sub="Fire extinguishers, fire blankets and EV fire blankets for your premises, plus hands-on drills so your teams act in seconds." />
       </div>
 
@@ -174,7 +189,7 @@ export default function Hero() {
           <Image className={s.media} src="/img/home/hero-kits-v2.jpg" alt="Think Health blue trauma bag and red trauma kit" fill sizes="100vw" style={{ objectFit: "cover", objectPosition: "72% 100%" }} />
           <div className={s.shade} />
         </div>
-        <Copy on={slide(3).on} style={slide(3).tx} eyebrow="TRAUMA & FIRST-AID KITS" l1="Kits for" l2="every emergency." cta="Shop kits" ctaHref="https://www.buyaedindia.com" link="Build a custom kit" linkHref="/safety-packages"
+        <Copy on={slide(3).on} style={slide(3).tx} l1="Kits for" l2="every emergency." cta="Shop on BuyAEDIndia" ctaHref="https://www.buyaedindia.com" link="Build a custom kit" linkHref="/safety-packages"
           sub="Trauma bags, fast-response kits and CPR manikins from one of India's biggest suppliers of first-aid kits." />
       </div>
 
@@ -185,36 +200,32 @@ export default function Hero() {
           <div className={s.shade} />
           <div className={s.dash}>
             <div className={s.chrome}><i /><i /><i /><span>aedsmartx.com</span></div>
-            <Image src="/img/products/aedsmartx-dashboard.png" alt="AEDSmartx dashboard showing AEDs, inspections and expiring devices" width={1280} height={760} style={{ width: "100%", height: "auto" }} />
+            <Image src="/img/products/aedsmartx-dashboard.png" alt="AEDSmartx dashboard showing AEDs, inspections and expiring devices" width={1919} height={946} style={{ width: "100%", height: "auto" }} />
           </div>
         </div>
-        <Copy on={slide(4).on} style={slide(4).tx} eyebrow="AEDSMARTX SOFTWARE" l1="Every AED," l2="always ready." cta="Book a demo" ctaHref="/contact-us" link="Explore our software" linkHref="/solutions"
+        <Copy on={slide(4).on} style={slide(4).tx} l1="Every AED," l2="always ready." cta="Book a demo" ctaHref="/contact-us" link="Explore our software" linkHref="/solutions"
           sub="India's smart AED tracking and compliance software. Inspections, expiries and every site in one dashboard." />
       </div>
 
-      {/* Rail */}
+      {/* Rail: labelled tabs, one live progress line, one pause control */}
       <div className={s.rail} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
         <div className={s.railIn}>
-          <div className={s.num} aria-live="polite"><b>0{i + 1}</b><span>/ 05</span></div>
           <div role="tablist" aria-label="Choose a slide" className={s.tabs}>
             {labels.map((l, k) => (
               <button key={l} className={`${s.tab} ${k === i ? s.tabOn : ""}`} role="tab" aria-selected={k === i} aria-label={l} onClick={() => go(k)}>
-                <span className={s.track}><span style={{ width: `${k === i ? t * 100 : k < i ? 100 : 0}%` }} /></span>
-                <span className={s.tl}>{l}</span>
+                <span className={s.track}><span style={{ transform: `scaleX(${k === i ? t : 0})` }} /></span>
+                <span className={s.tl}><em>0{k + 1}</em>{l}</span>
               </button>
             ))}
           </div>
-          <div className={s.ctrls}>
-            <button className={s.ic} aria-label="Previous slide" onClick={() => go(i - 1)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg></button>
-            <button className={s.ic} aria-label={paused ? "Play slideshow" : "Pause slideshow"} onClick={() => setPaused(!paused)}>
-              {paused ? (
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z" /></svg>
-              ) : (
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1" /><rect x="14" y="4.5" width="4" height="15" rx="1" /></svg>
-              )}
-            </button>
-            <button className={s.ic} aria-label="Next slide" onClick={() => go(i + 1)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg></button>
-          </div>
+          <button className={s.pp} aria-label={paused ? "Play slideshow" : "Pause slideshow"} onClick={() => setPaused(!paused)}>
+            <svg className={s.ring} viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" /><circle cx="20" cy="20" r="18" style={{ strokeDashoffset: 113.1 * (1 - (paused ? 0 : t)) }} /></svg>
+            {paused ? (
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z" /></svg>
+            ) : (
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1" /><rect x="14" y="4.5" width="4" height="15" rx="1" /></svg>
+            )}
+          </button>
         </div>
       </div>
     </section>

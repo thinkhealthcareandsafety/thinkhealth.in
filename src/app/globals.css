@@ -78,8 +78,9 @@ a {
   height: 54px;
   padding: 0 26px;
   border: 0;
-  border-radius: 6px;
+  border-radius: 999px;
   background: var(--blue-btn);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 26px -12px rgba(0, 104, 160, 0.7);
   color: #fff;
   text-decoration: none;
   font-weight: 800;
@@ -87,7 +88,7 @@ a {
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
-  transition: background 0.2s, transform 0.15s;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.25s;
 }
 .btn:hover {
   background: var(--blue-hover);
@@ -156,3 +157,33 @@ a {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* Glass: the secondary button on dark backgrounds and photos */
+.btn-glass,
+.glass-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 54px;
+  padding: 0 24px;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 12px 30px -14px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(14px) saturate(1.5);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  transition: background 0.25s, box-shadow 0.25s, transform 0.15s;
+}
+.btn-glass:hover,
+.glass-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 14px 34px -14px rgba(0, 0, 0, 0.55);
+}
+.btn-glass:active,
+.glass-btn:active { transform: translateY(1px); }

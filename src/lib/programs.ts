@@ -9,6 +9,7 @@ export type Program = {
   outcome: string;
   img: string;
   cover?: boolean;
+  wide?: boolean;
   badge?: string;
   teaser: string;
 };
@@ -37,7 +38,7 @@ export const programs: Program[] = [
     desc: "Equips teams to respond to everyday workplace injuries and medical emergencies, and to stabilise patients until professional help arrives.",
     learn: ["Stopping bleeding, treating burns, managing fractures", "Wound care and bandaging", "Choking, fainting and common emergencies", "Safe handling of injured people"],
     outcome: "Lower injury severity and a safer workplace culture.",
-    img: "/img/trainings/prog-firstaid.png",
+    img: "/img/trainings/prog-firstaid-v2.png",
   },
   {
     slug: "trauma-triage",
@@ -49,7 +50,7 @@ export const programs: Program[] = [
     desc: "Built for high-risk industries and large facilities: managing multiple casualties and trauma situations.",
     learn: ["Triage techniques for prioritising patients", "Trauma management in accidents and disasters", "Coordinating emergency response teams"],
     outcome: "Teams stay calm and effective in chaotic emergencies.",
-    img: "/img/trainings/prog-trauma.png",
+    img: "/img/trainings/prog-trauma-v2.png",
   },
   {
     slug: "fire-safety",
@@ -85,7 +86,7 @@ export const programs: Program[] = [
     desc: "Preventive healthcare brought directly to your organisation through onsite camps and awareness sessions.",
     learn: ["Preventive health check-ups at your location", "Sessions on lifestyle diseases, nutrition and emergency care", "Better overall well-being and readiness"],
     outcome: "A culture of health and safety that goes beyond emergencies.",
-    img: "/img/home/program-healthcamp.jpg",
-    cover: true,
+    img: "/img/trainings/prog-healthcamp.png",
+    wide: true,
   },
 ];

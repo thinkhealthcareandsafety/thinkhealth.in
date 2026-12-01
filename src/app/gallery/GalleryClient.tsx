@@ -8,6 +8,21 @@ export default function GalleryClient() {
   const list = useMemo(() => (f === "all" ? photos : photos.filter((p) => p.a === f)), [f]);
   const name = Object.fromEntries(albums);
   const cur = open >= 0 ? list[open] : null;
+  const [hover, setHover] = useState(-1);
+  // Editorial rhythm: feature left, three across, feature right, two across, repeat.
+  const mods = useMemo(() => {
+    const plan: [string, number][] = [["fl", 3], ["tri", 3], ["fr", 3], ["duo", 2]];
+    const out: { type: string; idx: number[] }[] = [];
+    let k = 0, s = 0;
+    while (k < list.length) {
+      const [type, n] = plan[s % plan.length];
+      const left = list.length - k;
+      const take = left < n ? left : n;
+      out.push({ type: left < n ? (take === 1 ? "one" : "duo") : type, idx: Array.from({ length: take }, (_, j) => k + j) });
+      k += take; s++;
+    }
+    return out;
+  }, [list]);
   const go = useCallback((d: number) => setOpen((o) => (o + d + list.length) % list.length), [list.length]);
 
   useEffect(() => {
@@ -41,17 +56,24 @@ export default function GalleryClient() {
         <span className="count">{list.length} photos</span>
       </div></div>
 
-      <section className="gw" aria-label="Photos"><div className="w">
-        <div className="grid">
-          {list.map((p, k) => (
-            <button key={p.src} className="t" type="button" onClick={() => setOpen(k)} aria-label={`Open photo: ${p.cap}, ${p.place}`}
-              style={{ flexGrow: Math.round(p.ar * 100), flexBasis: Math.round(p.ar * 220), aspectRatio: p.ar }}>
-              <img src={thumb(p.src)} alt={`${p.cap}, ${p.place}`} loading="lazy" decoding="async" />
-              <span className="cp"><b>{p.cap}</b><span>{p.place}</span></span>
-            </button>
+      <section className="gw" aria-label="Photos">
+        <div className={`mag ${hover >= 0 ? "hov" : ""}`} onMouseLeave={() => setHover(-1)}>
+          {mods.map((m, mi) => (
+            <div key={mi} className={`md md-${m.type}`}>
+              {m.idx.map((k, j) => {
+                const p = list[k];
+                const big = (m.type === "fl" || m.type === "fr") && j === 0;
+                return (
+                  <button key={p.src} className={`t ${big ? "big" : ""} ${hover === k ? "on" : ""}`} type="button" onClick={() => setOpen(k)} onMouseEnter={() => setHover(k)} aria-label={`Open photo: ${p.cap}, ${p.place}`}>
+                    <img src={big ? p.src : thumb(p.src)} alt={`${p.cap}, ${p.place}`} loading={mi < 1 ? "eager" : "lazy"} decoding="async" />
+                    <span className="cp"><b>{p.cap}</b><span>{p.place}</span></span>
+                  </button>
+                );
+              })}
+            </div>
           ))}
         </div>
-      </div></section>
+      </section>
 
       {cur && (
         <div className="lbx" role="dialog" aria-modal="true" aria-label="Photo viewer" onClick={(e) => { if (e.target === e.currentTarget) setOpen(-1); }}>

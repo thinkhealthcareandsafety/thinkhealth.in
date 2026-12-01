@@ -52,11 +52,8 @@ export default function Industries() {
   return (
     <section className={s.root} aria-labelledby="ind-h">
       <div className={`wrap ${s.hd}`}>
-        <div>
-          <p className={s.eb}>Corporate training packages</p>
-          <h2 id="ind-h" className={`h-display ${s.h2}`}>Tailored to <span className="accent">your industry.</span></h2>
-        </div>
-        <p className={s.lead}>AED use, CPR and emergency response, tailored for workplaces of all sizes.</p>
+        <h2 id="ind-h" className={s.h2}>Tailored to your industry. <span>Hotels, plants, campuses, airports and field sites.</span></h2>
+        <Link className={s.talk} href="/contact-us">Talk to our team <span aria-hidden="true">→</span></Link>
       </div>
       <div className={s.rail} role="tablist" aria-label="Industries" onMouseLeave={() => (hold.current = false)}>
         {data.map((t, k) => {

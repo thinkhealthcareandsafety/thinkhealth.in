@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
 import Trust from "@/components/home/Trust";
-import Why from "@/components/home/Why";
-import Ecosystem from "@/components/home/Ecosystem";
-import MapSection from "@/components/home/MapSection";
-import Programs from "@/components/home/Programs";
 import Industries from "@/components/home/Industries";
-import Samaritan from "@/components/home/Samaritan";
-import Contact from "@/components/Contact";
+import Ecosystem from "@/components/home/Ecosystem";
+import Programs from "@/components/home/Programs";
+import Equipment from "@/components/home/Equipment";
+import ReviewsStrip from "@/components/home/ReviewsStrip";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -22,13 +20,11 @@ export default function Home() {
     <>
       <Hero />
       <Trust />
-      <Why />
       <Ecosystem />
-      <MapSection />
       <Programs />
+      <Equipment />
       <Industries />
-      <Samaritan />
-      <Contact />
+      <ReviewsStrip />
     </>
   );
 }
