@@ -76,3 +76,43 @@
   .aeds { width: 50%; }
   .shot { left: 52%; width: 80%; }
 }
+
+/* ---------- Entrance: plays once as the section arrives ---------- */
+.h2 span { color: inherit; }
+.h2 .m { color: var(--blue); }
+.w { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .w { opacity: 0; transform: translateY(0.5em) rotate(2deg); filter: blur(10px); transition: opacity 0.8s ease, transform 1s var(--ease-out), filter 0.8s ease; }
+  .w:nth-child(2) { transition-delay: 0.12s; }
+  .w:nth-child(3) { transition-delay: 0.24s; }
+  .lede { opacity: 0; transform: translateY(16px); transition: opacity 0.8s 0.4s ease, transform 1s 0.4s var(--ease-out); }
+
+  /* each card is unveiled from the bottom, its picture settling from a slight zoom */
+  .card { clip-path: inset(100% 0 0 0 round 28px); transform: translateY(40px); transition: clip-path 1.2s var(--ease-out), transform 1.2s var(--ease-out), box-shadow 0.6s; }
+  .c0 { transition-delay: 0.35s; }
+  .c1 { transition-delay: 0.55s; }
+  .c2 { transition-delay: 0.75s; }
+  .photo { transform: scale(1.22); transition: transform 2s 0.35s var(--ease-out); }
+  .txt > * { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.9s var(--ease-out); }
+  .c0 .txt > * { transition-delay: 0.95s; }
+  .c1 .txt > * { transition-delay: 1.15s; }
+  .c2 .txt > * { transition-delay: 1.35s; }
+  .txt > :nth-child(2) { transition-delay: calc(var(--d, 0s)); }
+
+  /* AEDs drop onto the stage one by one; the dashboard swings in */
+  .aeds img { opacity: 0; translate: 0 -60px; transition: opacity 0.5s ease, translate 0.9s cubic-bezier(0.34, 1.4, 0.64, 1), transform 0.9s var(--ease-out); }
+  .a0 { transition-delay: 1s, 1s, 0s; }
+  .a1 { transition-delay: 1.15s, 1.15s, 0s; }
+  .a2 { transition-delay: 1.3s, 1.3s, 0s; }
+  .shot { opacity: 0; translate: 80px 0; transition: opacity 0.8s 1.2s ease, translate 1.3s 1.2s var(--ease-out), transform 1s var(--ease-out); }
+
+  .in .w { opacity: 1; transform: none; filter: none; }
+  .in .lede { opacity: 1; transform: none; }
+  .in .card { clip-path: inset(0 0 0 0 round 28px); transform: none; }
+  .in .card:hover { transform: translateY(-4px); transition-delay: 0s; }
+  .in .photo { transform: scale(1); }
+  .in .c0:hover .photo { transform: scale(1.04); transition-delay: 0s; transition-duration: 1.4s; }
+  .in .txt > * { opacity: 1; transform: none; }
+  .in .aeds img { opacity: 1; translate: 0 0; }
+  .in .shot { opacity: 1; translate: 0 0; }
+}

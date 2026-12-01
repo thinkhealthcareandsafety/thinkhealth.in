@@ -1,5 +1,7 @@
+"use client";
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import s from "./Ecosystem.module.css";
 
 const Arrow = () => (<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>);
@@ -23,12 +25,22 @@ function Visual({ k }: { k: number }) {
 }
 
 export default function Ecosystem() {
+  // The section plays in once, when it comes into view: title word by word, then each card unveils its picture.
+  const ref = useRef<HTMLElement>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setOn(true); io.disconnect(); } }, { threshold: 0.18 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   return (
-    <section className={s.root} aria-labelledby="eco-h">
+    <section ref={ref} className={`${s.root} ${on ? s.in : ""}`} aria-labelledby="eco-h">
       <div className="wrap">
         <div className={s.hd}>
           <p className={s.kick}>One complete system</p>
-          <h2 id="eco-h" className={s.h2}>Train. Equip. <span>Manage.</span></h2>
+          <h2 id="eco-h" className={s.h2}><span className={s.w}>Train.</span> <span className={s.w}>Equip.</span> <span className={`${s.w} ${s.m}`}>Manage.</span></h2>
           <p className={s.lede}>Training, equipment and software that keep every workplace ready.</p>
         </div>
         <div className={s.grid}>
