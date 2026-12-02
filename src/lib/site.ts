@@ -34,7 +34,7 @@ export const site = {
 };
 
 export const nav = [
-  { href: "/trainings", label: "Trainings" },
+  { href: "/trainings", label: "Training" },
   { href: "/safety-packages", label: "Packages" },
   { href: "/solutions", label: "Software" },
   { href: "/gallery", label: "Gallery" },

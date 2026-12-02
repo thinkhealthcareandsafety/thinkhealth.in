@@ -156,7 +156,7 @@ export default function Hero() {
           </video>
           <div className={s.shadeVideo} />
         </div>
-        <Copy on={slide(0).on} style={slide(0).tx} h1 link="Explore trainings" linkHref="/trainings" l1={"India's #1 CPR & AED"} l2="training partner." cta="Book a training" ctaHref="/trainings#book"
+        <Copy on={slide(0).on} style={slide(0).tx} h1 link="Explore programs" linkHref="/trainings" l1={"India's #1 CPR & AED"} l2="training partner." cta="Book a training" ctaHref="/trainings#book"
           sub={<>Hands-on CPR, AED and first-aid training at your workplace. <Num v={`${trained.toLocaleString("en-IN")}+`} end="75,000+" /> people trained across <Num v={`${orgs}+`} end="250+" /> organisations since 2011.</>} />
       </div>
 
@@ -169,8 +169,8 @@ export default function Hero() {
           <Image className={`${s.p} ${s.f2}`} src="/img/products/aed-zoll.png" alt="ZOLL AED Plus" width={400} height={400} style={{ right: 0, bottom: "11%", height: "37%", width: "auto" }} />
           <Image className={`${s.p} ${s.f1}`} src="/img/products/aed-cardiac-science.png" alt="Cardiac Science Powerheart G5 AED" width={500} height={500} style={{ left: "50%", translate: "-50% 0", bottom: "8%", height: "66%", width: "auto", zIndex: 2 }} />
         </div>
-        <Copy on={slide(1).on} style={slide(1).tx} l1="Original AEDs," l2="ready to deploy." cta="Shop on BuyAEDIndia" ctaHref="https://www.buyaedindia.com" link="Get a bulk quote" linkHref="/contact-us"
-          sub="Philips, ZOLL, Cardiac Science and more, with cabinets, pads and batteries. 100% original and fully compliant." />
+        <Copy on={slide(1).on} style={slide(1).tx} l1="Genuine AEDs," l2="ready to deploy." cta="Shop on BuyAEDIndia" ctaHref="https://www.buyaedindia.com" link="Get a bulk quote" linkHref="/contact-us"
+          sub="Philips, ZOLL, Cardiac Science and more, with cabinets, pads and batteries. 100% genuine and fully compliant." />
       </div>
 
       {/* 03 Fire */}
@@ -190,7 +190,7 @@ export default function Hero() {
           <div className={s.shade} />
         </div>
         <Copy on={slide(3).on} style={slide(3).tx} l1="Kits for" l2="every emergency." cta="Shop on BuyAEDIndia" ctaHref="https://www.buyaedindia.com" link="Build a custom kit" linkHref="/safety-packages"
-          sub="Trauma bags, fast-response kits and CPR manikins from one of India's biggest suppliers of first-aid kits." />
+          sub="Trauma bags, fast-response kits and CPR manikins from one of India's largest suppliers of first-aid kits." />
       </div>
 
       {/* 05 AEDSmartx */}
@@ -204,7 +204,7 @@ export default function Hero() {
           </div>
         </div>
         <Copy on={slide(4).on} style={slide(4).tx} l1="Every AED," l2="always ready." cta="Book a demo" ctaHref="/contact-us" link="Explore our software" linkHref="/solutions"
-          sub="India's smart AED tracking and compliance software. Inspections, expiries and every site in one dashboard." />
+          sub="Smart AED tracking and compliance software, built in India. Inspections, expiries and every site in one dashboard." />
       </div>
 
       {/* Rail: labelled tabs, one live progress line, one pause control */}

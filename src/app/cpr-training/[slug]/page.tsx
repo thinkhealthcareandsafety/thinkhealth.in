@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!c) return {};
   return pageMeta({
     title: `CPR & AED Training in ${c.name}: AHA-Certified, Onsite`,
-    description: `AHA-certified CPR, AED and first aid training in ${c.name}, ${c.state}. Onsite sessions for offices, hotels, schools and plants by Think Health, trusted by 250+ organisations.`,
+    description: `AHA-certified CPR, AED and first aid training in ${c.name}, ${c.state}. On-site sessions for offices, hotels, schools and plants by Think Health, trusted by 250+ organisations.`,
     path: `/cpr-training/${c.slug}`,
   });
 }
@@ -35,16 +35,16 @@ export default async function CityPage({ params }: Props) {
   if (!c) notFound();
   const path = `/cpr-training/${c.slug}`;
   const faqs = [
-    { q: `Do you run CPR training in ${c.name}?`, a: local(c.slug) ? `Yes. Our head office is in Pimple Saudagar, so we run both open batches and onsite sessions across ${c.name}.` : `Yes. Our trainers travel to your office, hotel, school or site in ${c.name} and train your team onsite, with all manikins and AED trainers brought along.` },
+    { q: `Do you run CPR training in ${c.name}?`, a: local(c.slug) ? `Yes. Our head office is in Pimple Saudagar, so we run both open batches and on-site sessions across ${c.name}.` : `Yes. Our trainers travel to your office, hotel, school or site in ${c.name} and train your team onsite, with all manikins and AED trainers brought along.` },
     { q: "Is the certification recognised?", a: "Yes. We are an American Heart Association Authorized Training Center, and participants who complete the course receive AHA certification." },
     { q: "How many people can you train in one session?", a: "Sessions are sized for hands-on practice, with enough manikins for everyone to practise compressions and AED use. For larger teams we run several batches on the same day." },
-    { q: "Can you also supply AEDs and safety kits?", a: "Yes. We supply original AEDs from Philips, ZOLL and Cardiac Science, plus first-aid, trauma and fire safety kits, as part of our safety packages." },
+    { q: "Can you also supply AEDs and safety kits?", a: "Yes. We supply genuine AEDs from Philips, ZOLL and Cardiac Science, plus first-aid, trauma and fire safety kits, as part of our safety packages." },
   ];
   return (
     <div className={s.page}>
       <JsonLd
         data={[
-          breadcrumbLd([{ name: "Home", path: "/" }, { name: "Trainings", path: "/trainings" }, { name: `CPR training in ${c.name}`, path }]),
+          breadcrumbLd([{ name: "Home", path: "/" }, { name: "Training", path: "/trainings" }, { name: `CPR training in ${c.name}`, path }]),
           {
             "@context": "https://schema.org",
             "@type": "Service",
@@ -59,7 +59,7 @@ export default async function CityPage({ params }: Props) {
       />
       <div className="wrap">
         <header className={s.top}>
-          <p className={s.crumb}><Link href="/">Home</Link> / <Link href="/trainings">Trainings</Link> / {c.name}</p>
+          <p className={s.crumb}><Link href="/">Home</Link> / <Link href="/trainings">Training</Link> / {c.name}</p>
           <h1 className={s.h1}>CPR &amp; AED training in <span>{c.name}.</span></h1>
           <p className={s.lead}>{c.note} AHA-certified instructors, hands-on practice for every participant, and certification on completion.</p>
         </header>
@@ -81,7 +81,7 @@ export default async function CityPage({ params }: Props) {
           <section className={s.row} aria-labelledby="eq-h">
             <h2 id="eq-h">Equipment too</h2>
             <div>
-              <p>Original AEDs, first-aid and fire safety kits, installed and tracked with AEDSmartx.</p>
+              <p>Genuine AEDs, first-aid and fire safety kits, installed and tracked with AEDSmartx.</p>
               <p><Link href="/safety-packages">See safety packages</Link></p>
             </div>
           </section>

@@ -8,8 +8,8 @@ const trainings = [
   ["First Aid Training", "/trainings#first-aid"],
   ["Emergency Response & Triage", "/trainings#trauma-triage"],
   ["Fire Safety & Evacuation", "/trainings#fire-safety"],
-  ["Women's Safety & Self-Defense", "/trainings#self-defense"],
-  ["Onsite Health Camps", "/trainings#health-camps"],
+  ["Women's Safety & Self-Defence", "/trainings#self-defence"],
+  ["On-site Health Camps", "/trainings#health-camps"],
 ];
 
 const brands: [string, string, string][] = [
@@ -37,8 +37,8 @@ export default function Footer() {
               <a href="https://www.facebook.com/people/Think-Health-Care-Pune/61560270224373/" target="_blank" rel="noopener">Facebook</a>
             </div>
           </div>
-          <nav className={s.col} aria-label="Trainings">
-            <span className={s.h}>Trainings</span>
+          <nav className={s.col} aria-label="Training">
+            <span className={s.h}>Training</span>
             {trainings.map(([l, h]) => <Link key={h} href={h}>{l}</Link>)}
           </nav>
           <nav className={s.col} aria-label="Company">

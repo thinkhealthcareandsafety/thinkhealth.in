@@ -20,7 +20,7 @@ const kit = [
 ];
 const N = kit.length;
 
-const promises = ["100% original", "AHA-certified training", "Installed and signed", "Tracked on AEDSmartx", "Audited every year"];
+const promises = ["100% genuine equipment", "AHA-certified training", "Professionally installed with safety signage", "Digitally monitored via AEDSmartx", "Audited annually"];
 
 const Arrow = () => (<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>);
 const Tick = () => (<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>);
@@ -77,11 +77,11 @@ export default function PackHero() {
   return (
     <section className={s.root} aria-labelledby="pk-h1">
       <div className={s.copy}>
-        <h1 id="pk-h1" className={s.h1}><span className={s.l1}>Everything to be ready.</span> <span className={s.l2}>In one package.</span></h1>
-        <p className={s.lead}>AEDs, kits, fire safety, training and software. Delivered, installed and kept ready by our team.</p>
+        <h1 id="pk-h1" className={s.h1}><span className={s.l1}>Emergency&#8209;ready.</span> <span className={s.l2}>All in one package.</span></h1>
+        <p className={s.lead}>AEDs, first-aid kits, fire safety equipment, training and software. Delivered, installed and maintained by our experts.</p>
         <div className={s.ctas}>
           <a className="btn" href="#packages">Compare packages <Arrow /></a>
-          <a className={s.lnk} href="/contact-us">Talk to an expert</a>
+          <a className={s.lnk} href="/contact-us">Speak to an expert</a>
         </div>
         <ul className={s.promise} aria-label="In every package">
           {promises.map((p, k) => <li key={p} style={{ ["--k" as string]: k }}><i><Tick /></i>{p}</li>)}

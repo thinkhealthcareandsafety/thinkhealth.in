@@ -12,7 +12,7 @@ export default function NotFound() {
         <p className={s.lead}>It may have moved when we rebuilt the site. These will get you where you need to go.</p>
         <div className={s.links}>
           <Link href="/">Home</Link>
-          <Link href="/trainings">Trainings</Link>
+          <Link href="/trainings">Training</Link>
           <Link href="/safety-packages">Safety packages</Link>
           <Link href="/gallery">Gallery</Link>
           <Link href="/contact-us">Contact us</Link>

@@ -34,7 +34,7 @@ export default function ContactPage() {
         <div className={`wrap ${v.stage}`}>
           <div className={v.card}>
             <div className={v.top}><span className={v.kick}>Head office · Pune</span><OpenNow className={v.open} /></div>
-            <h2 id="visit-h" className={`${v.h2} ${display.className}`}>Visit us in Pune. <span>Or we come to you, anywhere in India.</span></h2>
+            <h2 id="visit-h" className={`${v.h2} ${display.className}`}>Visit us in Pune. <span>Or we will come to you, anywhere in India.</span></h2>
             <address className={v.addr}>{a.street}, {a.locality},<br />{a.region} {a.postalCode}</address>
             <div className={v.acts}>
               <a className={v.dir} href={site.google.maps} target="_blank" rel="noopener">Get directions <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>

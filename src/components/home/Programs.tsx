@@ -175,7 +175,7 @@ export default function Programs() {
             </h2>
             <p className={`${s.sub} ${s.aside}`}>Six hands-on programs, run at your site.</p>
           </div>
-          <Link className={`${s.all} ${s.aside}`} href="/trainings">All trainings <span aria-hidden="true">→</span></Link>
+          <Link className={`${s.all} ${s.aside}`} href="/trainings">All programs <span aria-hidden="true">→</span></Link>
         </header>
 
         <div className={s.body}>

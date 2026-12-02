@@ -108,7 +108,7 @@ export default function Unbox() {
     <section ref={root} className={`${s.root} ${on ? s.in : ""}`} aria-labelledby="eq-h" aria-roledescription="carousel">
       <div className="wrap">
         <div className={s.hd}>
-          <h2 id="eq-h" className={s.h2}><span className={s.w}>Equipment,</span> <span className={s.w}>too.</span> <span className={s.sub}>Original, installed and kept ready.</span></h2>
+          <h2 id="eq-h" className={s.h2}><span className={s.w}>Equipment,</span> <span className={s.w}>too.</span> <span className={s.sub}>Genuine, installed and maintained.</span></h2>
           <div className={s.ctas}>
             <a className={s.shop} href={SHOP} target="_blank" rel="noopener">Shop on BuyAEDIndia <Ext /></a>
             <Link className={s.quote} href="/contact-us">Get a bulk quote</Link>

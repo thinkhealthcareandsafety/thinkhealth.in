@@ -49,7 +49,7 @@ type Menu = {
 const menus: Menu[] = [
   {
     id: "train",
-    label: "Trainings",
+    label: "Training",
     root: ["/trainings", "/cpr-training"],
     cols: 2,
     size: "lg",
@@ -60,7 +60,7 @@ const menus: Menu[] = [
       href: `/trainings#${p.slug}`,
       tag: p.slug === "cpr-aed" ? "AHA certified" : undefined,
     })),
-    foot: { label: "View all trainings", d: "", href: "/trainings" },
+    foot: { label: "View all programs", d: "", href: "/trainings" },
     feature: {
       k: "Most booked",
       t: "CPR & AED, at your site",
@@ -190,7 +190,7 @@ const menus: Menu[] = [
         d: `Rated ${site.google.rating} ★ from ${site.google.reviews} Google reviews.`,
         href: "/customer-reviews",
       },
-      { label: "Gallery", d: "Real trainings, real teams.", href: "/gallery" },
+      { label: "Gallery", d: "Real sessions, real teams.", href: "/gallery" },
       { label: "Contact", d: "Pune head office, phone and email.", href: "/contact-us" },
     ],
     foot: { label: "", d: "", href: "" },

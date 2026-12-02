@@ -20,7 +20,7 @@ const intents: Intent[] = [
     reply: { text: "Thank you for visiting Think Health. Stay safe, and stay ready." } },
 
   { id: "about", keys: ["about", "who are you", "company", "think health", "what do you do", "founded", "history", "since", "experience", "background"],
-    reply: { text: "Think Health is a Pune company, founded in **2011**, that makes workplaces emergency-ready across India and South Asia. We do AHA-certified CPR, AED, first aid, fire and trauma training, supply original AEDs and kits, and build readiness software. **75,000+** people trained, **250+** organisations. [Our story](/about-us)", next: ["Trainings", "Founder", "Certifications"] } },
+    reply: { text: "Think Health is a Pune company, founded in **2011**, that makes workplaces emergency-ready across India and South Asia. We do AHA-certified CPR, AED, first aid, fire and trauma training, supply genuine AEDs and kits, and build readiness software. **75,000+** people trained, **250+** organisations. [Our story](/about-us)", next: ["Trainings", "Founder", "Certifications"] } },
   { id: "founder", keys: ["founder", "ceo", "owner", "sumit", "shah", "who started", "director"],
     reply: { text: "Think Health was founded by **Sumit Shah**, Founder & CEO. He took his first CPR class in 2008 and set out to make India emergency-ready. [Meet the team](/about-us)" } },
   { id: "team", keys: ["team", "staff", "trainer", "trainers", "instructor", "instructors", "ashish", "people work"],
@@ -31,7 +31,7 @@ const intents: Intent[] = [
     reply: { text: "We have an exclusive R&D partnership with **IIT Bombay** to build India's first mechanical CPR device." } },
 
   { id: "trainings", weight: 0.6, keys: ["training", "trainings", "course", "courses", "program", "programs", "programme", "class", "classes", "workshop", "learn", "teach", "session"],
-    reply: { text: "We run six programs:\n• **CPR & AED** (AHA-certified, most popular)\n• **First Aid**\n• **Emergency Response, Trauma & Triage**\n• **Fire Safety & Evacuation**\n• **Women's Safety & Self-Defense**\n• **Onsite Health Camps**\n[See all trainings](/trainings)", next: ["CPR & AED training", "Fire safety", "Book a session"] } },
+    reply: { text: "We run six programs:\n• **CPR & AED** (AHA-certified, most popular)\n• **First Aid**\n• **Emergency Response, Trauma & Triage**\n• **Fire Safety & Evacuation**\n• **Women's Safety & Self-Defence**\n• **On-site Health Camps**\n[See all trainings](/trainings)", next: ["CPR & AED training", "Fire safety", "Book a session"] } },
   { id: "cpr", weight: 1.2, keys: ["cpr", "bls", "basic life support", "resuscitation", "chest compression", "compressions", "cpr training", "cpr & aed training"],
     reply: { text: "**CPR & AED Training** is AHA-certified and hands-on: CPR for adults, children and infants, correct AED use, real-time emergency simulations and workplace emergency protocols. Everyone practises on manikins and AED trainers. [Details](/trainings#cpr-aed)", next: ["Book a session", "Price", "Group size"] } },
   { id: "firstaid", keys: ["first aid", "firstaid", "bleeding", "burns", "fracture", "bandage", "choking", "wound"],
@@ -40,13 +40,13 @@ const intents: Intent[] = [
     reply: { text: "**Emergency Response, Trauma & Triage** is built for high-risk industries and large facilities: triage, trauma management in accidents and disasters, and coordinating emergency response teams. [Details](/trainings#trauma-triage)" } },
   { id: "fire", keys: ["fire", "extinguisher", "evacuation", "fire drill", "fire blanket", "ev blanket", "mock drill"],
     reply: { text: "We offer **Fire Safety & Evacuation** training (extinguisher use, hazard spotting, evacuation planning and drills) and supply **fire extinguishers, fire blankets and EV fire blankets**. [Training](/trainings#fire-safety) · [Packages](/safety-packages)" } },
-  { id: "selfdef", keys: ["self defense", "self-defense", "self defence", "women safety", "women's safety", "womens safety", "women"],
-    reply: { text: "**Women's Safety & Self-Defense**: simple, effective self-defense moves, spotting and avoiding risky situations, and building confidence. [Details](/trainings#self-defense)" } },
+  { id: "selfdef", keys: ["self defense", "self-defence", "self defence", "women safety", "women's safety", "womens safety", "women"],
+    reply: { text: "**Women's Safety & Self-Defence**: simple, effective self-defence moves, spotting and avoiding risky situations, and building confidence. [Details](/trainings#self-defence)" } },
   { id: "camp", keys: ["health camp", "camp", "checkup", "check-up", "screening", "blood pressure", "doctor", "medical camp"],
-    reply: { text: "Our **Onsite Health Camps** bring preventive check-ups to your workplace, campus or community. [Details](/trainings#health-camps)" } },
+    reply: { text: "Our **On-site Health Camps** bring preventive check-ups to your workplace, campus or community. [Details](/trainings#health-camps)" } },
 
   { id: "aed", weight: 1.1, keys: ["aed", "aeds", "defibrillator", "defib", "philips", "zoll", "cardiac science", "heartstart", "powerheart", "buy aed", "an aed"],
-    reply: { text: "We supply **100% original AEDs** from Philips, ZOLL, Cardiac Science and more, with cabinets, signage, pads and batteries. Shop at [BuyAEDIndia.com](https://www.buyaedindia.com) or ask us for a bulk quote.", next: ["Price", "AED tracking software", "Contact sales"] } },
+    reply: { text: "We supply **100% genuine AEDs** from Philips, ZOLL, Cardiac Science and more, with cabinets, signage, pads and batteries. Shop at [BuyAEDIndia.com](https://www.buyaedindia.com) or ask us for a bulk quote.", next: ["Price", "AED tracking software", "Contact sales"] } },
   { id: "kits", weight: 1.3, keys: ["kit", "kits", "trauma bag", "first aid kit", "first-aid kit", "manikin", "manikins", "supplies", "equipment", "products", "shop", "store"],
     reply: { text: "We supply **trauma bags, first-aid kits, fast-response kits, fire safety equipment and CPR manikins**. Browse at [BuyAEDIndia.com](https://www.buyaedindia.com), or let us build a custom kit for your site." } },
   { id: "packages", keys: ["package", "packages", "bundle", "safety package", "essential", "workplace pro", "hospitality premium", "complete solution"],
@@ -66,10 +66,10 @@ const intents: Intent[] = [
   { id: "price", weight: 1.6, keys: ["price", "prices", "pricing", "cost", "costs", "fee", "fees", "charges", "rate", "rates", "quote", "quotation", "how much", "kitna", "budget", "expensive", "cheap"],
     reply: { text: "Prices depend on the program, team size and location, so we send a tailored quote, usually within a working day. [Request a quote](/contact-us) or " + SALES.charAt(0).toLowerCase() + SALES.slice(1) } },
   { id: "book", keys: ["book", "booking", "schedule", "register", "enroll", "enrol", "sign up", "join", "batch", "next batch", "date", "dates", "slot", "book a session"],
-    reply: { text: "Tell us your team size, location and preferred dates and we'll confirm a session. [Book here](/contact-us) or " + SALES.charAt(0).toLowerCase() + SALES.slice(1), next: ["Group size", "Onsite or at your office?"] } },
+    reply: { text: "Tell us your team size, location and preferred dates and we'll confirm a session. [Book here](/contact-us) or " + SALES.charAt(0).toLowerCase() + SALES.slice(1), next: ["Group size", "On-site or at your office?"] } },
   { id: "group", keys: ["group size", "how many people", "participants", "batch size", "minimum", "maximum", "large team", "employees", "students"],
     reply: { text: "Sessions are sized so **everyone gets hands-on practice** on manikins and AED trainers. For large teams we run several batches, even on the same day. Tell us your headcount and we'll plan it. [Plan a session](/contact-us)" } },
-  { id: "onsite", keys: ["onsite", "on-site", "on site", "our office", "come to", "at our", "travel", "venue", "where do you train", "onsite or at your office"],
+  { id: "onsite", keys: ["onsite", "on-site", "on site", "our office", "come to", "at our", "travel", "venue", "where do you train", "on-site or at your office"],
     reply: { text: "We train **at your venue**: offices, hotels, schools, plants and remote sites, bringing all manikins and equipment. In Pune you can also join a batch at our Pimple Saudagar office." } },
   { id: "where", weight: 2.5, keys: ["city", "cities", "location", "locations", "serve", "service area", "mumbai", "bangalore", "bengaluru", "delhi", "hyderabad", "goa", "kolkata", "chennai", "india", "nepal", "sri lanka", "maldives", "abroad", "outside pune"],
     reply: { text: "We're based in **Pune** and train across **India and South Asia** (Nepal, Sri Lanka, Maldives and more), including Mumbai, Bengaluru, Delhi NCR, Hyderabad, Goa and Kolkata. [CPR training in Pune](/cpr-training/pune)" } },
@@ -145,7 +145,7 @@ function close(a: string, b: string) {
 // Topics a follow-up ("how much?", "book it") can refer back to.
 const TOPICS: Record<string, string> = {
   cpr: "CPR & AED Training", firstaid: "First Aid Training", trauma: "Emergency Response, Trauma & Triage", fire: "fire safety",
-  selfdef: "Women's Safety & Self-Defense", camp: "Onsite Health Camps", aed: "AEDs", kits: "trauma and first-aid kits",
+  selfdef: "Women's Safety & Self-Defence", camp: "On-site Health Camps", aed: "AEDs", kits: "trauma and first-aid kits",
   packages: "safety packages", software: "our software", inspector: "AEDSmartx Inspector", gate: "GateSmartX", actionready: "ActionReadyX", aedcare: "AED pads and batteries",
 };
 const ASPECT = new Set(["price", "book", "duration", "group", "onsite", "cert", "demo", "online", "kids", "aedcare"]);

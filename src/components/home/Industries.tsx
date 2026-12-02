@@ -5,12 +5,12 @@ import { useEffect, useRef, useState } from "react";
 import s from "./Industries.module.css";
 
 const data = [
-  { name: "IT & Tech Parks", kicker: "HIGH-DENSITY CAMPUSES", line: "Readiness for large workforces in high-density campuses.", b1: "Onsite AED & CPR training for employees", b2: "Structured evacuation drills for tech hubs", r1: "CPR & AED Training", r2: "Fire Safety & Evacuation", img: "/img/gallery/cpr-456.jpg", alt: "Hands-on CPR training at Paccar, Pune" },
+  { name: "IT & Tech Parks", kicker: "HIGH-DENSITY CAMPUSES", line: "Readiness for large workforces in high-density campuses.", b1: "On-site CPR and AED training for employees", b2: "Structured evacuation drills for tech hubs", r1: "CPR & AED Training", r2: "Fire Safety & Evacuation", img: "/img/gallery/cpr-456.jpg", alt: "Hands-on CPR training at Paccar, Pune" },
   { name: "Industrial & Field Sites", kicker: "HIGH-RISK WORKSITES", line: "Safety where help is far away: factories, plants and open sites.", b1: "Emergency response for accidents, burns and trauma on site", b2: "Drills built for factory floors, warehouses and field crews", r1: "Emergency Response, Trauma & Triage", r2: "First Aid Training", img: "/img/gallery/field-296.jpg", alt: "First-aid training for a field crew at an outdoor work site" },
   { name: "Hospitality & Retail", kicker: "HIGH-FOOTFALL SPACES", line: "Protecting guests, shoppers and staff in high-footfall spaces.", b1: "Tailored CPR & AED training for hotels, malls and stores", b2: "Evacuation and crowd-safety drills for busy environments", r1: "CPR & AED Training", r2: "Fire Safety & Evacuation", img: "/img/gallery/aed-198.jpg", alt: "CPR and AED rescue scenario with hotel staff at JW Marriott, New Delhi" },
   { name: "Schools & Colleges", kicker: "SAFER LEARNING", line: "Creating safer learning environments.", b1: "CPR & AED training tailored for educators and students", b2: "Emergency awareness programs designed for young audiences", r1: "CPR & AED Training", r2: "First Aid Training", img: "/img/gallery/site-09.jpg", alt: "Students at Sanskruti School, Pune learning CPR" },
-  { name: "Aviation & Transport", kicker: "SKIES & GROUND", line: "Preparedness in the skies and on the ground.", b1: "Train airport crew and staff for in-flight and airport emergencies", b2: "Build confidence to manage large-scale passenger situations", r1: "CPR & AED Training", r2: "Emergency Response, Trauma & Triage", img: "/img/home/ind2-aviation.jpg", alt: "Travellers in an Indian airport terminal with an AED on a column" },
-  { name: "Armed Forces & Security", kicker: "DEFENCE & SECURITY FORCES", line: "Life-saving skills for the people who protect us.", b1: "Trauma, bleeding control and triage for forces in the field", b2: "Casualty evacuation and mass-casualty drills", r1: "Emergency Response, Trauma & Triage", r2: "Women's Safety & Self-Defense", img: "/img/gallery/field-301.jpg", alt: "Armed forces personnel with a trauma bag after training in Balaghat" },
+  { name: "Aviation & Transport", kicker: "SKIES & GROUND", line: "Preparedness in the skies and on the ground.", b1: "Training for airport staff and cabin crew in terminal and in-flight emergencies", b2: "The confidence to manage large passenger incidents", r1: "CPR & AED Training", r2: "Emergency Response, Trauma & Triage", img: "/img/home/ind2-aviation.jpg", alt: "Travellers in an Indian airport terminal with an AED on a column" },
+  { name: "Armed Forces & Security", kicker: "DEFENCE & SECURITY FORCES", line: "Life-saving skills for the people who protect us.", b1: "Trauma, bleeding control and triage for forces in the field", b2: "Casualty evacuation and mass-casualty drills", r1: "Emergency Response, Trauma & Triage", r2: "Women's Safety & Self-Defence", img: "/img/gallery/field-301.jpg", alt: "Armed forces personnel with a trauma bag after training in Balaghat" },
 ];
 const DUR = 6000;
 
@@ -53,7 +53,7 @@ export default function Industries() {
     <section className={s.root} aria-labelledby="ind-h">
       <div className={`wrap ${s.hd}`}>
         <h2 id="ind-h" className={s.h2}>Tailored to your industry. <span>Hotels, plants, campuses, airports and field sites.</span></h2>
-        <Link className={s.talk} href="/contact-us">Talk to our team <span aria-hidden="true">→</span></Link>
+        <Link className={s.talk} href="/contact-us">Speak to our team <span aria-hidden="true">→</span></Link>
       </div>
       <div className={s.rail} role="tablist" aria-label="Industries" onMouseLeave={() => (hold.current = false)}>
         {data.map((t, k) => {
@@ -80,7 +80,7 @@ export default function Industries() {
       </div>
       <div className={`wrap ${s.foot}`}>
         <span>Don&apos;t see your industry? We build custom programs for workplaces of every kind.</span>
-        <Link href="/contact-us">Talk to our team →</Link>
+        <Link href="/contact-us">Speak to our team →</Link>
       </div>
     </section>
   );

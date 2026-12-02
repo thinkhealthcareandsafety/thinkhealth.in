@@ -10,7 +10,7 @@ import { TenMinutes } from "./TenMinutes";
 export const metadata: Metadata = pageMeta({
   title: "About Us: Our Story, Mission and Team",
   description:
-    "Founded in Pune in 2011, Think Health makes India and South Asia emergency-ready with AHA-certified CPR & AED training, original AEDs and readiness software. Meet the team.",
+    "Founded in Pune in 2011, Think Health makes India and South Asia emergency-ready with AHA-certified CPR & AED training, genuine AEDs and readiness software. Meet the team.",
   path: "/about-us",
 });
 
@@ -80,7 +80,7 @@ export default function AboutPage() {
             <div className="fn-body">
               <p>In 2006 I saw someone collapse, and I saw everyone around him freeze. Nobody knew what to do, and neither did I. That feeling never left me.</p>
               <p>In 2008 I took my first CPR class. It showed me how much a little knowledge and a little practice can do: ordinary people doing something extraordinary in the minutes before help arrives.</p>
-              <p>That is why we started Think Health in 2011. Not just to run classes, but to make readiness complete: people who are trained, equipment that is original and in place, and systems that keep every AED ready to use.</p>
+              <p>That is why we started Think Health in 2011. Not just to run classes, but to make readiness complete: people who are trained, equipment that is genuine and in place, and systems that keep every AED ready to use.</p>
               <p>More than 75,000 people have trained with us since. Every one of them is someone who will not freeze.</p>
             </div>
             <p className="fn-promise">My promise to every organisation we work with is simple. <span>When the moment comes, your people will know what to do.</span></p>

@@ -10,16 +10,16 @@ import { BookingForm, Faq, PickProvider, ProgramPosters, WhyTrain } from "./Trai
 export const metadata: Metadata = pageMeta({
   title: "Workplace CPR, AED, First Aid & Fire Safety Training",
   description:
-    "AHA-certified CPR & AED, first aid, trauma & triage, fire safety and self-defense training delivered at your site across India. Book a training for your team today.",
+    "AHA-certified CPR & AED, first aid, trauma & triage, fire safety and self-defence training delivered at your site across India. Book a training for your team today.",
   path: "/trainings",
 });
 
 const faqs = [
   { q: "Are your CPR & AED courses certified?", a: "Yes. Our CPR & AED courses follow the latest American Heart Association (AHA) guidelines and are delivered by AHA-certified instructors." },
-  { q: "Do you train at our office or site?", a: "Yes. We deliver hands-on training onsite at offices, plants, hotels, campuses and field sites across India and South Asia." },
+  { q: "Do you train at our office or site?", a: "Yes. We deliver hands-on training on-site at offices, plants, hotels, campuses and field sites across India and South Asia." },
   { q: "How many people can attend one session?", a: "We size batches so everyone gets hands-on practice on feedback manikins and AED trainers. Tell us your team size and we will plan the right number of batches." },
   { q: "Do participants get a certificate?", a: "Yes. Participants who complete the program receive a certificate, and AHA courses carry the recognised AHA certification." },
-  { q: "Can you also supply the AEDs and kits?", a: "Yes. Through our own store, BuyAEDIndia, we supply original Philips, ZOLL, Cardiac Science and Defibtech AEDs, plus first-aid, trauma and fire safety kits, installed with cabinets and signage." },
+  { q: "Can you also supply the AEDs and kits?", a: "Yes. Through our own store, BuyAEDIndia, we supply genuine Philips, ZOLL, Cardiac Science and Defibtech AEDs, plus first-aid, trauma and fire safety kits, installed with cabinets and signage." },
   { q: "Which places do you cover?", a: "We train across India, and have run programs in Nepal, Sri Lanka and the Maldives. Our head office is in Pimple Saudagar, Pune." },
 ];
 
@@ -30,7 +30,7 @@ const Arrow = () => (
 export default function TrainingsPage() {
   return (
     <div className="trp">
-      <JsonLd data={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "Trainings", path: "/trainings" }]), ...programs.map((p) => courseLd({ name: p.name, description: p.desc, path: `/trainings#${p.slug}` })), faqLd(faqs)]} />
+      <JsonLd data={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "Training", path: "/trainings" }]), ...programs.map((p) => courseLd({ name: p.name, description: p.desc, path: `/trainings#${p.slug}` })), faqLd(faqs)]} />
 
       <section className="th2" aria-labelledby="tr-h1">
         <div className="th2-bg" aria-hidden="true">
@@ -57,7 +57,7 @@ export default function TrainingsPage() {
 
       <PickProvider>
         <section className="pg" id="programs" aria-labelledby="pg-h"><div className="w">
-          <div className="pg-h"><h2 id="pg-h">Six programs, run at your site.</h2><p>Certified instructors, hands-on simulation and globally approved guidelines, tailored to your industry.</p></div>
+          <div className="pg-h"><h2 id="pg-h">Six programs, run at your site.</h2><p>Certified instructors, hands-on simulation and globally recognised guidelines, tailored to your industry.</p></div>
           <ProgramPosters />
         </div></section>
 
