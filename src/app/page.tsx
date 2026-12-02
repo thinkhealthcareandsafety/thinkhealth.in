@@ -5,7 +5,6 @@ import Industries from "@/components/home/Industries";
 import Ecosystem from "@/components/home/Ecosystem";
 import Programs from "@/components/home/Programs";
 import Equipment from "@/components/home/Equipment";
-import Social from "@/components/home/Social";
 import ReviewsStrip from "@/components/home/ReviewsStrip";
 import { pageMeta } from "@/lib/seo";
 
@@ -26,7 +25,6 @@ export default function Home() {
       <Equipment />
       <Industries />
       <ReviewsStrip />
-      <Social />
     </>
   );
 }
