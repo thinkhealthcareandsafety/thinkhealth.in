@@ -7,6 +7,8 @@ import s from "./Programs.module.css";
 
 const STEP = 5200; // ms each program stays open when left alone
 const TILT = [-5, 4, -3, 6, -6, 3]; // how the cards behind lie on the pile
+// each program's own light: [tint, accent]
+const HUE: [string, string][] = [["#d3ecfa", "#0086c4"], ["#d6f1e4", "#14946b"], ["#dde3fb", "#4a5fd9"], ["#fde6d2", "#e0782a"], ["#ebe1fb", "#7c4fd6"], ["#d4f1ee", "#11968b"]];
 const wrap = (i: number, n: number) => ((i % n) + n) % n;
 type Over = { i: number; x: number; y: number; r: number; mode: "drag" | "fly" | "snap" };
 
@@ -232,7 +234,7 @@ export default function Programs() {
                 const tilt = isTop ? 0 : TILT[k % TILT.length];
                 const transform = o
                   ? `translate(${o.x}px, ${o.y}px) rotate(${o.r}deg)`
-                  : `translateY(${-d * 18}px) scale(${1 - d * 0.055}) rotate(${tilt}deg)`;
+                  : `translate(${d * 22}px, ${-d * 16}px) scale(${1 - d * 0.06}) rotate(${tilt}deg)`;
                 return (
                   <div
                     key={p.slug}
@@ -244,8 +246,14 @@ export default function Programs() {
                     onPointerUp={isTop ? onUp : undefined}
                     onPointerCancel={isTop ? onUp : undefined}
                   >
-                    <Image src={p.img} alt="" width={600} height={700} sizes="(min-width: 961px) 420px, 1px" draggable={false} />
-                    <span className={s.cardTag}><b>0{k + 1}</b>{p.short}</span>
+                    <span className={s.cardArt} style={{ ["--tint" as string]: HUE[k % 6][0], ["--acc" as string]: HUE[k % 6][1] }}>
+                      <Image src={p.img} alt="" width={600} height={700} sizes="(min-width: 961px) 440px, 1px" draggable={false} />
+                    </span>
+                    <span className={s.cardTag} style={{ ["--acc" as string]: HUE[k % 6][1] }}><b>0{k + 1}</b>{p.short}</span>
+                    <span className={s.cardFoot}>
+                      <b>{p.tag}</b>
+                      <span>{p.learn.slice(0, 2).map((l) => <i key={l}>{l}</i>)}</span>
+                    </span>
                   </div>
                 );
               })}
