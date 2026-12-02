@@ -1,0 +1,26 @@
+.root { padding: 120px 0; background: #fff; color: var(--ink); overflow: hidden; }
+.hd { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 48px; margin-bottom: 48px; }
+.h2 { margin: 0; font-size: clamp(40px, 4.6vw, 68px); line-height: 0.98; font-weight: 800; letter-spacing: -0.05em; }
+.h2 span { color: var(--blue); }
+.sub { margin: 18px 0 0; font-size: 18px; line-height: 1.5; font-weight: 500; color: var(--grey-1); }
+.follow { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.follow a { display: grid; grid-template-columns: auto auto; grid-template-areas: "i n" "i h"; align-items: center; column-gap: 12px; padding: 10px 20px 10px 12px; border-radius: 18px; color: var(--ink); text-decoration: none; box-shadow: inset 0 0 0 1px rgba(11, 20, 36, 0.1); transition: box-shadow 0.25s, transform 0.3s var(--ease-out), background-color 0.25s; }
+.follow a > svg { grid-area: i; width: 40px; height: 40px; padding: 10px; border-radius: 12px; background: var(--ink); color: #fff; box-sizing: border-box; }
+.follow span { grid-area: n; font-size: 15px; font-weight: 800; }
+.follow small { grid-area: h; font-size: 12.5px; font-weight: 600; color: var(--grey-2); }
+.follow a:hover { box-shadow: inset 0 0 0 1.5px var(--ink); transform: translateY(-2px); }
+
+.strip { mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.track { display: flex; gap: 14px; width: max-content; animation: drift 70s linear infinite; }
+.strip:hover .track { animation-play-state: paused; }
+.tile { position: relative; flex: none; width: clamp(200px, 19vw, 280px); aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; background: #eef1f4; }
+.tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease-out); }
+.tile:hover img { transform: scale(1.06); }
+.cap { position: absolute; inset: auto 0 0 0; display: flex; align-items: flex-end; gap: 10px; padding: 40px 16px 16px; color: #fff; background: linear-gradient(0deg, rgba(6, 11, 22, 0.78), rgba(6, 11, 22, 0)); opacity: 0; transform: translateY(8px); transition: opacity 0.35s, transform 0.45s var(--ease-out); }
+.cap svg { flex: none; }
+.cap b { font-size: 14px; line-height: 1.3; font-weight: 700; }
+.tile:hover .cap, .tile:focus-visible .cap { opacity: 1; transform: none; }
+.tile:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+@keyframes drift { to { transform: translateX(calc(-50% - 7px)); } }
+@media (prefers-reduced-motion: reduce) { .track { animation: none; } .strip { overflow-x: auto; } }
+@media (max-width: 760px) { .root { padding: 88px 0; } .follow { width: 100%; } .follow a { flex: 1; min-width: 140px; } }

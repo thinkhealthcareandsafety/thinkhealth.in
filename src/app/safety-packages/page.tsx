@@ -3,6 +3,7 @@ import "./packages.css";
 import { pageMeta, breadcrumbLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import PackHero from "./PackHero";
+import EvFire from "@/components/home/EvFire";
 import PricingSection from "@/components/ui/pricing-section";
 
 export const metadata: Metadata = pageMeta({
@@ -18,6 +19,7 @@ export default function PackagesPage() {
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Safety packages", path: "/safety-packages" }])} />
 <PackHero />
 <PricingSection />
+<EvFire />
 <div className="pkp">
 
 <section className="w cmp" aria-labelledby="cmp-h">

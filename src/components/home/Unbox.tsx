@@ -137,6 +137,8 @@ export default function Unbox() {
         onPointerMove={move}
         onPointerUp={up}
         onPointerCancel={up}
+        tabIndex={-1}
+        onKeyDown={(e) => { if (e.key === "ArrowRight") go(cur + 1); else if (e.key === "ArrowLeft") go(cur - 1); }}
       >
         <span className={s.aura} aria-hidden="true" />
         <span className={s.spot} aria-hidden="true" />
@@ -190,13 +192,22 @@ export default function Unbox() {
         </div>
 
         <div className={s.meta}>
-          <button type="button" className={s.arrow} aria-label="Previous product" onClick={() => go(cur - 1)}><Chev d="l" /></button>
           <div key={cur} className={s.name} aria-live="polite">
             <small>{it.group} <i>{pad(cur + 1)} / {pad(N)}</i></small>
             <h3>{it.label}</h3>
             <a className={s.see} href={it.href} target="_blank" rel="noopener">View on BuyAEDIndia <Ext /></a>
           </div>
-          <button type="button" className={s.arrow} aria-label="Next product" onClick={() => go(cur + 1)}><Chev d="r" /></button>
+          <div className={s.pager} onPointerDown={(e) => e.stopPropagation()}>
+            <button type="button" className={s.step} aria-label="Previous product" onClick={() => go(cur - 1)}><Chev d="l" /></button>
+            <div className={s.dots} role="tablist" aria-label="Products">
+              {items.map((x, k) => (
+                <button key={x.label} type="button" role="tab" aria-selected={k === cur} aria-label={x.label} className={k === cur ? s.dOn : ""} onClick={() => go(k)}>
+                  {k === cur && <i key={cur} style={{ animationDuration: `${STEP}ms`, animationPlayState: hold || !seen || !settled ? "paused" : "running" }} />}
+                </button>
+              ))}
+            </div>
+            <button type="button" className={s.step} aria-label="Next product" onClick={() => go(cur + 1)}><Chev d="r" /></button>
+          </div>
         </div>
       </div>
 
@@ -205,7 +216,6 @@ export default function Unbox() {
           {groups.map((g) => (
             <button key={g} type="button" role="tab" aria-selected={it.group === g} className={it.group === g ? s.tOn : ""} onClick={() => go(items.findIndex((x) => x.group === g))}>
               {g}
-              <span className={s.tBar} aria-hidden="true">{it.group === g && !hold && seen && settled && <i key={cur} style={{ animationDuration: `${STEP}ms` }} />}</span>
             </button>
           ))}
         </div>

@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/safety-packages", 0.9],
     ["/about-us", 0.8],
     ["/solutions", 0.8],
+    ["/daily-drill", 0.7],
     ["/gallery", 0.7],
     ["/customer-reviews", 0.7],
     ["/contact-us", 0.8],

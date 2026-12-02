@@ -50,7 +50,7 @@ export function organizationLd() {
       closes: h.closes,
     })),
     areaServed: ["India", "Nepal", "Sri Lanka", "Bangladesh", "Maldives", "Bhutan"],
-    sameAs: [site.sister.shop, site.sister.aedsmartx, site.sister.gatesmartx, ...site.social],
+    sameAs: [site.sister.shop, site.sister.aedsmartx, site.sister.gatesmartx, ...site.social.map((x) => x.href)],
   };
 }
 

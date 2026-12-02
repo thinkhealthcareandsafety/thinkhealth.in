@@ -191,6 +191,7 @@ const menus: Menu[] = [
         href: "/customer-reviews",
       },
       { label: "Gallery", d: "Real sessions, real teams.", href: "/gallery" },
+      { label: "Daily Drill", d: "A 30-second emergency question, every day.", href: "/daily-drill" },
       { label: "Contact", d: "Pune head office, phone and email.", href: "/contact-us" },
     ],
     foot: { label: "", d: "", href: "" },

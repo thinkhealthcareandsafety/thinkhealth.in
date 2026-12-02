@@ -4,7 +4,10 @@ import Trust from "@/components/home/Trust";
 import Industries from "@/components/home/Industries";
 import Ecosystem from "@/components/home/Ecosystem";
 import Programs from "@/components/home/Programs";
+import EvFire from "@/components/home/EvFire";
 import Equipment from "@/components/home/Equipment";
+import Practice from "@/components/home/Practice";
+import Social from "@/components/home/Social";
 import ReviewsStrip from "@/components/home/ReviewsStrip";
 import { pageMeta } from "@/lib/seo";
 
@@ -21,10 +24,13 @@ export default function Home() {
       <Hero />
       <Trust />
       <Ecosystem />
+      <EvFire />
       <Programs />
       <Equipment />
       <Industries />
+      <Practice />
       <ReviewsStrip />
+      <Social />
     </>
   );
 }

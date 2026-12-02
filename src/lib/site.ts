@@ -30,7 +30,11 @@ export const site = {
     gatesmartx: "https://gatesmartx.com",
     actionreadyx: "/solutions#actionreadyx", // its own domain is not live yet
   },
-  social: [] as string[],
+  social: [
+    { name: "Instagram", handle: "@think_health_india", href: "https://www.instagram.com/think_health_india/" },
+    { name: "LinkedIn", handle: "Think Health", href: "https://www.linkedin.com/in/thinkhealth/" },
+    { name: "Facebook", handle: "Think Health Care Pune", href: "https://www.facebook.com/people/Think-Health-Care-Pune/61560270224373/" },
+  ] as { name: string; handle: string; href: string }[],
 };
 
 export const nav = [
