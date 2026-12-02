@@ -5,49 +5,24 @@ import { useEffect, useRef, useState } from "react";
 import s from "./EvFire.module.css";
 
 const SHOP = "https://www.buyaedindia.com/category/fire-safety";
-const COLS = 9, ROWS = 4;
-const START = 11; // the cell that fails first
-const CELLS = Array.from({ length: COLS * ROWS }, (_, i) => {
-  const x = i % COLS, y = Math.floor(i / COLS);
-  const sx = START % COLS, sy = Math.floor(START / COLS);
-  return Math.hypot(x - sx, (y - sy) * 1.1);
-});
-const STEPS = [
-  { t: "One cell fails", d: "Damage, a fault or overcharging overheats a single cell." },
-  { t: "Heat jumps cell to cell", d: "Thermal runaway: each cell ignites the next, and the fire feeds itself." },
-  { t: "The blanket contains it", d: "Pulled over the vehicle, it smothers flames, holds in smoke and protects everything around it." },
+const FACTS = [
+  { t: "Burns intensely", d: "A lithium-ion battery fire burns fiercely and gives off toxic, flammable gases, so people must be moved away fast.", i: <path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.2 1-3.6 2-4.6.3 1.6 1.2 2.6 2.2 2.6C10.6 8.5 11 5.5 12 3Z" /> },
+  { t: "Spreads cell to cell", d: "In thermal runaway, each overheating cell ignites the next, so the fire keeps feeding itself.", i: <><rect x="3" y="7" width="18" height="10" rx="2" /><path d="M21 10v4M7 10v4M11 10v4M15 10v4" /></> },
+  { t: "Can reignite", d: "A pack that looks out can flare up again hours later. Containment matters as much as putting it out.", i: <><path d="M3 12a9 9 0 1 0 3-6.7" /><path d="M3 4v5h5" /></> },
 ];
 const WHERE = ["Basement car parks", "EV charging bays", "Showrooms and service centres", "Hotel valet parking", "Fleet depots", "E-scooter parking and storage"];
 
-// EV and battery fire safety: why these fires are different, shown as a live battery pack.
+// EV and battery fire safety: why these fires are different, and what contains them.
 export default function EvFire() {
   const root = useRef<HTMLElement>(null);
   const [on, setOn] = useState(false);
-  const [phase, setPhase] = useState(-1); // -1 calm, 0 fail, 1 spread, 2 contained
 
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let timers: number[] = [];
-    let live = false;
-    const cycle = () => {
-      setPhase(-1);
-      timers = [
-        window.setTimeout(() => setPhase(0), 700),
-        window.setTimeout(() => setPhase(1), 1900),
-        window.setTimeout(() => setPhase(2), 5200),
-        window.setTimeout(() => live && cycle(), 9200),
-      ];
-    };
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) setOn(true);
-      if (reduce) { setPhase(2); return; }
-      if (e.isIntersecting && !live) { live = true; cycle(); }
-      if (!e.isIntersecting && live) { live = false; timers.forEach(clearTimeout); }
-    }, { threshold: 0.25 });
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setOn(true); io.disconnect(); } }, { threshold: 0.2 });
     io.observe(el);
-    return () => { io.disconnect(); timers.forEach(clearTimeout); };
+    return () => io.disconnect();
   }, []);
 
   return (
@@ -71,28 +46,19 @@ export default function EvFire() {
           </div>
         </div>
 
-        <div className={s.lab}>
-          <div className={`${s.pack} ${phase === 2 ? s.covered : ""}`} role="img" aria-label="Animation: one battery cell overheats, the fire spreads to neighbouring cells, then a fire blanket covers and contains it.">
-            <div className={s.grid} style={{ gridTemplateColumns: `repeat(${COLS}, 1fr)` }}>
-              {CELLS.map((d, i) => (
-                <span
-                  key={i}
-                  className={`${s.cell} ${(phase === 0 && i === START) || phase >= 1 ? s.burn : ""}`}
-                  style={{ transitionDelay: phase === 1 ? `${(d * 0.32).toFixed(2)}s` : phase === 2 ? `${(0.5 + d * 0.05).toFixed(2)}s` : "0s" }}
-                />
-              ))}
-            </div>
-            <span className={s.blanket} aria-hidden="true"><b>Contained</b></span>
-          </div>
+        <ul className={s.facts}>
+          {FACTS.map((f, k) => (
+            <li key={f.t} style={{ ["--i" as string]: k }}>
+              <span className={s.ic} aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{f.i}</svg></span>
+              <b>{f.t}</b>
+              <p>{f.d}</p>
+            </li>
+          ))}
+        </ul>
 
-          <ol className={s.steps}>
-            {STEPS.map((x, k) => (
-              <li key={x.t} className={phase === k ? s.now : phase > k ? s.done : ""}>
-                <span className={s.n}>0{k + 1}</span>
-                <div><b>{x.t}</b><p>{x.d}</p></div>
-              </li>
-            ))}
-          </ol>
+        <div className={s.how}>
+          <span className={s.howK}>How an EV fire blanket works</span>
+          <p>Two trained people pull it over the vehicle. It smothers the flames, holds in smoke and shields the cars and building around it, then stays in place until the fire brigade takes over.</p>
         </div>
 
         <div className={s.where}>
