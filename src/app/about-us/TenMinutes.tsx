@@ -9,7 +9,7 @@ const beats = [
   { t: 0, stamp: "0:00", title: "Someone collapses.", img: "/img/gallery/cpr-26.jpg", pos: "50% 60%", wo: "/img/ten/without-0.jpg", wpos: "62% 50%" },
   { t: 0.25, stamp: "0:15", title: "Help is called.", img: "/img/gallery/aed-198.jpg", pos: "50% 45%", wo: "/img/ten/without-1.jpg", wpos: "45% 40%" },
   { t: 2, stamp: "2:00", title: "The AED arrives.", img: "/img/gallery/aed-184.jpg", pos: "50% 50%", wo: "/img/ten/without-2.jpg", wpos: "48% 40%" },
-  { t: 3, stamp: "3:00", title: "The shock.", img: "/img/gallery/aed-147.jpg", pos: "55% 50%", wo: "/img/ten/without-3.jpg", wpos: "45% 40%" },
+  { t: 3, stamp: "3:00", title: "The shock.", img: "/img/gallery/aed-640.jpg", pos: "60% 72%", wo: "/img/ten/without-3.jpg", wpos: "45% 40%" },
   { t: 10, stamp: "10:00", title: "Ten minutes later.", img: "/img/gallery/aed-200.jpg", pos: "50% 60%", wo: "/img/ten/without-4.jpg", wpos: "38% 50%" },
 ];
 const T = beats.map((b) => b.t);

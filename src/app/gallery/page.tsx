@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMeta({
   description:
     "A glimpse of our work: CPR, AED, first aid, trauma and fire safety training sessions, drills and events with teams across India and South Asia.",
   path: "/gallery",
-  image: "/img/gallery/scale-393.jpg",
+  image: "/img/gallery/wm/scale-393.jpg",
 });
 
 const row = (o: number) => {

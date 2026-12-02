@@ -14,7 +14,6 @@ export const photos: Photo[] = [
   { a: "scale", src: "/img/gallery/scale-628.jpg", ar: 0.75, place: "Workplace session", cap: "One session, the whole office" },
   { a: "events", src: "/img/gallery/events-601.jpg", ar: 1.333, place: "Workplace session", cap: "Why the first minutes matter" },
   { a: "cpr", src: "/img/gallery/cpr-456.jpg", ar: 1.333, place: "Paccar", cap: "Hands-on CPR, side by side" },
-  { a: "aed", src: "/img/gallery/aed-147.jpg", ar: 1.5, place: "Goa", cap: "AED pads, placed right" },
   { a: "scale", src: "/img/gallery/scale-393.jpg", ar: 1.333, place: "JW Marriott, Maldives", cap: "A whole team, one floor" },
   { a: "field", src: "/img/gallery/field-301.jpg", ar: 1.333, place: "Balaghat, Madhya Pradesh", cap: "Trauma training for security forces" },
   { a: "cpr", src: "/img/gallery/cpr-843.jpg", ar: 0.75, place: "Michelin", cap: "Infant CPR on the learning mat" },
@@ -86,7 +85,6 @@ export const photos: Photo[] = [
 
 export const wall: string[] = [
   "/img/gallery/events-DSC01255.jpg",
-  "/img/gallery/aed-147.jpg",
   "/img/gallery/scale-444.jpg",
   "/img/gallery/scale-432.jpg",
   "/img/gallery/scale-393.jpg",
@@ -107,5 +105,7 @@ export const wall: string[] = [
 
 export const albums: [string, string][] = [["all", "All work"], ["cpr", "Hands-on CPR"], ["aed", "AED training"], ["scale", "At scale"], ["field", "Frontline & field"], ["events", "Events"], ["teams", "Certified teams"], ["schools", "Schools"]];
 
-// Smaller WebP copy for grids and the hero wall; the original is kept for the lightbox.
-export const thumb = (src: string) => src.replace("/img/gallery/", "/img/gallery/t/").replace(/\.jpg$/, ".webp");
+// The gallery serves watermarked copies (public/img/gallery/wm), made by stamping the originals.
+// full: the watermarked original for the lightbox; thumb: a smaller watermarked WebP for grids and the wall.
+export const full = (src: string) => src.replace("/img/gallery/", "/img/gallery/wm/");
+export const thumb = (src: string) => src.replace("/img/gallery/", "/img/gallery/wm/t/").replace(/\.jpg$/, ".webp");
