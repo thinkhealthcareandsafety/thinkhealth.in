@@ -65,27 +65,40 @@
 .glow { position: absolute; left: 50%; top: 62%; width: 78%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 134, 196, 0.2), rgba(0, 134, 196, 0)); }
 .dots { position: absolute; inset: 0; width: 100%; height: 100%; }
 .stage::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: 5%; height: 7%; z-index: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(11, 20, 36, 0.22), rgba(11, 20, 36, 0)); }
-.pic {
-  position: absolute; z-index: 2; left: 8%; bottom: 6%; width: 84%; height: 86%;
-  object-fit: contain; object-position: 50% 100%;
-  opacity: 0; transform: translateY(26px) scale(0.96); filter: blur(14px);
-  transition: opacity 0.6s ease, transform 1s var(--ease-out), filter 0.8s ease;
+/* the deck: prints stacked on the studio floor; throw the top one and it tucks under the pile */
+.deck { position: absolute; z-index: 2; left: 50%; top: 53%; height: 76%; aspect-ratio: 4 / 5; translate: -50% -50%; touch-action: pan-y; }
+.card {
+  position: absolute; inset: 0; overflow: hidden; border-radius: 26px; user-select: none;
+  background:
+    radial-gradient(rgba(0, 134, 196, 0.16) 1.1px, transparent 1.6px) 0 0 / 15px 15px,
+    radial-gradient(70% 60% at 50% 78%, #d5e8f5 0%, rgba(213, 232, 245, 0) 70%),
+    linear-gradient(180deg, #ffffff 0%, #eef4f9 100%);
+  box-shadow: inset 0 0 0 1px rgba(11, 20, 36, 0.06), 0 2px 4px rgba(11, 20, 36, 0.06), 0 40px 70px -34px rgba(11, 20, 36, 0.5);
+  transition: transform 0.7s var(--ease-out), opacity 0.4s ease, filter 0.4s ease;
+  will-change: transform;
 }
-.pic.cur {
-  opacity: 1; filter: blur(0) drop-shadow(0 28px 28px rgba(11, 20, 36, 0.2));
-  transform: translate(calc(var(--mx, 0) * -14px), calc(var(--my, 0) * -8px));
-  transition-delay: 0.12s;
+.card img { position: absolute; left: 4%; bottom: 0; width: 92%; height: 86%; object-fit: contain; object-position: 50% 100%; pointer-events: none; -webkit-user-drag: none; }
+.card::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 45% at calc(50% + var(--mx, 0) * 80%) calc(30% + var(--my, 0) * 60%), rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 70%); opacity: 0; transition: opacity 0.4s; }
+.top { cursor: grab; }
+.top::after { opacity: 1; }
+.card[data-mode="drag"] { cursor: grabbing; transition: none; }
+.card[data-mode="fly"] { transition: transform 0.46s cubic-bezier(0.3, 0.5, 0.3, 1), opacity 0.46s ease; }
+.card[data-mode="snap"] { transition: none; }
+.cardTag {
+  position: absolute; left: 16px; top: 16px; display: inline-flex; align-items: center; gap: 9px;
+  padding: 6px 14px 6px 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.82);
+  box-shadow: inset 0 0 0 1px rgba(11, 20, 36, 0.06), 0 6px 16px -10px rgba(11, 20, 36, 0.35);
+  font-size: 13.5px; font-weight: 800; color: var(--ink);
 }
-.cap {
-  position: absolute; z-index: 3; left: 32px; top: 28px; display: inline-flex; align-items: center; gap: 10px;
-  padding: 7px 16px 7px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.75);
-  box-shadow: inset 0 0 0 1px rgba(11, 20, 36, 0.06), 0 8px 22px -12px rgba(11, 20, 36, 0.35);
-  backdrop-filter: blur(12px) saturate(1.4); -webkit-backdrop-filter: blur(12px) saturate(1.4);
-  font-size: 14px; font-weight: 800; color: var(--ink); animation: capIn 0.55s var(--ease-out) both;
-}
-.cap b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 11.5px; font-variant-numeric: tabular-nums; }
-.cap i { margin-left: -4px; font-style: normal; font-size: 12px; color: var(--grey-3); font-variant-numeric: tabular-nums; }
-@keyframes capIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+.cardTag b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 11px; font-variant-numeric: tabular-nums; }
+
+.ctrl { position: absolute; z-index: 3; left: 32px; bottom: 26px; display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 800; color: var(--grey-3); font-variant-numeric: tabular-nums; letter-spacing: 0.08em; }
+.ctrl b { color: var(--ink); }
+.ctrl button { appearance: none; display: grid; place-items: center; width: 42px; height: 42px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.8); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(11, 20, 36, 0.1); cursor: pointer; transition: background-color 0.25s, color 0.25s; }
+.ctrl button:hover { background: var(--ink); color: #fff; }
+.ctrl button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.hint { position: absolute; z-index: 3; right: 40px; top: 34px; font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--grey-3); }
+.hint::before { content: ""; display: inline-block; width: 22px; height: 1.5px; margin-right: 10px; vertical-align: middle; background: currentColor; }
 
 /* ---------- entrance: plays once as the section arrives ---------- */
 @media (prefers-reduced-motion: no-preference) {
@@ -96,20 +109,18 @@
   .aside { opacity: 0; transform: translateY(16px); transition: opacity 0.8s 0.35s ease, transform 1s 0.35s var(--ease-out); }
   .item { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.9s var(--ease-out); transition-delay: calc(0.3s + var(--i) * 0.08s); }
   .stage { clip-path: inset(0 0 0 100% round 32px 0 0 32px); transition: clip-path 1.4s 0.2s var(--ease-out); }
-  .root:not(.in) .pic.cur { opacity: 0; transform: translateY(70px) scale(0.92); }
-  .root:not(.in) .cap { visibility: hidden; }
+  .deck { opacity: 0; translate: -50% calc(-50% + 90px); transition: opacity 0.8s 0.6s ease, translate 1.2s 0.6s var(--ease-out); }
 
   .in .w { opacity: 1; transform: none; filter: none; }
   .in .aside, .in .item { opacity: 1; transform: none; }
   .in .stage { clip-path: inset(0 0 0 0 round 32px 0 0 32px); }
+  .in .deck { opacity: 1; translate: -50% -50%; }
 }
-.in .pic.cur { transition-delay: 0.12s; }
 
 @media (prefers-reduced-motion: reduce) {
   .bar i { animation: none; }
-  .pic, .panel, .tease, .more, .name, .ic { transition: none; }
-  .pic.cur { transform: none; }
-  .cap { animation: none; }
+  .panel, .tease, .more, .name, .ic { transition: none; }
+  .card { transition: opacity 0.3s ease; }
 }
 
 /* ---------- phones and small tablets: the picture opens inside the row ---------- */

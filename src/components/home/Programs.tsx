@@ -6,6 +6,9 @@ import { programs } from "@/lib/programs";
 import s from "./Programs.module.css";
 
 const STEP = 5200; // ms each program stays open when left alone
+const TILT = [-5, 4, -3, 6, -6, 3]; // how the cards behind lie on the pile
+const wrap = (i: number, n: number) => ((i % n) + n) % n;
+type Over = { i: number; x: number; y: number; r: number; mode: "drag" | "fly" | "snap" };
 
 // An accordion of the six programs that walks through itself, beside a studio stage.
 // The stage floor is a field of dots that ripples out each time the program changes
@@ -103,6 +106,62 @@ export default function Programs() {
   }, []);
 
   const next = () => setCur((c) => (c + 1) % programs.length);
+
+  // ---- the card deck: follows `cur`; the top card is thrown off and tucked under the pile ----
+  const N = programs.length;
+  const [top, setTop] = useState(0);
+  const [over, setOver] = useState<Over | null>(null);
+  const busy = useRef(false);
+  const from = useRef<{ x: number; y: number } | null>(null);
+  const deck = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ x: number; y: number; lx: number; lt: number; vx: number } | null>(null);
+
+  useEffect(() => {
+    if (busy.current || cur === top) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const w = deck.current?.offsetWidth || 400;
+    busy.current = true;
+    if (cur === wrap(top - 1, N)) {
+      // pull the bottom card back on top from the left
+      setOver({ i: cur, x: -w * 1.3, y: -40, r: -16, mode: "snap" });
+      requestAnimationFrame(() => requestAnimationFrame(() => setOver({ i: cur, x: 0, y: 0, r: 0, mode: "fly" })));
+      window.setTimeout(() => { setOver(null); setTop(cur); busy.current = false; }, reduce ? 200 : 520);
+    } else {
+      const f = from.current ?? { x: 0, y: 0 };
+      from.current = null;
+      const sx = f.x < 0 ? -1 : 1;
+      setOver({ i: top, x: f.x + sx * w * 1.3, y: f.y * 0.4 - 50, r: sx * 18, mode: "fly" });
+      window.setTimeout(() => { setOver(null); setTop(cur); busy.current = false; }, reduce ? 200 : 460);
+    }
+  }, [cur, top, N]);
+
+  const onDown = (e: React.PointerEvent) => {
+    if (busy.current || (e.pointerType === "mouse" && e.button !== 0)) return;
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    drag.current = { x: e.clientX, y: e.clientY, lx: e.clientX, lt: e.timeStamp, vx: 0 };
+    setHold(true);
+  };
+  const onMove = (e: React.PointerEvent) => {
+    const d = drag.current;
+    if (!d) return;
+    const dt = Math.max(1, e.timeStamp - d.lt);
+    d.vx = 0.8 * ((e.clientX - d.lx) / dt) + 0.2 * d.vx;
+    d.lx = e.clientX; d.lt = e.timeStamp;
+    const dx = e.clientX - d.x, dy = e.clientY - d.y;
+    setOver({ i: top, x: dx, y: dy, r: dx * 0.05, mode: "drag" });
+  };
+  const onUp = (e: React.PointerEvent) => {
+    const d = drag.current;
+    drag.current = null;
+    setHold(false);
+    if (!d) return;
+    const dx = e.clientX - d.x, dy = e.clientY - d.y;
+    const w = deck.current?.offsetWidth || 400;
+    if (Math.abs(dx) > w * 0.28 || (Math.abs(d.vx) > 0.55 && Math.abs(dx) > 24)) {
+      from.current = { x: dx, y: dy };
+      setCur(wrap(top + 1, N));
+    } else setOver(null);
+  };
   const mouseHold = (v: boolean) => (e: React.PointerEvent) => { if (e.pointerType === "mouse") setHold(v); };
 
   return (
@@ -161,13 +220,46 @@ export default function Programs() {
             })}
           </ol>
 
-          <div ref={stage} className={s.stage} aria-hidden="true">
-            <span className={s.glow} />
-            <canvas ref={canvas} className={s.dots} />
-            {programs.map((p, k) => (
-              <Image key={p.slug} src={p.img} alt="" width={600} height={700} sizes="(min-width: 961px) 46vw, 1px" className={`${s.pic} ${k === cur ? s.cur : ""}`} />
-            ))}
-            <span key={cur} className={s.cap}><b>0{cur + 1}</b><i>/ 0{programs.length}</i>{programs[cur].short}</span>
+          <div ref={stage} className={s.stage}>
+            <span className={s.glow} aria-hidden="true" />
+            <canvas ref={canvas} className={s.dots} aria-hidden="true" />
+            <div ref={deck} className={s.deck} aria-hidden="true">
+              {programs.map((p, k) => {
+                const depth = wrap(k - top, N);
+                const d = Math.min(depth, 3);
+                const o = over && over.i === k ? over : null;
+                const isTop = depth === 0;
+                const tilt = isTop ? 0 : TILT[k % TILT.length];
+                const transform = o
+                  ? `translate(${o.x}px, ${o.y}px) rotate(${o.r}deg)`
+                  : `translateY(${-d * 18}px) scale(${1 - d * 0.055}) rotate(${tilt}deg)`;
+                return (
+                  <div
+                    key={p.slug}
+                    className={`${s.card} ${isTop ? s.top : ""}`}
+                    data-mode={o?.mode ?? ""}
+                    style={{ transform, zIndex: o ? N + 1 : N - depth, opacity: !o && depth > 3 ? 0 : 1, filter: o || isTop ? "none" : `brightness(${1 - d * 0.06})` }}
+                    onPointerDown={isTop ? onDown : undefined}
+                    onPointerMove={isTop ? onMove : undefined}
+                    onPointerUp={isTop ? onUp : undefined}
+                    onPointerCancel={isTop ? onUp : undefined}
+                  >
+                    <Image src={p.img} alt="" width={600} height={700} sizes="(min-width: 961px) 420px, 1px" draggable={false} />
+                    <span className={s.cardTag}><b>0{k + 1}</b>{p.short}</span>
+                  </div>
+                );
+              })}
+            </div>
+            <div className={s.ctrl}>
+              <button type="button" aria-label="Previous program" onClick={() => setCur(wrap(cur - 1, N))}>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="currentColor" strokeWidth="1.8" /></svg>
+              </button>
+              <span aria-hidden="true"><b>0{cur + 1}</b> / 0{N}</span>
+              <button type="button" aria-label="Next program" onClick={() => setCur(wrap(cur + 1, N))}>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" strokeWidth="1.8" /></svg>
+              </button>
+            </div>
+            <span className={s.hint} aria-hidden="true">Drag the card</span>
           </div>
         </div>
       </div>
