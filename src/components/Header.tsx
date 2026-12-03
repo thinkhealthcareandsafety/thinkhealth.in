@@ -42,25 +42,6 @@ const menus: Menu[] = [
   },
   { id: "pkg", label: "Packages", root: ["/safety-packages"], h: "", all: { label: "Packages", href: "/safety-packages" }, aside: [], items: [] },
   {
-    id: "equip",
-    label: "Equipment",
-    root: [],
-    h: "Genuine equipment, ready on day one.",
-    all: { label: "Visit BuyAEDIndia", href: site.sister.shop, ext: true },
-    aside: [
-      { label: "Free AI check of your AED", href: site.sister.inspector, ext: true },
-      { label: "Get an equipment quote", href: "/contact-us" },
-    ],
-    items: [
-      { label: "AEDs", d: "Philips, ZOLL, Cardiac Science and Defibtech.", href: "https://www.buyaedindia.com/category/aed-brands", ext: true, pt: "Genuine AEDs from the brands that lead the field.", pv: { kind: "cut", img: "/img/products/aed-philips.webp", tint: "#e9eef4" } },
-      { label: "Pads & batteries", d: "Genuine replacements for every major AED.", href: "https://www.buyaedindia.com/category/aed-consumables", ext: true, pt: "Keep every AED ready to shock.", pv: { kind: "cut", img: "/img/products/aed-zoll.webp", tint: "#e6f0e6" } },
-      { label: "Cabinets & signage", d: "Wall cabinets, brackets and AED signs.", href: "https://www.buyaedindia.com/category/cabinets-signs", ext: true, pt: "Make the AED easy to find in a hurry.", pv: { kind: "cut", img: "/img/products/shelf/cabinet-alarm.png", tint: "#e4f0f7" } },
-      { label: "Training equipment", d: "CPR manikins, AED trainers and training pads.", href: "https://www.buyaedindia.com/category/training-equipment", ext: true, pt: "Run realistic practice, in-house.", pv: { kind: "cut", img: "/img/products/cpr-manikin.png", tint: "#f3ebe1" } },
-      { label: "First aid & trauma kits", d: "Trauma bags, fast-response kits and refills.", href: "https://www.buyaedindia.com/category/trauma-kits", ext: true, pt: "Everything for the first ten minutes.", pv: { kind: "cut", img: "/img/products/trauma-bag-blue.webp", tint: "#e3e9f8" } },
-      { label: "Fire & site safety", d: "Fire safety, evacuation, oxygen and road safety.", href: "https://www.buyaedindia.com/category/safety", ext: true, pt: "Fire, evacuation and site essentials.", pv: { kind: "cut", img: "/img/products/extinguisher.png", tint: "#f6e6df" } },
-    ],
-  },
-  {
     id: "soft",
     label: "Software",
     root: ["/solutions"],
@@ -94,6 +75,28 @@ const menus: Menu[] = [
   },
 ];
 
+// Equipment lives on BuyAEDIndia: one direct button in the bar, and every category stays findable in search.
+const shop: Menu =
+{
+    id: "equip",
+    label: "Equipment",
+    root: [],
+    h: "Genuine equipment, ready on day one.",
+    all: { label: "Visit BuyAEDIndia", href: site.sister.shop, ext: true },
+    aside: [
+      { label: "Free AI check of your AED", href: site.sister.inspector, ext: true },
+      { label: "Get an equipment quote", href: "/contact-us" },
+    ],
+    items: [
+      { label: "AEDs", d: "Philips, ZOLL, Cardiac Science and Defibtech.", href: "https://www.buyaedindia.com/category/aed-brands", ext: true, pt: "Genuine AEDs from the brands that lead the field.", pv: { kind: "cut", img: "/img/products/aed-philips.webp", tint: "#e9eef4" } },
+      { label: "Pads & batteries", d: "Genuine replacements for every major AED.", href: "https://www.buyaedindia.com/category/aed-consumables", ext: true, pt: "Keep every AED ready to shock.", pv: { kind: "cut", img: "/img/products/aed-zoll.webp", tint: "#e6f0e6" } },
+      { label: "Cabinets & signage", d: "Wall cabinets, brackets and AED signs.", href: "https://www.buyaedindia.com/category/cabinets-signs", ext: true, pt: "Make the AED easy to find in a hurry.", pv: { kind: "cut", img: "/img/products/shelf/cabinet-alarm.png", tint: "#e4f0f7" } },
+      { label: "Training equipment", d: "CPR manikins, AED trainers and training pads.", href: "https://www.buyaedindia.com/category/training-equipment", ext: true, pt: "Run realistic practice, in-house.", pv: { kind: "cut", img: "/img/products/cpr-manikin.png", tint: "#f3ebe1" } },
+      { label: "First aid & trauma kits", d: "Trauma bags, fast-response kits and refills.", href: "https://www.buyaedindia.com/category/trauma-kits", ext: true, pt: "Everything for the first ten minutes.", pv: { kind: "cut", img: "/img/products/trauma-bag-blue.webp", tint: "#e3e9f8" } },
+      { label: "Fire & site safety", d: "Fire safety, evacuation, oxygen and road safety.", href: "https://www.buyaedindia.com/category/safety", ext: true, pt: "Fire, evacuation and site essentials.", pv: { kind: "cut", img: "/img/products/extinguisher.png", tint: "#f6e6df" } },
+    ],
+  };
+
 const drops = menus.filter((m) => m.items.length);
 const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0];
 const goText = (it: { href: string; ext?: boolean; label: string }) => (it.ext ? `Opens ${host(it.href)}` : `Go to ${it.label}`);
@@ -105,7 +108,7 @@ const FIND: FindItem[] = [
   { label: `Call ${site.phoneDisplay}`, d: "Talk to our Pune team.", href: `tel:${site.phones[0]}`, group: "Quick actions" },
   { label: "WhatsApp us", d: "+91 93560 80806", href: WA, group: "Quick actions", ext: true },
   { label: "Safety packages", d: "AED, training and upkeep in one plan.", href: "/safety-packages", group: "Safety packages" },
-  ...drops.flatMap((m) => [
+  ...[...drops, shop].flatMap((m) => [
     ...m.items.map((it) => ({ label: it.label, d: it.d, href: it.href, ext: it.ext, group: m.label })),
     ...[m.all, ...m.aside].filter((a) => !a.href.startsWith("tel:")).map((a) => ({ label: a.label, href: a.href, ext: a.ext, group: m.label })),
   ]),
@@ -122,6 +125,9 @@ const Ext = ({ className }: { className?: string }) => <I className={className} 
 const Go = ({ ext, className }: { ext?: boolean; className?: string }) => (ext ? <Ext className={className} /> : <Arrow className={className} />);
 const Chev = ({ className }: { className?: string }) => <I className={className} w={12} sw={2.4} d="m6 9 6 6 6-6" />;
 const PhoneI = () => <I w={15} sw={2} d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" />;
+const BagI = () => (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>
+);
 const SearchI = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
 );
@@ -402,10 +408,11 @@ export default function Header() {
                 <PhoneI />
                 <span>{site.phoneDisplay}</span>
               </a>
-              <Link href="/trainings#book" className={s.cta} onClick={close}>
-                Book a training
-                <Arrow />
-              </Link>
+              <a href={site.sister.shop} className={s.cta} target="_blank" rel="noopener" onClick={close}>
+                <BagI />
+                Shop on BuyAEDIndia
+                <Ext />
+              </a>
               <button type="button" className={s.menuBtn} aria-expanded={open} aria-controls="m-sheet" onClick={() => setOpen((v) => !v)}>
                 <span className={s.menuTx}>{open ? "Close" : "Menu"}</span>
                 <span className={s.bars} aria-hidden="true"><i /><i /></span>
@@ -469,7 +476,7 @@ export default function Header() {
             </p>
           </div>
           <div className={s.mBar}>
-            <Link href="/trainings#book" className="btn" onClick={close}>Book a training <Arrow /></Link>
+            <a href={site.sister.shop} className="btn" target="_blank" rel="noopener" onClick={close}><BagI /> Shop on BuyAEDIndia <Ext /></a>
           </div>
         </div>
       </header>

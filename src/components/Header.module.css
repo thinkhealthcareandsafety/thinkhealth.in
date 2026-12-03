@@ -90,7 +90,7 @@
 }
 .cta svg { transition: transform 0.35s var(--ease-out); }
 .cta:hover { background: var(--blue-hover); }
-.cta:hover svg { transform: translateX(3px); }
+.cta:hover svg:last-child { transform: translate(2px, -2px); }
 .cta:active { transform: translateY(1px); }
 
 .menuBtn {
