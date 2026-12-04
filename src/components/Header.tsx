@@ -399,20 +399,13 @@ export default function Header() {
             </nav>
 
             <div className={s.right} onMouseEnter={() => { if (menu) leave(); }}>
-              <button type="button" className={s.find} onClick={() => { setMenu(null); setFind(true); }} aria-label="Search the site" aria-keyshortcuts={mac ? "Meta+K" : "Control+K"}>
+              <button type="button" className={s.find} onClick={() => { setMenu(null); setFind(true); }} aria-label="Search the site" title={`Search (${mac ? "⌘" : "Ctrl"} K)`} aria-keyshortcuts={mac ? "Meta+K" : "Control+K"}>
                 <SearchI />
-                <span className={s.findTx}>Search</span>
-                <kbd suppressHydrationWarning>{mac ? "⌘" : "Ctrl"} K</kbd>
               </button>
-              <a href={`tel:${site.phones[0]}`} className={s.tel}>
-                <PhoneI />
-                <span>{site.phoneDisplay}</span>
+              <a href={site.sister.shop} className={s.shop} target="_blank" rel="noopener" onClick={close}>
+                Shop AEDs <Ext />
               </a>
-              <a href={site.sister.shop} className={s.cta} target="_blank" rel="noopener" onClick={close}>
-                <BagI />
-                Shop on BuyAEDIndia
-                <Ext />
-              </a>
+              <Link href="/contact-us" className={s.cta} onClick={close}>Get a quote</Link>
               <button type="button" className={s.menuBtn} aria-expanded={open} aria-controls="m-sheet" onClick={() => setOpen((v) => !v)}>
                 <span className={s.menuTx}>{open ? "Close" : "Menu"}</span>
                 <span className={s.bars} aria-hidden="true"><i /><i /></span>

@@ -36,8 +36,8 @@
 .light .bar::after, .night .bar::after, .ink .bar::after { opacity: 1; }
 .away .bar { transform: translateY(-110%); box-shadow: none; }
 
-.in { display: flex; align-items: center; height: 72px; gap: 28px; }
-.logo { display: flex; flex-shrink: 0; margin-right: auto; border-radius: 8px; }
+.in { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 72px; gap: 24px; }
+.logo { display: flex; justify-self: start; border-radius: 8px; }
 .logo img { width: 114px; height: auto; }
 
 /* primary nav */
@@ -63,35 +63,30 @@
 .clear .ind, .night .ind, .ink .ind { background: #5cc0ef; }
 
 /* right cluster */
-.right { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.right { display: flex; align-items: center; justify-self: end; gap: 4px; }
 .find {
   appearance: none; border: 0; font: inherit; cursor: pointer;
-  display: inline-flex; align-items: center; gap: 9px; height: 40px; padding: 0 8px 0 13px; border-radius: 12px;
-  background: transparent; color: var(--fg-2); font-size: 14.5px; font-weight: 700;
-  box-shadow: inset 0 0 0 1px var(--hair);
-  transition: color 0.25s, background-color 0.25s, box-shadow 0.25s;
+  display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  background: transparent; color: var(--fg-2);
+  transition: color 0.25s, background-color 0.25s;
 }
-.find:hover { color: var(--fg); background: color-mix(in srgb, var(--fg) 6%, transparent); }
-.find kbd { white-space: nowrap; display: inline-flex; align-items: center; height: 24px; padding: 0 7px; border-radius: 7px; font: inherit; font-size: 11.5px; font-weight: 800; letter-spacing: 0.02em; color: var(--fg-2); background: color-mix(in srgb, var(--fg) 8%, transparent); }
-.tel {
-  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; margin-left: 4px;
-  color: var(--fg); font-size: 14.5px; font-weight: 800; letter-spacing: -0.005em; text-decoration: none; white-space: nowrap;
-  font-variant-numeric: tabular-nums; border-radius: 12px; transition: color 0.25s;
+.find:hover { color: var(--fg); background: color-mix(in srgb, var(--fg) 8%, transparent); }
+.shop {
+  display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px;
+  color: var(--fg-2); font-size: 14.5px; font-weight: 700; text-decoration: none; white-space: nowrap;
+  transition: color 0.25s;
 }
-.tel svg { color: #5cc0ef; }
-.light .tel svg { color: var(--blue); }
-.tel:hover { color: #5cc0ef; }
-.light .tel:hover { color: var(--blue); }
+.shop svg { opacity: 0.7; transition: transform 0.35s var(--ease-out); }
+.shop:hover { color: var(--fg); }
+.shop:hover svg { transform: translate(2px, -2px); }
 .cta {
-  display: inline-flex; align-items: center; gap: 9px; height: 42px; padding: 0 18px 0 20px; margin-left: 6px; border-radius: 999px;
+  display: inline-flex; align-items: center; height: 40px; padding: 0 18px; margin-left: 6px; border-radius: 8px;
   background: var(--blue-btn); color: #fff !important; font-size: 14.5px; font-weight: 800; text-decoration: none; white-space: nowrap;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 10px 22px -12px rgba(0, 104, 160, 0.8);
-  transition: background-color 0.25s, transform 0.2s;
+  transition: background-color 0.25s;
 }
-.cta svg { transition: transform 0.35s var(--ease-out); }
 .cta:hover { background: var(--blue-hover); }
-.cta:hover svg:last-child { transform: translate(2px, -2px); }
-.cta:active { transform: translateY(1px); }
+.light .cta { background: var(--ink); }
+.light .cta:hover { background: #1c2a44; }
 
 .menuBtn {
   appearance: none; border: 0; background: none; font: inherit; cursor: pointer; color: var(--fg);
@@ -209,15 +204,13 @@
   .pGrid { grid-template-columns: minmax(0, 1fr) 320px; gap: 44px; }
 }
 @media (max-width: 1240px) {
-  .tel span { display: none; }
-  .tel { width: 40px; padding: 0; justify-content: center; }
+  .shop { display: none; }
 }
 @media (max-width: 1100px) {
-  .nav, .tel, .cta, .stage, .scrim { display: none; }
+  .nav, .shop, .cta, .stage, .scrim { display: none; }
   .menuBtn { display: inline-flex; }
-  .findTx, .find kbd { display: none; }
-  .find { width: 44px; padding: 0; justify-content: center; box-shadow: none; }
-  .in { gap: 8px; }
+  .find { width: 44px; height: 44px; }
+  .in { grid-template-columns: 1fr auto; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .bar, .stage, .pvImg, .ind, .panel, .mSub { transition: none !important; }
