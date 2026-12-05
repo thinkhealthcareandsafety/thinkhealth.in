@@ -151,6 +151,78 @@ export function ProgramPosters() {
   );
 }
 
+/* ---------- the six programs, one chapter each ---------- */
+const HUE: [string, string][] = [["#d3ecfa", "#0086c4"], ["#d6f1e4", "#14946b"], ["#dde3fb", "#4a5fd9"], ["#fde6d2", "#e0782a"], ["#ebe1fb", "#7c4fd6"], ["#d4f1ee", "#11968b"]];
+const WA_NUM = "919356080806";
+
+// Every program gets its own screen: our trainers in front of the program's name, and beside them
+// what your team learns, what changes afterwards, and one tap to book. A pill bar follows you down.
+export function ProgramChapters() {
+  const { pick } = usePick();
+  const [cur, setCur] = useState(0);
+  const refs = useRef<(HTMLElement | null)[]>([]);
+  useEffect(() => {
+    const els = refs.current.filter(Boolean) as HTMLElement[];
+    const spy = new IntersectionObserver((es) => {
+      for (const e of es) if (e.isIntersecting) setCur(Number((e.target as HTMLElement).dataset.k));
+    }, { rootMargin: "-45% 0px -45% 0px" });
+    const show = new IntersectionObserver((es) => {
+      for (const e of es) if (e.isIntersecting) { e.target.classList.add("in"); show.unobserve(e.target); }
+    }, { threshold: 0.22 });
+    els.forEach((el) => { spy.observe(el); show.observe(el); });
+    return () => { spy.disconnect(); show.disconnect(); };
+  }, []);
+  return (
+    <>
+      <div className="pc-list">
+        {programs.map((p, k) => {
+          const word = p.word === "DEFENSE" ? "DEFENCE" : p.word;
+          return (
+            <article
+              key={p.slug}
+              id={p.slug}
+              data-k={k}
+              ref={(el) => { refs.current[k] = el; }}
+              className="pc"
+              data-side={k % 2 ? "r" : "l"}
+              style={{ ["--tint" as string]: HUE[k][0], ["--acc" as string]: HUE[k][1] }}
+              aria-labelledby={`pc-${p.slug}`}
+            >
+              <div className="pc-art" aria-hidden="true">
+                <span className="pc-word" style={{ ["--len" as string]: word.length }}>{word}</span>
+                <Image className={`pc-cut ${p.slug === "trauma-triage" ? "fadeL" : ""}`} src={p.img} alt="" width={900} height={1000} sizes="(max-width: 960px) 90vw, 560px" />
+              </div>
+              <div className="pc-copy">
+                <p className="pc-n"><b>0{k + 1}</b> / 0{programs.length}{p.badge && <em>{p.badge}</em>}</p>
+                <h3 id={`pc-${p.slug}`}>{p.name}</h3>
+                <p className="pc-tag">{p.tag}</p>
+                <p className="pc-desc">{p.desc}</p>
+                <ul className="pc-learn">
+                  {p.learn.map((l) => (
+                    <li key={l}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>{l}</li>
+                  ))}
+                </ul>
+                <p className="pc-out"><span>The result</span>{p.outcome}</p>
+                <div className="pc-cta">
+                  <a className="btn" href="#book" onClick={() => pick(p.slug)}>Book this training <Arrow /></a>
+                  <a className="pc-wa" href={`https://wa.me/${WA_NUM}?text=${encodeURIComponent(`Hi, I'd like to know more about ${p.name}.`)}`} target="_blank" rel="noopener">Ask on WhatsApp</a>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+      <nav className="pc-nav" aria-label="Jump to a program">
+        <ol>
+          {programs.map((p, k) => (
+            <li key={p.slug}><a href={`#${p.slug}`} className={k === cur ? "on" : ""} aria-current={k === cur ? "true" : undefined}>{p.short === "Self-Defense" ? "Self-Defence" : p.short}</a></li>
+          ))}
+        </ol>
+      </nav>
+    </>
+  );
+}
+
 /* ---------- why train with us ---------- */
 const reasons = [
   { t: "Certified by the American Heart Association", p: "Every course follows the latest AHA guidelines and is taught by certified instructors. Your people get a recognised certificate, not just attendance.", img: "/img/gallery/cpr-24.jpg", pos: "55% 55%", alt: "An AHA-certified trainee giving chest compressions on a manikin", big: "AHA", bigL: "certified courses", where: "Hands-on CPR session" },
@@ -253,6 +325,7 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
 export function BookingForm() {
   const { picked, setPicked } = usePick();
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "err">("idle");
+  const [size, setSize] = useState("Up to 25");
   const [errs, setErrs] = useState<Record<string, string>>({});
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -282,23 +355,32 @@ export function BookingForm() {
   }
   return (
     <form onSubmit={submit} aria-label="Training enquiry" noValidate>
-      <div className="f full"><span className="lbl">Programs you&apos;re interested in</span><div className="chips">
-        {programs.map((p) => {
-          const on = picked.includes(p.slug);
-          return <button key={p.slug} type="button" className={on ? "chip on" : "chip"} aria-pressed={on} onClick={() => setPicked(on ? picked.filter((x) => x !== p.slug) : [...picked, p.slug])}>{on && <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>}{p.short}</button>;
-        })}
-      </div></div>
+      <fieldset className="f full pk">
+        <legend className="lbl">What should we train your team in?</legend>
+        <div className="tiles">
+          {programs.map((p) => {
+            const on = picked.includes(p.slug);
+            return (
+              <button key={p.slug} type="button" className={on ? "tile on" : "tile"} aria-pressed={on} onClick={() => setPicked(on ? picked.filter((x) => x !== p.slug) : [...picked, p.slug])}>
+                <span className="tile-i" aria-hidden="true"><Image src={p.img} alt="" width={80} height={92} /></span>
+                <span className="tile-t">{p.short === "Self-Defense" ? "Self-Defence" : p.short}</span>
+                <span className="tile-c" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span>
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
       <div className="f"><label htmlFor="bk-n">Full name</label><input id="bk-n" name="name" aria-invalid={!!errs.name} aria-describedby={errs.name ? "bk-n-e" : undefined} onInput={() => errs.name && setErrs({ ...errs, name: "" })} placeholder="Priya Sharma" autoComplete="name" />{errs.name && <span className="err" id="bk-n-e">{errs.name}</span>}</div>
       <div className="f"><label htmlFor="bk-c">Company</label><input id="bk-c" name="company" aria-invalid={!!errs.company} aria-describedby={errs.company ? "bk-c-e" : undefined} onInput={() => errs.company && setErrs({ ...errs, company: "" })} placeholder="Company name" autoComplete="organization" />{errs.company && <span className="err" id="bk-c-e">{errs.company}</span>}</div>
       <div className="f"><label htmlFor="bk-e">Work email</label><input id="bk-e" name="email" aria-invalid={!!errs.email} aria-describedby={errs.email ? "bk-e-e" : undefined} onInput={() => errs.email && setErrs({ ...errs, email: "" })} type="email" placeholder="you@company.com" autoComplete="email" />{errs.email && <span className="err" id="bk-e-e">{errs.email}</span>}</div>
       <div className="f"><label htmlFor="bk-p">Phone</label><input id="bk-p" name="phone" type="tel" placeholder="+91" autoComplete="tel" /></div>
-      <div className="f"><label htmlFor="bk-s">Team size</label><select id="bk-s" name="size"><option>Up to 25</option><option>25 to 100</option><option>100 to 500</option><option>500+</option></select></div>
+      <div className="f"><span className="lbl" id="bk-s">Team size</span><div className="seg" role="radiogroup" aria-labelledby="bk-s">{["Up to 25", "25 to 100", "100 to 500", "500+"].map((o) => <button key={o} type="button" role="radio" aria-checked={size === o} className={size === o ? "on" : ""} onClick={() => setSize(o)}>{o.replace("Up to ", "≤ ").replace(" to ", "–")}</button>)}</div><input type="hidden" name="size" value={size} /></div>
       <div className="f"><label htmlFor="bk-l">City</label><input id="bk-l" name="city" placeholder="Pune" /></div>
       <div className="f full"><label htmlFor="bk-m">Anything else? (optional)</label><textarea id="bk-m" name="message" placeholder="Preferred dates, number of sites, languages..." /></div>
       <input name="company_website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: -9999 }} />
       {status === "ok" && <div className="done">Thanks! Our team will get in touch shortly.</div>}
       {status === "err" && <div className="done" style={{ background: "#FDECEC", color: "#B42318" }}>Something went wrong. Please call +91 80077 00006.</div>}
-      <div className="sub"><small>We only use this to plan your training.</small><button className="btn" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send enquiry"} <Arrow /></button></div>
+      <div className="sub"><small><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>We only use this to plan your training. We usually reply within a working day.</small><button className="btn" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send enquiry"} <Arrow /></button></div>
     </form>
   );
 }

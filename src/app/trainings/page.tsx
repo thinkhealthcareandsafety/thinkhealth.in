@@ -5,7 +5,7 @@ import { pageMeta, breadcrumbLd, courseLd, faqLd } from "@/lib/seo";
 import { programs } from "@/lib/programs";
 import { site } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
-import { BookingForm, Faq, PickProvider, ProgramPosters, WhyTrain } from "./TrainingsInteractive";
+import { BookingForm, Faq, PickProvider, ProgramChapters, WhyTrain } from "./TrainingsInteractive";
 
 export const metadata: Metadata = pageMeta({
   title: "Workplace CPR, AED, First Aid & Fire Safety Training",
@@ -58,7 +58,7 @@ export default function TrainingsPage() {
       <PickProvider>
         <section className="pg" id="programs" aria-labelledby="pg-h"><div className="w">
           <div className="pg-h"><h2 id="pg-h">Six programs, run at your site.</h2><p>Certified instructors, hands-on simulation and globally recognised guidelines, tailored to your industry.</p></div>
-          <ProgramPosters />
+          <ProgramChapters />
         </div></section>
 
         <section className="why" aria-labelledby="why-h">
@@ -82,21 +82,25 @@ export default function TrainingsPage() {
 
         <section className="bk" id="book" aria-labelledby="bk-h"><div className="w">
           <div className="side">
-            <h2 id="bk-h">Book a training.</h2>
-            <ol className="steps">
-              <li><b>Tell us about your team</b></li>
-              <li><b>We plan it with you</b></li>
-              <li><b>We train on site</b></li>
-            </ol>
-            <div className="ct">
-              <a href={`tel:${site.phones[0]}`}><i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></svg></i><span><small>Call</small>{site.phoneDisplay}</span></a>
-              <a href="https://wa.me/919356080806" target="_blank" rel="noopener"><i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.4Z" /></svg></i><span><small>WhatsApp</small>+91 93560 80806</span></a>
-              <a href={`mailto:${site.emails.training}`}><i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg></i><span><small>Email</small>{site.emails.training}</span></a>
+            <Image className="side-bg" src="/img/gallery/cpr-456.jpg" alt="" fill sizes="(max-width: 960px) 100vw, 480px" />
+            <div className="side-in">
+              <h2 id="bk-h">Book a training.</h2>
+              <p>Tell us about your team. We plan it with you and train on site.</p>
+              <ol className="steps">
+                <li><b>Tell us about your team</b><span>Programs, headcount and city.</span></li>
+                <li><b>We plan it with you</b><span>Dates, batches and venue, confirmed with your quote.</span></li>
+                <li><b>We train on site</b><span>Hands-on, with every manikin and AED trainer brought to you.</span></li>
+              </ol>
+              <div className="ct">
+                <a href={`tel:${site.phones[0]}`}><i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></svg></i><span><small>Call</small>{site.phoneDisplay}</span></a>
+                <a href="https://wa.me/919356080806" target="_blank" rel="noopener"><i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.4Z" /></svg></i><span><small>WhatsApp</small>+91 93560 80806</span></a>
+                <a href={`mailto:${site.emails.training}`}><i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg></i><span><small>Email</small>{site.emails.training}</span></a>
+              </div>
+              <a className="rate" href="/customer-reviews">
+                <span className="rate-f" aria-hidden="true">{["tapash", "nisha", "pratyasha", "yoganand"].map((k) => <Image key={k} src={`/img/reviews/${k}.jpg`} alt="" width={36} height={36} />)}</span>
+                <span><b>{site.google.rating} on Google</b> from {site.google.reviews} reviews</span>
+              </a>
             </div>
-            <a className="rate" href="/customer-reviews">
-              <span className="rate-f" aria-hidden="true">{["tapash", "nisha", "pratyasha", "yoganand"].map((k) => <Image key={k} src={`/img/reviews/${k}.jpg`} alt="" width={36} height={36} />)}</span>
-              <span><b>{site.google.rating} on Google</b> from {site.google.reviews} reviews</span>
-            </a>
           </div>
           <BookingForm />
         </div></section>

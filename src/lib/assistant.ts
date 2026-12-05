@@ -88,8 +88,46 @@ const intents: Intent[] = [
     reply: { text: "**302 Rainbow Plaza, Pimple Saudagar, Pune 411017**. [Get directions](https://www.google.com/maps/search/?api=1&query=Think+Health+CPR+AED+Training+Pimple+Saudagar)" } },
   { id: "hours", keys: ["timing", "timings", "open", "opening", "working hours", "office hours", "saturday", "sunday", "when are you open"],
     reply: { text: "Monday to Friday, 9 am to 6 pm, and Saturday, 9 am to 4 pm." } },
-  { id: "refund", keys: ["refund", "return", "returns", "exchange", "cancel", "cancellation", "damaged", "defective", "warranty"],
-    reply: { text: "Products can be returned within **5 days** if unused and in original packaging; defective or damaged items are replaced. [Returns policy](/returns-and-refunds). For warranty questions, " + SALES.charAt(0).toLowerCase() + SALES.slice(1) } },
+  { id: "refund", keys: ["refund", "return", "returns", "exchange", "cancel", "cancellation", "damaged", "defective", "money back"],
+    reply: { text: "Products can be returned within **5 days** if unused and in original packaging; defective or damaged items are replaced. [Returns policy](/returns-and-refunds)" } },
+
+  // Business and buying questions. Where we don't publish a fixed answer, we say the team confirms it.
+  { id: "warranty", weight: 2.6, keys: ["warranty", "guarantee", "guaranty", "genuine", "original", "fake", "duplicate", "authentic"],
+    reply: { text: "Every AED we supply is **100% genuine** and comes with the **manufacturer's warranty**. The exact warranty period depends on the brand and model, and our team confirms it in your quote. " + SALES } },
+  { id: "gst", weight: 1.6, keys: ["gst", "gstin", "invoice", "tax invoice", "bill", "billing", "input credit", "tax"],
+    reply: { text: "Share your company name and GSTIN with your enquiry and our team will issue the quote and invoice in your company's name. For tax or billing questions, " + SALES.charAt(0).toLowerCase() + SALES.slice(1) } },
+  { id: "payment", weight: 1.4, keys: ["payment", "pay", "payments", "payment terms", "advance", "credit", "upi", "neft", "rtgs", "emi", "cod", "cash on delivery", "purchase order", "po"],
+    reply: { text: "Payment options and terms (advance, purchase order, credit) are agreed with your quote. Online orders on [BuyAEDIndia.com](https://www.buyaedindia.com) can be paid at checkout. For PO-based or credit terms, " + SALES.charAt(0).toLowerCase() + SALES.slice(1) } },
+  { id: "bulk", weight: 1.3, keys: ["bulk", "bulk order", "wholesale", "corporate order", "multiple sites", "pan india", "large order", "discount", "offer", "deal", "negotiate"],
+    reply: { text: "For bulk and multi-site orders we put together a single tailored quote covering AEDs, kits, training and software, so you deal with one partner. Discounts depend on quantity and scope. [Request a quote](/contact-us) or " + SALES.charAt(0).toLowerCase() + SALES.slice(1), next: ["Free site survey", "Safety packages"] } },
+  { id: "delivery", weight: 1.4, keys: ["delivery", "deliver", "shipping", "ship", "dispatch", "courier charges", "stock", "in stock", "available", "availability", "lead time", "kab milega", "how soon", "urgent"],
+    reply: { text: "We deliver across India. Delivery time depends on the model, quantity and your location, so our team confirms availability and a delivery date with your quote. For urgent needs, call or WhatsApp us. " + SALES } },
+  { id: "install", weight: 2.4, keys: ["install", "installation", "mount", "mounting", "setup", "set up", "fix on wall", "wall mount"],
+    reply: { text: "We plan **where each AED, cabinet and sign should go** during a free site survey. What's included for installation at your site is confirmed in your quote. [Request a survey](/contact-us)" } },
+  { id: "amc", weight: 1.5, keys: ["amc", "annual maintenance", "maintenance contract", "service contract", "after sales", "after-sales", "support", "repair"],
+    reply: { text: "For ongoing AED care we supply **original pads and batteries**, and **AEDSmartx** tracks every device, inspection and expiry so nothing lapses. For maintenance contracts or repairs, our team will confirm what's available for your models. " + SALES, next: ["AED tracking software", "Free AED inspection"] } },
+  { id: "choose", weight: 1.4, keys: ["which aed", "best aed", "which model", "recommend", "suggest", "choose", "compare", "comparison", "better", "fully automatic", "semi automatic", "semi-automatic", "model", "models", "brand", "brands"],
+    reply: { text: "The right AED depends on your site. Things we look at with you:\n• **Fully automatic or semi-automatic** shock\n• **Child mode** if children may be present\n• **Dust and water resistance** for outdoor or industrial sites\n• **Clear voice prompts** and CPR coaching\n• **Running cost** of pads and batteries\nWe supply Philips, ZOLL, Cardiac Science and more. Tell us about your site and we'll recommend a model. " + SALES, next: ["Price", "Free site survey"] } },
+  { id: "howmany", weight: 1.5, keys: ["how many aed", "how many aeds", "number of aed", "placement", "where to put", "where to place", "floors", "coverage"],
+    reply: { text: "A common guideline is that an AED should be reachable within about **3 minutes** from anywhere on your site, so the number depends on floors, buildings and how spread out people are. Our **free site survey** maps exact positions for you. [Request one](/contact-us)" } },
+  { id: "compliance", weight: 1.3, keys: ["compliance", "mandatory", "legal", "law", "regulation", "rules", "required by law", "iso 45001", "osha", "factory act", "nabh", "audit ready", "records"],
+    reply: { text: "Requirements differ by sector and state, so our team will advise on what applies to you. We help you stay **audit-ready**: certified training records, AED inspection logs in **AEDSmartx**, and documented drills. " + SALES } },
+  { id: "refresher", weight: 1.5, keys: ["refresher", "recertification", "recertify", "renew", "renewal", "expired card", "re-training", "retraining"],
+    reply: { text: "AHA course cards are typically valid for **2 years**, so plan a **refresher** before they lapse. Book it the same way as a new session and we'll schedule it for your team. [Book](/contact-us)" } },
+  { id: "tot", weight: 1.6, keys: ["train the trainer", "trainer course", "instructor course", "become instructor", "become an instructor", "tot", "teach cpr"],
+    reply: { text: "Interested in becoming a CPR instructor or a train-the-trainer program? Our team will confirm current options and eligibility. " + SALES } },
+  { id: "individual", weight: 2.2, keys: ["individual", "myself", "alone", "single person", "public batch", "open batch", "for me"],
+    reply: { text: "Yes, individuals are welcome. In Pune you can join a batch at our **Pimple Saudagar** office. Tell us your preferred dates and we'll confirm a seat. [Enquire](/contact-us) or " + SALES.charAt(0).toLowerCase() + SALES.slice(1) } },
+  { id: "language", weight: 1.5, keys: ["language", "languages", "hindi", "marathi", "english", "gujarati", "tamil", "telugu", "kannada", "bengali", "regional"],
+    reply: { text: "Tell us your team's preferred language and our team will confirm the trainer and materials for your batch. " + SALES } },
+  { id: "weekend", weight: 2.2, keys: ["weekend", "weekends", "night shift", "shift", "shifts", "evening", "holiday"],
+    reply: { text: "Share your preferred days and shift times, including weekends, and we'll confirm a session that fits. [Plan a session](/contact-us)" } },
+  { id: "certtime", weight: 1.6, keys: ["when will i get certificate", "certificate when", "card when", "e-card", "ecard", "certificate time", "my certificate", "get certificate", "receive certificate", "my card", "get my card", "lost card", "duplicate card"],
+    reply: { text: "AHA course cards are issued after you complete the course. For timing, a lost card or a copy, our team will help. " + SALES } },
+  { id: "csr", weight: 1.5, keys: ["csr", "ngo", "donate", "donation", "community", "government", "govt", "municipal", "police", "public place", "railway"],
+    reply: { text: "We work with companies, NGOs and public bodies on **CSR programs**: CPR training and AEDs for schools, communities and public places. Tell us your goal and our team will plan it with you. " + SALES } },
+  { id: "brochure", weight: 1.5, keys: ["brochure", "catalogue", "catalog", "pdf", "profile", "company profile", "deck", "presentation", "proposal"],
+    reply: { text: "Ask our team for a brochure, company profile or proposal and they'll email it to you. " + SALES } },
   { id: "privacy", keys: ["privacy", "data", "personal information", "terms", "policy"],
     reply: { text: "See our [Privacy Policy](/privacy-policy) and [Terms of Service](/terms-of-services). We never share your details." } },
   { id: "job", keys: ["job", "jobs", "career", "careers", "hiring", "vacancy", "internship", "work with you", "become trainer"],
@@ -123,9 +161,23 @@ const synonyms: Record<string, string> = {
   bls: "cpr", resuscitation: "cpr",
   extinguishers: "extinguisher",
   apps: "software", application: "software",
+  // Hinglish and everyday words
+  daam: "price", dam: "price", keemat: "price", kimat: "price", kharcha: "price", mehenga: "price", sasta: "price",
+  sikhate: "training", sikhao: "training", sikhana: "training", sikhne: "training", padhate: "training",
+  machine: "aed", shock: "aed", defibrilators: "aed", defibrillators: "aed",
+  pata: "address", jagah: "address",
+  bill: "invoice", bills: "invoice", invoices: "invoice",
+  delivered: "delivery", shipped: "delivery", dispatched: "delivery",
+  installed: "install", installing: "install",
+  warrenty: "warranty", waranty: "warranty", guarantee: "warranty",
+  refresh: "refresher", recertify: "refresher",
+  brochures: "brochure", catalogues: "catalogue",
+  certifcate: "certification", certificat: "certification",
+  traning: "training", trainning: "training", trainig: "training",
+  employee: "employees", staffs: "staff", log: "people",
 };
 
-const STOP = new Set(["the", "a", "an", "is", "are", "do", "does", "you", "your", "i", "we", "me", "my", "our", "to", "for", "of", "in", "on", "and", "or", "can", "what", "it", "this", "that", "be", "with", "about", "please", "pls", "tell", "want", "need", "know", "have", "has", "hai", "ka", "ki", "ke", "kya", "se", "mein", "ko", "u", "ur"]);
+const STOP = new Set(["the", "a", "an", "is", "are", "do", "does", "you", "your", "i", "we", "me", "my", "our", "to", "for", "of", "in", "on", "and", "or", "can", "what", "it", "this", "that", "be", "with", "about", "please", "pls", "tell", "want", "need", "know", "have", "has", "hai", "ka", "ki", "ke", "kya", "se", "mein", "ko", "u", "ur", "chahiye", "chaiye", "hain", "ho", "kar", "karna", "karo", "sakte", "sakta", "batao", "bataye", "bataiye", "mujhe", "hume", "humein", "hamare", "hamara", "apna", "aap", "aapka", "aapke", "ji", "bhai", "sir", "madam", "mam", "ok", "okay", "kindly", "also", "would", "like", "could", "should", "will", "get", "any", "some", "there", "they", "them", "if", "at", "by", "from", "how", "which", "who", "when", "much"]);
 
 const norm = (s: string) => s.toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9&'\s-]/g, " ").replace(/\s+/g, " ").trim();
 const stem = (w: string) => (w.length > 5 && w.endsWith("ing") ? w.slice(0, -3) : w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w);
@@ -151,6 +203,7 @@ const TOPICS: Record<string, string> = {
 const ASPECT = new Set(["price", "book", "duration", "group", "onsite", "cert", "demo", "online", "kids", "aedcare"]);
 const PREFIX = new Set(["price", "book", "duration", "group", "onsite"]);
 const SMALL = new Set(["greet", "thanks", "bye"]);
+const TRAINING = new Set(["cpr", "firstaid", "trauma", "fire", "selfdef", "camp"]);
 
 
 // Plain-language explanations for "what is ..." questions.
@@ -211,6 +264,14 @@ export const welcome: Reply = {
 
 export type Ctx = { topic?: string };
 
+// Keys used by many intents (like "training") say less than rare ones (like "gstin").
+const DF: Record<string, number> = {};
+for (const it of intents) {
+  const own = new Set(it.keys.map((k0) => norm(k0)).filter((k) => !k.includes(" ")).map((k) => stem(synonyms[k] ?? k)));
+  for (const k of own) DF[k] = (DF[k] ?? 0) + 1;
+}
+const rarity = (k: string) => ((DF[k] ?? 1) <= 1 ? 1 : (DF[k] ?? 1) === 2 ? 0.85 : 0.7);
+
 function score(q: string, words: string[], it: Intent) {
   let sc = 0;
   const seen = new Set<string>();
@@ -223,8 +284,8 @@ function score(q: string, words: string[], it: Intent) {
     const ks = stem(synonyms[k] ?? k);
     if (seen.has(ks)) continue;
     seen.add(ks);
-    if (words.includes(ks)) sc += 1;
-    else if (ks.length >= 5 && words.some((w) => w.length >= 5 && (w.startsWith(ks) || close(w, ks)))) sc += 0.8;
+    if (words.includes(ks)) sc += rarity(ks);
+    else if (ks.length >= 5 && words.some((w) => w.length >= 5 && (w.startsWith(ks) || close(w, ks)))) sc += 0.8 * rarity(ks);
   }
   return sc * (it.weight ?? 1);
 }
@@ -239,6 +300,8 @@ export function answer(input: string, ctx: Ctx = {}): { reply: Reply; ctx: Ctx }
   const def = define(raw);
   if (def) return { reply: def, ctx };
   const words = toks.filter((w) => !STOP.has(w)).map((w) => stem(synonyms[w] ?? w));
+  // "training for 80 employees" is a group-size question too.
+  if (/\b\d{2,}\s*(people|persons|employees|staff|students|log|members|participants|workers|pax)\b/.test(raw)) words.push("participant");
   const q = ` ${raw} ${words.join(" ")} `;
 
   const ranked = intents
@@ -257,11 +320,15 @@ export function answer(input: string, ctx: Ctx = {}): { reply: Reply; ctx: Ctx }
 
   // Aspect questions (price, duration, booking, kids, online...) win over the topic
   // they are about, and are answered for that topic.
-  const aspect = real.find((r) => ASPECT.has(r.it.id) && r.sc >= 1);
+  const aspect0 = real.find((r) => ASPECT.has(r.it.id) && r.sc >= 1);
+  // A clearly stronger specific question (warranty, weekend, install...) is not just an aspect of a topic.
+  const aspect = aspect0 && best.it.id !== aspect0.it.id && !TOPICS[best.it.id] && !ASPECT.has(best.it.id) && best.sc >= aspect0.sc * 1.3 ? undefined : aspect0;
   const topics = real.filter((r) => TOPICS[r.it.id]);
   if (aspect && best.it.id !== "emergency" && !(aspect.it.id === "onsite" && best.it.id === "where")) {
     const named = topics.filter((r) => r.sc >= topics[0].sc * 0.6).slice(0, 2).map((r) => r.it.id);
-    const ts = named.length ? named : ctx.topic ? [ctx.topic] : [];
+    // An earlier product topic doesn't carry over to a question about training.
+    const keep = ctx.topic && !(words.some((w) => w.startsWith("train")) && !TRAINING.has(ctx.topic));
+    const ts = named.length ? named : keep && ctx.topic ? [ctx.topic] : [];
     const label = ts.map((x) => `**${TOPICS[x]}**`).join(" and ");
     const text = ts.length && PREFIX.has(aspect.it.id) ? `For ${label}: ${aspect.it.reply.text}` : aspect.it.reply.text;
     return { reply: { ...aspect.it.reply, text }, ctx: ts.length ? { topic: ts[0] } : ctx };

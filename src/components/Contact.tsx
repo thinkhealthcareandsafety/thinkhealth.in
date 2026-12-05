@@ -11,7 +11,7 @@ const needs = [
   { label: "Fire safety", img: "/img/products/extinguisher.png", w: 305, h: 691, k: "nFire" },
   { label: "Emergency kits", img: "/img/products/trauma-kit-red.png", w: 648, h: 382, k: "nKit" },
   { label: "AEDSmartx software", img: "/img/products/aedsmartx-tile.jpg", w: 608, h: 376, k: "nSoft" },
-  { label: "On-site health camp", img: "/img/trainings/prog-healthcamp.png", w: 1213, h: 872, k: "nCamp" },
+  { label: "On-site health camp", img: "/img/trainings/prog-healthcamp-ours.png", w: 681, h: 725, k: "nCamp" },
 ];
 const faces = ["tapash", "nisha", "pratyasha", "yoganand"];
 

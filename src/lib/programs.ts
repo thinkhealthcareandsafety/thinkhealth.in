@@ -86,7 +86,7 @@ export const programs: Program[] = [
     desc: "Preventive healthcare brought directly to your organisation through on-site camps and awareness sessions.",
     learn: ["Preventive health check-ups at your location", "Sessions on lifestyle diseases, nutrition and emergency care", "Better well-being across your workforce"],
     outcome: "A culture of health and safety that goes beyond emergencies.",
-    img: "/img/trainings/prog-healthcamp.png",
+    img: "/img/trainings/prog-healthcamp-ours.png",
     wide: true,
   },
 ];

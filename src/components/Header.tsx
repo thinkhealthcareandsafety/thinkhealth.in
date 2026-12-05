@@ -12,7 +12,7 @@ import Finder, { type FindItem } from "./Finder";
 const LIGHT_PAGES = ["/safety-packages", "/cpr-training", "/contact-us", "/privacy-policy", "/returns-and-refunds", "/terms-of-services"];
 
 type Pv = { kind: "cut" | "photo" | "shot"; img: string; tint?: string; pos?: string };
-type Item = { label: string; d: string; href: string; ext?: boolean; tag?: string; pt: string; pv: Pv };
+type Item = { label: string; short?: string; d: string; href: string; ext?: boolean; tag?: string; pt: string; pv: Pv };
 type Aside = { label: string; href: string; ext?: boolean };
 type Menu = { id: string; label: string; root: string[]; h: string; all: Aside; aside: Aside[]; items: Item[] };
 
@@ -33,6 +33,7 @@ const menus: Menu[] = [
     ],
     items: programs.map((p, k) => ({
       label: p.name,
+      short: p.short === "Self-Defense" ? "Self-Defence" : p.short,
       d: p.teaser,
       href: `/trainings#${p.slug}`,
       tag: p.slug === "cpr-aed" ? "AHA certified" : undefined,
@@ -98,8 +99,6 @@ const shop: Menu =
   };
 
 const drops = menus.filter((m) => m.items.length);
-const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0];
-const goText = (it: { href: string; ext?: boolean; label: string }) => (it.ext ? `Opens ${host(it.href)}` : `Go to ${it.label}`);
 
 // Everything findable from search, in the order people look for it.
 const FIND: FindItem[] = [
@@ -143,73 +142,24 @@ function A({ it, className, children, onClick, ...rest }: { it: { href: string; 
   return <Link href={it.href} className={className} onClick={onClick} {...rest}>{children}</Link>;
 }
 
-/* ---------- one mega panel ---------- */
-function Panel({ m, on, path, close, armed }: { m: Menu; on: boolean; path: string; close: () => void; armed: boolean }) {
-  const [pv, setPv] = useState(0);
-  useEffect(() => { if (!on) setPv(0); }, [on]);
-  const cur = m.items[pv];
+/* ---------- one dropdown panel: names only, one way out ---------- */
+function Panel({ m, on, path, close }: { m: Menu; on: boolean; path: string; close: () => void; armed: boolean }) {
   const here = (href: string) => !href.includes("#") && !href.startsWith("http") && path === href;
-
   return (
     <div id={`mm-${m.id}`} className={`${s.panel} ${on ? s.panelOn : ""}`} data-menu={m.id} aria-hidden={!on} inert={!on}>
       <div className={`wrap ${s.pGrid}`}>
-        <div className={s.left}>
-        <ul className={`${s.links} ${m.items.length >= 4 ? s.two : ""}`}>
+        <ul className={s.links}>
           {m.items.map((it, k) => (
             <li key={it.label} style={{ ["--i" as string]: k }}>
-              <A
-                it={it}
-                className={`${s.link} ${pv === k ? s.linkOn : ""}`}
-                onClick={close}
-                onMouseEnter={() => setPv(k)}
-                onFocus={() => setPv(k)}
-                aria-current={here(it.href) ? "page" : undefined}
-              >
-                <b>
-                  {it.label}
-                  {it.tag && <em>{it.tag}</em>}
-                  {here(it.href) && <small className={s.here}>You&rsquo;re here</small>}
-                  <Go ext={it.ext} className={s.lGo} />
-                </b>
-                <span>{it.d}</span>
+              <A it={it} className={s.link} onClick={close} aria-current={here(it.href) ? "page" : undefined}>
+                <span>{it.short ?? it.label}</span>
+                {it.ext && <Ext className={s.lGo} />}
               </A>
             </li>
           ))}
         </ul>
-
-        <div className={s.foot}>
-          <A it={m.all} className={s.all} onClick={close}>
-            {m.all.label} <Go ext={m.all.ext} />
-          </A>
-          <ul className={s.aList}>
-            {m.aside.map((a) => (
-              <li key={a.label}>
-                <A it={a} className={s.aLink} onClick={close}>
-                  {a.href.startsWith("tel:") ? <PhoneI /> : a.href.includes("wa.me") ? <WAI /> : null}
-                  <span>{a.label}</span>
-                  <Go ext={a.ext} className={s.aGo} />
-                </A>
-              </li>
-            ))}
-          </ul>
-        </div>
-        </div>
-
-        <A it={cur} className={s.pv} onClick={close} tabIndex={-1} aria-hidden="true">
-          <span className={s.pvFrame}>
-            {armed &&
-              m.items.map((it, k) => (
-                <span key={it.label} className={`${s.pvImg} ${s[`pv_${it.pv.kind}`]} ${pv === k ? s.pvOn : ""}`} style={{ ["--tint" as string]: it.pv.tint ?? "transparent" }}>
-                  <Image src={it.pv.img} alt="" fill sizes="400px" style={{ objectPosition: it.pv.pos }} />
-                </span>
-              ))}
-          </span>
-          <span className={s.pvCap}>
-            <b key={cur.pt}>{cur.pt}</b>
-            <i>
-              {goText(cur)} <Go ext={cur.ext} />
-            </i>
-          </span>
+        <A it={m.all} className={s.all} onClick={close}>
+          {m.all.label} <Go ext={m.all.ext} />
         </A>
       </div>
     </div>

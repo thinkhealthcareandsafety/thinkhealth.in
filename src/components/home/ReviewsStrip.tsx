@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { reviews } from "@/lib/reviews";
+import { faces, reviews, type Review } from "@/lib/reviews";
 import { site } from "@/lib/site";
 import s from "./ReviewsStrip.module.css";
 
 const Star = ({ z = 16 }: { z?: number }) => (<svg width={z} height={z} viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.6l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" /></svg>);
-const Stars = ({ z }: { z?: number }) => (<span className={s.stars}><Star z={z} /><Star z={z} /><Star z={z} /><Star z={z} /><Star z={z} /></span>);
+const Stars = ({ z }: { z?: number }) => (<span className={s.stars} role="img" aria-label="5 out of 5 stars"><Star z={z} /><Star z={z} /><Star z={z} /><Star z={z} /><Star z={z} /></span>);
 const G = ({ z = 20 }: { z?: number }) => (
   <svg width={z} height={z} viewBox="0 0 48 48" aria-hidden="true">
     <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z" />
@@ -15,39 +15,45 @@ const G = ({ z = 20 }: { z?: number }) => (
   </svg>
 );
 
-// Two lanes drifting in opposite directions; hover pauses a lane.
 const half = Math.ceil(reviews.length / 2);
 const lanes = [reviews.slice(0, half), reviews.slice(half)];
 
+function Card({ r, hidden }: { r: Review; hidden: boolean }) {
+  return (
+    <li className={s.card} aria-hidden={hidden || undefined}>
+      <div className={s.top}>
+        <Image src={r.img} alt="" width={44} height={44} className={s.av} />
+        <span className={s.who}><b>{r.name}</b>{r.at && <small>{r.at}</small>}</span>
+        <G z={20} />
+      </div>
+      <Stars z={14} />
+      <p>{r.text}</p>
+    </li>
+  );
+}
+
+// Real Google reviews on two slanted lanes that glide in opposite directions, forever.
+// Hover a lane to pause it; the card under the pointer lifts, the rest step back.
 export default function ReviewsStrip() {
   return (
     <section className={s.root} aria-labelledby="rs-h">
       <div className={`wrap ${s.hd}`}>
-        <div className={s.score}>
-          <span className={s.big}>{site.google.rating}</span>
-          <span className={s.meta}>
-            <Stars z={20} />
-            <span className={s.from}><G z={16} />from {site.google.reviews} Google reviews</span>
+        <h2 id="rs-h" className={s.h2}>Rated <em>{site.google.rating}</em> by the people we train.</h2>
+        <div className={s.proof}>
+          <span className={s.faces} aria-hidden="true">
+            {faces.slice(0, 5).map((f) => <Image key={f} src={f} alt="" width={40} height={40} />)}
           </span>
+          <Stars z={18} />
+          <span className={s.from}><G z={16} />{site.google.reviews} Google reviews</span>
+          <Link href="/customer-reviews" className={s.all}>Read all reviews <span aria-hidden="true">→</span></Link>
         </div>
-        <h2 id="rs-h" className="sr-only">What people we trained say</h2>
-        <Link href="/customer-reviews" className={s.all}>Read all reviews <span aria-hidden="true">→</span></Link>
       </div>
 
-      <div className={s.lanes}>
+      <div className={s.band}>
         {lanes.map((lane, n) => (
           <div key={n} className={`${s.lane} ${n ? s.rev : ""}`}>
             <ul className={s.track}>
-              {[...lane, ...lane].map((r, k) => (
-                <li key={k} className={s.card} aria-hidden={k >= lane.length}>
-                  <div className={s.top}><Stars z={14} /><G z={18} /></div>
-                  <p>{r.text}</p>
-                  <div className={s.who}>
-                    <Image src={r.img} alt="" width={40} height={40} />
-                    <span><b>{r.name}</b>{r.at && <small>{r.at}</small>}</span>
-                  </div>
-                </li>
-              ))}
+              {[...lane, ...lane].map((r, k) => <Card key={k} r={r} hidden={k >= lane.length} />)}
             </ul>
           </div>
         ))}
