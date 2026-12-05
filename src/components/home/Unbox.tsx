@@ -226,7 +226,7 @@ export default function Unbox() {
         <div className={s.proof}>
           <div className={s.big}>
             <p className={s.num}>{sold.toLocaleString("en-IN")}<em>+</em></p>
-            <p className={s.cap}>AEDs supplied across India.<span>Four leading brands. {N} product categories. All genuine.</span></p>
+            <p className={s.cap}>AEDs and safety products supplied across India.<span>Four leading AED brands. {N} product categories. All genuine.</span></p>
           </div>
           <div className={s.bWrap}>
           <p className={s.bLab}>Authorised brands</p>
