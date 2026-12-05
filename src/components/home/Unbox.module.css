@@ -84,19 +84,25 @@
 @keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 /* ---------- proof ---------- */
-.proof { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 48px; margin-top: 56px; padding-top: 32px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
-.stats { display: flex; margin: 0; }
-.stats div { display: flex; flex-direction: column; gap: 6px; padding: 0 32px; }
-.stats div:first-child { padding-left: 0; }
-.stats div + div { border-left: 1px solid rgba(255, 255, 255, 0.12); }
-.stats dd { margin: 0; font-size: clamp(30px, 2.6vw, 40px); line-height: 1; font-weight: 800; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
-.stats em { font-style: normal; color: #5cc0ef; }
-.stats dt { font-size: 13px; font-weight: 700; color: rgba(235, 243, 255, 0.5); }
-.brands { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 34px; margin: 0; padding: 0; color: rgba(235, 243, 255, 0.55); }
-.bPh { font-size: 19px; font-weight: 800; letter-spacing: 0.16em; }
-.bZo { font-size: 22px; font-weight: 900; letter-spacing: 0.02em; font-style: italic; }
-.bCs { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
-.bDt { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+.proof { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr); align-items: center; gap: 40px 64px; margin-top: 64px; padding-top: 44px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.big { display: flex; flex-direction: column; gap: 14px; }
+.num { margin: 0; font-size: clamp(56px, 6.4vw, 96px); line-height: 0.9; font-weight: 800; letter-spacing: -0.055em; font-variant-numeric: tabular-nums; color: #f4f1ea; }
+.num em { font-style: normal; color: #5cc0ef; margin-left: 0.04em; }
+.cap { margin: 0; font-size: 17px; font-weight: 700; color: #f4f1ea; letter-spacing: -0.01em; }
+.cap span { display: block; margin-top: 6px; font-size: 14px; font-weight: 500; color: rgba(235, 243, 255, 0.5); }
+.brands { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; }
+.brand { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 22px 12px 18px; border-radius: 20px; text-decoration: none; color: rgba(244, 241, 234, 0.82); background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015)); border: 1px solid rgba(255, 255, 255, 0.08); overflow: hidden; transition: border-color 0.4s ease, background 0.4s ease, color 0.4s ease, transform 0.5s var(--ease-out); }
+.brand::before { content: ""; position: absolute; left: 50%; top: 18px; width: 120px; height: 90px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(92, 192, 239, 0.28), transparent); opacity: 0; transition: opacity 0.5s ease; pointer-events: none; }
+.bImg { position: relative; display: grid; place-items: center; height: 84px; width: 100%; }
+.bImg img { max-height: 84px; width: auto; max-width: 78%; object-fit: contain; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.45)); transition: transform 0.6s var(--ease-out); }
+.bName { position: relative; display: flex; align-items: center; height: 22px; line-height: 1; white-space: nowrap; }
+.brand:hover, .brand:focus-visible { color: #fff; border-color: rgba(92, 192, 239, 0.35); background: linear-gradient(180deg, rgba(92, 192, 239, 0.1), rgba(255, 255, 255, 0.02)); transform: translateY(-4px); }
+.brand:hover::before, .brand:focus-visible::before { opacity: 1; }
+.brand:hover .bImg img, .brand:focus-visible .bImg img { transform: translateY(-4px) scale(1.06); }
+.bPh { font-size: 16px; font-weight: 800; letter-spacing: 0.18em; }
+.bZo { font-size: 19px; font-weight: 900; letter-spacing: 0.02em; font-style: italic; }
+.bCs { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.bDt { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
 
 /* ---------- entrance ---------- */
 @media (prefers-reduced-motion: no-preference) {
@@ -140,7 +146,10 @@
   .tabs { gap: 2px 18px; margin-top: 32px; }
   .tabs button { font-size: 14px; }
   .proof { margin-top: 40px; }
-  .stats { width: 100%; justify-content: space-between; }
-  .stats div { padding: 0 14px; }
-  .stats dd { font-size: 28px; }
+  .proof { grid-template-columns: 1fr; gap: 28px; padding-top: 32px; }
+  .num { font-size: 64px; }
+  .brands { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .brand { padding: 18px 10px 16px; }
+  .bImg { height: 70px; }
+  .bImg img { max-height: 70px; }
 }
