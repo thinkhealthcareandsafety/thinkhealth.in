@@ -26,10 +26,10 @@ const items = [
   { src: "/img/products/shelf/manikin.png", w: 496, h: 483, label: "CPR manikins", group: "Training", href: C("manikins") },
 ];
 const brands = [
-  { name: "PHILIPS", cls: s.bPh, src: "/img/products/aed-philips.png", w: 450, h: 408, href: C("philips-aeds") },
-  { name: "ZOLL", cls: s.bZo, src: "/img/products/aed-zoll.png", w: 429, h: 345, href: C("zoll-aeds") },
-  { name: "Cardiac Science", cls: s.bCs, src: "/img/products/aed-cardiac-science.png", w: 472, h: 621, href: C("cardiac-science-aeds") },
-  { name: "Defibtech", cls: s.bDt, src: "/img/products/shelf/defib-view.png", w: 420, h: 512, href: C("defibtech-aeds") },
+  { name: "PHILIPS", cls: s.bPh, href: C("philips-aeds") },
+  { name: "ZOLL", cls: s.bZo, href: C("zoll-aeds") },
+  { name: "Cardiac Science", cls: s.bCs, href: C("cardiac-science-aeds") },
+  { name: "Defibtech", cls: s.bDt, href: C("defibtech-aeds") },
 ];
 // The light each product throws, in its own colour.
 const glow = ["#2AA6C9", "#F2873A", "#A8CC3C", "#F2C230", "#7FB2D9", "#F59E6B", "#F0584A", "#F0884A", "#F0A84A", "#F49A3A", "#4A6CF0", "#F0584A", "#8FB3C9", "#F2C230", "#E9B48C"];
@@ -231,16 +231,18 @@ export default function Unbox() {
             <p className={s.num}>{sold.toLocaleString("en-IN")}<em>+</em></p>
             <p className={s.cap}>AEDs supplied across India.<span>Four leading brands. {N} product categories. All genuine.</span></p>
           </div>
+          <div className={s.bWrap}>
+          <p className={s.bLab}>Authorised brands</p>
           <ul className={s.brands} aria-label="AED brands we supply">
             {brands.map((b) => (
               <li key={b.name}>
                 <a href={b.href} target="_blank" rel="noopener noreferrer" className={s.brand} aria-label={`Shop ${b.name === "PHILIPS" ? "Philips" : b.name} AEDs on BuyAEDIndia`}>
-                  <span className={s.bImg}><Image src={b.src} alt="" width={b.w} height={b.h} sizes="120px" /></span>
-                  <span className={`${s.bName} ${b.cls}`}>{b.name}</span>
+                  <span className={b.cls}>{b.name}</span><Ext />
                 </a>
               </li>
             ))}
           </ul>
+          </div>
         </div>
       </div>
     </section>

@@ -150,7 +150,7 @@ export default function Programs() {
                 <div className={s.art} aria-hidden="true">
                   <span className={s.word} style={{ ["--len" as string]: word.length }}>{word}</span>
                   <span className={s.disc} />
-                  <Image src={x.img} alt="" width={700} height={800} sizes="(max-width: 760px) 70vw, 520px" className={`${s.cut} ${x.slug === "trauma-triage" ? s.fadeL : ""}`} />
+                  <Image src={x.img} alt="" width={700} height={800} sizes="(max-width: 760px) 70vw, 520px" className={`${s.cut} ${x.slug === "trauma-triage" ? s.framed : ""}`} />
                 </div>
               </article>
             );
